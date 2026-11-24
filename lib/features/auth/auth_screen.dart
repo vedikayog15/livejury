@@ -171,6 +171,51 @@ class _AuthScreenState extends State<AuthScreen> {
   ];
 
   List<Widget> _fields(JuryController s) => [
+    if (s.confirmationEmail != null) ...[
+      Panel(
+        color: JColors.secondary,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Row(
+              children: [
+                DepthIcon(
+                  Icons.mark_email_unread_outlined,
+                  tone: DepthTone.violet,
+                  size: 40,
+                ),
+                SizedBox(width: 14),
+                Expanded(
+                  child: Text(
+                    'Confirm your email',
+                    style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Text(
+              'We sent a link to ${s.confirmationEmail}. Open it on this device to finish creating your account, then sign in. Check spam if it isn\'t there in a minute.',
+              style: const TextStyle(fontSize: 13, height: 1.6),
+            ),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton(
+                onPressed: s.busy
+                    ? null
+                    : () async {
+                        if (await s.resendConfirmation() && mounted) {
+                          toast(context, 'Confirmation email sent again.');
+                        }
+                      },
+                child: const Text('Resend the email'),
+              ),
+            ),
+          ],
+        ),
+      ),
+      const SizedBox(height: 24),
+    ],
     SegmentedButton<bool>(
       segments: const [
         ButtonSegment(value: false, label: Text('Sign in')),
@@ -261,6 +306,11 @@ class _AuthScreenState extends State<AuthScreen> {
             ) &&
             mounted) {
           home(context);
+        } else if (s.confirmationEmail != null && mounted) {
+          setState(() {
+            _create = false;
+            _password.clear();
+          });
         }
       },
     ),

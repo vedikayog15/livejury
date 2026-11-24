@@ -213,10 +213,7 @@ void main() {
     await tapText(tester, 'Take your seat');
     await tapText(tester, 'Sign in');
     expect(find.text('Enter a valid email address.'), findsOneWidget);
-    expect(
-      find.textContaining('Accounts are unavailable'),
-      findsOneWidget,
-    );
+    expect(find.textContaining('Accounts are unavailable'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
   testWidgets('deleting a demo account erases it and returns to the start', (

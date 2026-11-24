@@ -16,10 +16,26 @@ class SupabaseRepository implements JuryRepository {
   Stream<void> get passwordRecoveryEvents => client.auth.onAuthStateChange
       .where((event) => event.event == AuthChangeEvent.passwordRecovery)
       .map((_) {});
+
+  /// Sessions created outside the sign-in form, such as by tapping the
+  /// confirmation link in a sign-up email.
+  @override
+  Stream<void> get signedInEvents => client.auth.onAuthStateChange
+      .where((event) => event.event == AuthChangeEvent.signedIn)
+      .map((_) {});
   @override
   Future<void> updatePassword(String password) async {
     await client.auth.updateUser(UserAttributes(password: password));
   }
+
+  /// Where email links return to. Without it Supabase falls back to the
+  /// project's Site URL, which does not open the app.
+  String get _authRedirect => kIsWeb
+      ? Uri.base
+            .replace(query: '', fragment: '')
+            .toString()
+            .replaceAll(RegExp(r'[?#]+$'), '')
+      : 'com.livejury.app://auth-callback';
 
   String get _recoveryRedirect => kIsWeb
       ? Uri.base
@@ -43,18 +59,31 @@ class SupabaseRepository implements JuryRepository {
         email: email!,
         password: password!,
         data: {'display_name': name},
+        emailRedirectTo: _authRedirect,
       );
-      if (response.session == null) {
-        throw const JuryException(
-          'Account created. Confirm the link in your email, then sign in.',
-        );
-      }
+      if (response.session == null) throw EmailConfirmationPending(email);
     } else {
-      await client.auth.signInWithPassword(email: email!, password: password!);
+      try {
+        await client.auth.signInWithPassword(
+          email: email!,
+          password: password!,
+        );
+      } on AuthException catch (e) {
+        if (e.code == 'email_not_confirmed') {
+          throw EmailConfirmationPending(email!);
+        }
+        rethrow;
+      }
     }
     return loadPlayer();
   }
 
+  @override
+  Future<void> resendConfirmation(String email) => client.auth.resend(
+    type: OtpType.signup,
+    email: email,
+    emailRedirectTo: _authRedirect,
+  );
   @override
   Future<void> resetPassword(String email) =>
       client.auth.resetPasswordForEmail(email, redirectTo: _recoveryRedirect);
@@ -84,10 +113,31 @@ class SupabaseRepository implements JuryRepository {
 
   @override
   Future<List<CaseFile>> loadCases() async {
-    final rows = await client.from('cases').select('payload').order('id');
-    return rows
-        .map((r) => CaseFile.fromJson(Map<String, dynamic>.from(r['payload'])))
-        .toList();
+    const pageSize = 200;
+    final cases = <CaseFile>[];
+    String? lastId;
+    while (true) {
+      var query = client.from('cases').select('id,payload,daily_release_date');
+      if (lastId != null) query = query.gt('id', lastId);
+      final rows = await query.order('id').limit(pageSize);
+      cases.addAll(
+        rows.map(
+          (row) => CaseFile.fromJson({
+            ...Map<String, dynamic>.from(row['payload']),
+            'daily_release_date': row['daily_release_date'],
+          }),
+        ),
+      );
+      if (rows.length < pageSize) break;
+      lastId = rows.last['id'] as String;
+    }
+    cases.sort((a, b) {
+      final dateOrder = (b.dailyReleaseDate ?? '').compareTo(
+        a.dailyReleaseDate ?? '',
+      );
+      return dateOrder == 0 ? a.id.compareTo(b.id) : dateOrder;
+    });
+    return cases;
   }
 
   @override

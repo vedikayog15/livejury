@@ -54,7 +54,7 @@ class _CaseScreenState extends State<CaseScreen> {
               aside: [
                 _chips(c),
                 const SizedBox(height: 20),
-                _art(s, c),
+                _art(c),
                 const SizedBox(height: 22),
                 _question(c),
                 const SizedBox(height: 20),
@@ -72,7 +72,7 @@ class _CaseScreenState extends State<CaseScreen> {
                 const SizedBox(height: 20),
                 ..._headline(c),
                 const SizedBox(height: 24),
-                _art(s, c),
+                _art(c),
                 const SizedBox(height: 24),
                 _toggle(),
                 const SizedBox(height: 24),
@@ -96,7 +96,9 @@ class _CaseScreenState extends State<CaseScreen> {
     children: [
       StatusTag('${c.category.toUpperCase()} CASE'),
       StatusTag('~${c.minutes} MIN'),
-      const StatusTag('FICTIONAL'),
+      StatusTag(
+        c.dailyReleaseDate == null ? 'FICTIONAL' : 'AI-GENERATED FICTION',
+      ),
     ],
   );
 
@@ -109,16 +111,13 @@ class _CaseScreenState extends State<CaseScreen> {
     ),
   ];
 
-  Widget _art(JuryController s, CaseFile c) => Container(
+  Widget _art(CaseFile c) => Container(
     clipBehavior: Clip.antiAlias,
     decoration: BoxDecoration(
       color: JColors.ink,
       borderRadius: BorderRadius.circular(20),
     ),
-    child: DossierArt(
-      variant: s.cases.indexWhere((e) => e.id == c.id),
-      height: 170,
-    ),
+    child: DossierArt(caseId: c.id, height: 170),
   );
 
   Widget _toggle() => SegmentedButton<bool>(

@@ -59,6 +59,7 @@ class CaseFile {
     required this.timeline,
     required this.evidence,
     required this.debrief,
+    this.dailyReleaseDate,
   });
   final String id,
       number,
@@ -71,6 +72,7 @@ class CaseFile {
       parties,
       debrief;
   final int minutes;
+  final String? dailyReleaseDate;
   final List<Map<String, String>> timeline;
   final List<Exhibit> evidence;
   bool get isCivil => category == 'Civil';
@@ -94,6 +96,7 @@ class CaseFile {
     'timeline': timeline,
     'evidence': evidence.map((e) => e.toJson()).toList(),
     'debrief': debrief,
+    if (dailyReleaseDate != null) 'daily_release_date': dailyReleaseDate,
   };
   factory CaseFile.fromJson(Map<String, dynamic> j) => CaseFile(
     id: j['id'],
@@ -113,6 +116,7 @@ class CaseFile {
         .map((e) => Exhibit.fromJson(Map<String, dynamic>.from(e)))
         .toList(),
     debrief: j['debrief'],
+    dailyReleaseDate: j['daily_release_date'],
   );
 }
 
@@ -373,6 +377,13 @@ class RankingEntry {
   const RankingEntry(this.name, this.points, this.cases);
   final String name;
   final int points, cases;
+}
+
+/// The account exists but its email address is not confirmed yet. This is a
+/// state to guide the user through, not an error to show in red.
+class EmailConfirmationPending implements Exception {
+  const EmailConfirmationPending(this.email);
+  final String email;
 }
 
 class JuryException implements Exception {

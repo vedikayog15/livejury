@@ -16,4 +16,7 @@ psql -X -h "$task_pgdir" -d postgres -v ON_ERROR_STOP=1 \
   -f supabase/migrations/202609060002_case_library.sql \
   -f supabase/migrations/202609220003_admin.sql \
   -f supabase/migrations/202611040004_account_deletion.sql \
-  -f supabase/tests/security_and_flow.sql
+  -f supabase/migrations/202611200001_daily_cases.sql \
+  -f supabase/migrations/202611210001_daily_case_context.sql \
+  -f supabase/tests/security_and_flow.sql \
+  -f supabase/tests/daily_cases.sql

@@ -3,6 +3,7 @@ import '../models/models.dart';
 abstract class JuryRepository {
   bool get isDemo;
   Stream<void> get passwordRecoveryEvents;
+  Stream<void> get signedInEvents;
   Future<void> updatePassword(String password);
   String? get currentUserId;
   Future<PlayerData> signIn({
@@ -12,6 +13,7 @@ abstract class JuryRepository {
     bool create = false,
   });
   Future<void> resetPassword(String email);
+  Future<void> resendConfirmation(String email);
   Future<PlayerData> loadPlayer();
   Future<void> savePlayer(PlayerData player);
   Future<List<CaseFile>> loadCases();

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import '../../core/models/models.dart';
 import '../../core/state/jury_controller.dart';
@@ -14,6 +16,25 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   String filter = 'All cases';
+  late final AppLifecycleListener _lifecycle;
+
+  @override
+  void initState() {
+    super.initState();
+    _lifecycle = AppLifecycleListener(onResume: _refreshCases);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _refreshCases());
+  }
+
+  void _refreshCases() {
+    if (mounted) unawaited(JuryScope.of(context).refreshCaseLibrary());
+  }
+
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     final s = JuryScope.of(context);
@@ -56,7 +77,7 @@ class _HomeScreenState extends State<HomeScreen> {
     const SizedBox(height: 22),
     _roomActions(),
     const SizedBox(height: 30),
-    ..._collection(s, files),
+    ..._collection(files),
     const SizedBox(height: 12),
     _quote(),
     const SizedBox(height: 24),
@@ -97,7 +118,7 @@ class _HomeScreenState extends State<HomeScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              ..._collection(s, files),
+              ..._collection(files),
               const SizedBox(height: 12),
               _quote(),
             ],
@@ -188,9 +209,15 @@ class _HomeScreenState extends State<HomeScreen> {
   List<Widget> _featured(JuryController s, CaseFile featured, bool resume) => [
     Row(
       children: [
-        const Expanded(child: Eyebrow('Tonight’s featured case')),
+        Expanded(
+          child: Eyebrow(
+            featured.dailyReleaseDate == null
+                ? 'Tonight’s featured case'
+                : 'Latest daily case',
+          ),
+        ),
         Text(
-          '01 / 03',
+          '01 / ${s.cases.length.toString().padLeft(2, '0')}',
           style: JType.caption.copyWith(fontSize: 10, color: JColors.muted),
         ),
       ],
@@ -214,7 +241,7 @@ class _HomeScreenState extends State<HomeScreen> {
         children: [
           Stack(
             children: [
-              const DossierArt(height: 206),
+              DossierArt(caseId: featured.id, height: 206),
               Positioned(
                 top: 18,
                 left: 18,
@@ -230,18 +257,20 @@ class _HomeScreenState extends State<HomeScreen> {
                       color: JColors.surface.withValues(alpha: .15),
                     ),
                   ),
-                  child: const Row(
+                  child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(
+                      const Icon(
                         Icons.auto_awesome_outlined,
                         size: 12,
                         color: JColors.accent,
                       ),
-                      SizedBox(width: 6),
+                      const SizedBox(width: 6),
                       Text(
-                        'THE STARTER CASE',
-                        style: TextStyle(
+                        featured.dailyReleaseDate == null
+                            ? 'THE STARTER CASE'
+                            : 'AI-GENERATED FICTION',
+                        style: const TextStyle(
                           fontSize: 8,
                           color: JColors.surface,
                           letterSpacing: 1,
@@ -347,7 +376,7 @@ class _HomeScreenState extends State<HomeScreen> {
     ],
   );
 
-  List<Widget> _collection(JuryController s, List<CaseFile> files) => [
+  List<Widget> _collection(List<CaseFile> files) => [
     SectionHeading(
       'The case collection',
       action: 'How to play',
@@ -387,7 +416,7 @@ class _HomeScreenState extends State<HomeScreen> {
     for (final file in files)
       Padding(
         padding: const EdgeInsets.only(bottom: 14),
-        child: _CaseRow(file: file, index: s.cases.indexOf(file)),
+        child: _CaseRow(file: file),
       ),
   ];
 
@@ -584,9 +613,8 @@ class _RoomAction extends StatelessWidget {
 }
 
 class _CaseRow extends StatelessWidget {
-  const _CaseRow({required this.file, required this.index});
+  const _CaseRow({required this.file});
   final CaseFile file;
-  final int index;
   @override
   Widget build(BuildContext context) => HoverLift(
     child: DecoratedBox(
@@ -612,7 +640,7 @@ class _CaseRow extends StatelessWidget {
                     color: JColors.ink,
                     borderRadius: BorderRadius.circular(13),
                   ),
-                  child: DossierArt(variant: index, height: 100),
+                  child: DossierArt(caseId: file.id, height: 100),
                 ),
                 const SizedBox(width: 15),
                 Expanded(
@@ -632,7 +660,7 @@ class _CaseRow extends StatelessWidget {
                       Text(file.title, style: JType.display(22)),
                       const SizedBox(height: 8),
                       Text(
-                        '${file.minutes} min · 4 exhibits',
+                        '${file.minutes} min · ${file.evidence.length} ${file.evidence.length == 1 ? 'exhibit' : 'exhibits'}',
                         style: const TextStyle(
                           color: JColors.muted,
                           fontSize: 10,

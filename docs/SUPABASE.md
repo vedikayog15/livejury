@@ -145,4 +145,88 @@ native `com.livejury.app://auth-callback` redirect, and Realtime push over a liv
 The Realtime publication itself is configured; only end-to-end transport between physical
 devices is untested.
 
+## Automatic daily cases
+
+Once enabled, Supabase starts a run at 8:00 a.m. India time. If the run fails, Cron
+retries at 10:00 a.m., noon, and 2:00 p.m. The worker uses Gemini 3.8 Flash to
+draft an original fictional case and make a separate review call. It validates
+the structure, timeline, and four text exhibits before publishing. The
+database accepts one case per India calendar day. The lobby features the
+latest successful daily release, including when a day's attempts fail.
+The [writer and reviewer system prompts](../supabase/functions/generate-daily-case/prompts.ts)
+require dated exhibit sources, evidence for both sides, and exhibit citations in
+the timeline and debrief. The worker builds the timeline from dated
+observations embedded in the exhibits and checks when each record was created.
+The reviewer checks each criterion individually
+and uses recent case briefings to check for repeated settings and disputes.
+If the main model is unavailable, the worker tries Gemini 3.5 Flash-Lite for that
+step before waiting for the next scheduled run.
+An internal request with the job token and the `?preview=1` query parameter runs
+the same generation and review checks without publishing.
+
+The LiveJury project has the migration, Edge Function, and Cron job deployed.
+To activate generation there, add `GEMINI_API_KEY` in [Edge Function
+Secrets](https://supabase.com/dashboard/project/aicehnhintjymrojyggx/functions/secrets).
+The updated Flutter build displays the latest release as the featured case.
+
+### Setup for another Supabase project
+
+1. Create a Gemini API key in [Google AI Studio](https://aistudio.google.com/api-keys).
+   Add it as `GEMINI_API_KEY` in the Supabase project's **Edge Functions →
+   Secrets**. Enter the value directly there.
+2. Run `openssl rand -hex 32` locally to create a job token. Save it in Edge
+   Function Secrets as `DAILY_CASE_JOB_TOKEN` and enter the same value in
+   Supabase **Vault** as `daily_case_job_token`. In Vault, also add
+   `daily_case_project_url` with the project's HTTPS API URL.
+3. Log in to the Supabase CLI and link the project if needed. Check the remote
+   migration history before applying the daily-case migration.
+
+   ```sh
+   supabase login
+   supabase link --project-ref YOUR_PROJECT_REF
+   supabase migration list
+   supabase db push --dry-run
+   supabase db push
+   supabase functions deploy generate-daily-case
+   ```
+
+   If this project was provisioned through the SQL Editor, apply only pending
+   migrations in order. Apply `202611200001_daily_cases.sql` and
+   `202611210001_daily_case_context.sql` before releasing the updated Flutter app.
+4. Run [enable_daily_cases.sql](../supabase/enable_daily_cases.sql) once in the
+   hosted SQL Editor. This registers `livejury-daily-case` in Supabase Cron.
+   Use **Run now** on the Cron job to verify the first release immediately,
+   then check **Edge Functions → Logs** and the lobby with a connected account.
+
+The CLI deploy reads the function configuration from `supabase/config.toml`.
+The endpoint requires the matching cron token before it uses Gemini or writes
+to Supabase. The Gemini key stays in Edge Function Secrets and the worker uses
+Supabase's injected server credentials. Pause generation by deactivating
+`livejury-daily-case` in Supabase Cron.
+
+Run `node --test supabase/tests/daily_case_worker_test.ts` with Node.js 22.18+
+and `bash scripts/test_database.sh` to verify the worker and SQL contract locally.
+See [Edge Function secrets](https://supabase.com/docs/guides/functions/secrets)
+and [scheduled Edge Functions](https://supabase.com/docs/guides/functions/schedule-functions).
+
 Official references: [Flutter initialization](https://supabase.com/docs/reference/dart/initializing), [Flutter quickstart](https://supabase.com/docs/guides/getting-started/quickstarts/flutter), [securing data](https://supabase.com/docs/guides/database/secure-data), [Postgres Changes](https://supabase.com/docs/guides/realtime/postgres-changes).
+
+## Auth emails and redirects
+
+Sign-up, resend and password-reset requests pass their own redirect: the web
+app's current address on the web, `com.livejury.app://auth-callback` in the
+Android app. Supabase only follows redirects on its allow list, so set these in
+**Authentication → URL Configuration**:
+
+- Site URL: `https://live-jury.web.app`
+- Redirect URLs: `https://live-jury.web.app/**` and `com.livejury.app://auth-callback`
+  (add your custom domain too once it is connected)
+
+Supabase's built-in mailer only delivers to members of the project's team and
+sends a handful of emails per hour. Real players need **Authentication → Emails
+→ SMTP Settings** with your own provider before launch.
+
+Branded templates live in [`supabase/templates/`](../supabase/templates/), with
+their subjects in `SUBJECTS.md`. Paste each into **Authentication → Emails →
+Templates**. They are deliberately not wired into `config.toml`: `supabase config
+push` would also overwrite the hosted project's other auth settings.

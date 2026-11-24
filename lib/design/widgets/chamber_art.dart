@@ -299,21 +299,29 @@ class _ChamberPainter extends CustomPainter {
 }
 
 class DossierArt extends StatelessWidget {
-  const DossierArt({super.key, this.variant = 0, this.height = 200});
-  final int variant;
+  const DossierArt({super.key, required this.caseId, this.height = 200});
+  final String caseId;
   final double height;
   @override
-  Widget build(BuildContext context) => ExcludeSemantics(
-    child: RepaintBoundary(
-      child: SizedBox(
-        height: height,
-        width: double.infinity,
-        child: ClipRect(
-          child: CustomPaint(painter: _CaseScenePainter(variant)),
+  Widget build(BuildContext context) {
+    final variant = switch (caseId) {
+      'glass-hour' => 0,
+      'last-light' => 1,
+      'silent-platform' => 2,
+      _ => 3,
+    };
+    return ExcludeSemantics(
+      child: RepaintBoundary(
+        child: SizedBox(
+          height: height,
+          width: double.infinity,
+          child: ClipRect(
+            child: CustomPaint(painter: _CaseScenePainter(variant)),
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 class _CaseScenePainter extends CustomPainter {
@@ -338,12 +346,15 @@ class _CaseScenePainter extends CustomPainter {
         ).createShader(rect),
     );
     switch (variant) {
+      case 0:
+        _gallery(c);
       case 1:
         _rooftop(c);
       case 2:
         _station(c);
       default:
-        _gallery(c);
+        _glow(c, const Offset(280, 62), 185, JColors.glow, intensity: .4);
+        _glow(c, const Offset(100, 180), 130, JColors.blue, intensity: .2);
     }
     // Fine deterministic film grain stays inside the artwork, away from copy.
     final noise = Paint()..color = JColors.surface.withValues(alpha: .025);

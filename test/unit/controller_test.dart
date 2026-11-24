@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:live_jury_room/core/data/demo_repository.dart';
 import 'package:live_jury_room/core/models/models.dart';
@@ -17,7 +18,69 @@ class UnavailableRepository extends DemoRepository {
   }
 }
 
+/// A cloud account whose email is not confirmed until [confirm] is called,
+/// standing in for the link the user taps in their inbox.
+class UnconfirmedCloudRepository extends DemoRepository {
+  UnconfirmedCloudRepository() : super(latency: Duration.zero);
+  final _signedIn = StreamController<void>.broadcast();
+  final resent = <String>[];
+  bool confirmed = false;
+  @override
+  bool get isDemo => false;
+  @override
+  Stream<void> get signedInEvents => _signedIn.stream;
+  @override
+  String? get currentUserId => confirmed ? 'juror-1' : null;
+  @override
+  Future<PlayerData> signIn({
+    String? email,
+    String? password,
+    String? name,
+    bool create = false,
+  }) async {
+    if (!confirmed) throw EmailConfirmationPending(email!);
+    return super.signIn();
+  }
+
+  @override
+  Future<PlayerData> loadPlayer() => super.signIn();
+  @override
+  Future<void> resendConfirmation(String email) async => resent.add(email);
+  void confirm() {
+    confirmed = true;
+    _signedIn.add(null);
+  }
+}
+
 void main() {
+  test(
+    'an unconfirmed account is guided, can resend, and signs in from the link',
+    () async {
+      final cloud = UnconfirmedCloudRepository();
+      final s = JuryController(
+        demoRepository: DemoRepository(latency: Duration.zero),
+        cloudRepository: cloud,
+      );
+      expect(
+        await s.signIn(
+          email: 'juror@example.com',
+          password: 'password123',
+          name: 'Juror',
+          create: true,
+        ),
+        isFalse,
+      );
+      expect(s.error, isNull, reason: 'a pending confirmation is not an error');
+      expect(s.confirmationEmail, 'juror@example.com');
+      expect(await s.resendConfirmation(), isTrue);
+      expect(cloud.resent, ['juror@example.com']);
+      cloud.confirm();
+      await pumpEventQueue();
+      expect(s.signedIn, isTrue);
+      expect(s.confirmationEmail, isNull);
+      s.dispose();
+    },
+  );
   test('a failed room action preserves state and is retryable', () async {
     final repo = UnavailableRepository();
     final s = JuryController(

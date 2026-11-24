@@ -21,6 +21,10 @@ class DemoRepository implements JuryRepository {
   @override
   Stream<void> get passwordRecoveryEvents => const Stream<void>.empty();
   @override
+  Stream<void> get signedInEvents => const Stream<void>.empty();
+  @override
+  Future<void> resendConfirmation(String email) async {}
+  @override
   Future<void> updatePassword(String password) async =>
       throw const JuryException('Demo profiles do not have passwords.');
   @override

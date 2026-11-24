@@ -20,7 +20,20 @@ class JuryController extends ChangeNotifier {
       recoveryRequired = true;
       _emit();
     });
+    // A confirmation link signs the user in behind the sign-in form; pick the
+    // new session up so they land in the lobby instead of a stale form.
+    _signedInSubscription = cloudRepository?.signedInEvents.listen((_) {
+      if (player == null && !recoveryRequired && !busy) {
+        confirmationEmail = null;
+        restoreCloud();
+      }
+    });
   }
+  StreamSubscription<void>? _signedInSubscription;
+
+  /// Set when an account is waiting for its email confirmation, so the sign-in
+  /// screen can explain what to do and offer to resend the link.
+  String? confirmationEmail;
   bool recoveryRequired = false;
   StreamSubscription<void>? _recoverySubscription;
   Future<bool> updatePassword(String password) => perform(() async {
@@ -55,6 +68,7 @@ class JuryController extends ChangeNotifier {
   String? error;
   bool _disposed = false;
   bool _refreshing = false;
+  bool _refreshingCases = false;
   Timer? _simulation, _reply, _poll;
   StreamSubscription<void>? _roomSubscription;
   final Set<String> mutedJurors = {};
@@ -114,9 +128,14 @@ class JuryController extends ChangeNotifier {
     try {
       await action().timeout(const Duration(seconds: 20));
       return true;
+    } on EmailConfirmationPending catch (e) {
+      confirmationEmail = e.email;
+      return false;
     } catch (e) {
       error = switch (e) {
         JuryException() => e.message,
+        AuthException(code: 'over_email_send_rate_limit') =>
+          'Too many emails were sent just now. Wait a few minutes, then try again.',
         AuthException() => e.message,
         PostgrestException() => e.message,
         TimeoutException() =>
@@ -144,6 +163,7 @@ class JuryController extends ChangeNotifier {
         'Accounts are unavailable right now. Check your connection and try again shortly.',
       );
     }
+    confirmationEmail = null;
     final p = await repo.signIn(
       email: email,
       password: password,
@@ -175,6 +195,28 @@ class JuryController extends ChangeNotifier {
     });
   }
 
+  Future<void> refreshCaseLibrary() async {
+    final repo = _repository;
+    final userId = player?.id;
+    if (_disposed || repo == null || repo.isDemo || _refreshingCases) return;
+    _refreshingCases = true;
+    try {
+      final files = await repo.loadCases().timeout(const Duration(seconds: 12));
+      if (!_disposed &&
+          identical(repo, _repository) &&
+          player?.id == userId &&
+          files.isNotEmpty) {
+        cases = files;
+        _emit();
+      }
+    } catch (_) {
+      // The cached library still supports play while the refresh is retried on
+      // the next lobby visit or foreground activation.
+    } finally {
+      _refreshingCases = false;
+    }
+  }
+
   Future<bool> resetPassword(String email) => perform(() async {
     if (cloudRepository == null) {
       throw const JuryException(
@@ -183,22 +225,41 @@ class JuryController extends ChangeNotifier {
     }
     await cloudRepository!.resetPassword(email);
   });
-  Future<bool> openRoom(CaseFile file, {bool private = false, String? code}) =>
-      perform(() async {
-        if (code != null && !RegExp(r'^[A-Z0-9]{6}$').hasMatch(code)) {
-          throw const JuryException('Enter a six-character room code.');
-        }
-        player!.round = await _repository!.openRoom(
-          file.id,
-          private: private,
-          code: code,
+  Future<bool> resendConfirmation() => perform(() async {
+    final email = confirmationEmail;
+    if (cloudRepository == null || email == null) return;
+    await cloudRepository!.resendConfirmation(email);
+  });
+  Future<bool> openRoom(
+    CaseFile file, {
+    bool private = false,
+    String? code,
+  }) => perform(() async {
+    if (code != null && !RegExp(r'^[A-Z0-9]{6}$').hasMatch(code)) {
+      throw const JuryException('Enter a six-character room code.');
+    }
+    final repo = _repository!;
+    final nextRound = await repo.openRoom(
+      file.id,
+      private: private,
+      code: code,
+    );
+    if (!cases.any((file) => file.id == nextRound.caseId)) {
+      final updated = await repo.loadCases();
+      if (!updated.any((file) => file.id == nextRound.caseId)) {
+        throw const JuryException(
+          'The case file is unavailable. Reopen the app to resume your room.',
         );
-        chatDraft = '';
-        reasonDraft = '';
-        attachedExhibit = null;
-        mutedJurors.clear();
-        _watch();
-      });
+      }
+      cases = updated;
+    }
+    player!.round = nextRound;
+    chatDraft = '';
+    reasonDraft = '';
+    attachedExhibit = null;
+    mutedJurors.clear();
+    _watch();
+  });
   void _watch() {
     _simulation?.cancel();
     _poll?.cancel();
@@ -388,6 +449,7 @@ class JuryController extends ChangeNotifier {
   void dispose() {
     _disposed = true;
     _recoverySubscription?.cancel();
+    _signedInSubscription?.cancel();
     _simulation?.cancel();
     _reply?.cancel();
     _poll?.cancel();
