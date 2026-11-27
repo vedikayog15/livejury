@@ -22,19 +22,12 @@
           <tr><td style="height:6px;border-radius:24px 24px 0 0;background:#6554b8;background-image:linear-gradient(90deg,#6554b8,#a99ae3,#f5caa5);font-size:0;line-height:0;">&nbsp;</td></tr>
           <tr><td style="padding:36px 40px 0 40px;font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#6554b8;">You&rsquo;re invited</td></tr>
           <tr><td style="padding:10px 40px 0 40px;font-family:Georgia,'Times New Roman',serif;font-size:30px;line-height:1.2;color:#101426;">Take your seat</td></tr>
-          <tr><td style="padding:16px 40px 20px 40px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.65;color:#2b2f45;">You&rsquo;ve been invited to join Live Jury, a game where you weigh fictional cases with your jury and make the call together. Accept below to set up your account.</td></tr>
-          <tr><td style="padding:8px 40px 8px 40px;">
-            <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
-              <td style="border-radius:14px;background:#f5caa5;background-image:linear-gradient(180deg,#ffe2c8,#f5caa5 45%,#eeb88d);box-shadow:0 8px 20px -8px rgba(229,154,98,.7);">
-                <a href="{{ .ConfirmationURL }}" style="display:inline-block;padding:16px 28px;font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:700;color:#101426;text-decoration:none;border-radius:14px;">Accept the invitation &rarr;</a>
-              </td></tr></table>
-          </td></tr>
-          <tr><td style="padding:16px 40px 0 40px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.6;color:#646579;">
-            If the button doesn&rsquo;t work, copy this link into your browser:<br>
-            <a href="{{ .ConfirmationURL }}" style="color:#6554b8;word-break:break-all;">{{ .ConfirmationURL }}</a>
+          <tr><td style="padding:16px 40px 20px 40px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.65;color:#2b2f45;">You&rsquo;ve been invited to join Live Jury, a game where you weigh fictional cases with your jury and make the call together. Enter this code in the app to set up your account:</td></tr>
+          <tr><td style="padding:4px 40px 8px 40px;">
+            <div style="display:inline-block;padding:18px 28px;border-radius:16px;background:#ece9f5;font-family:'Courier New',Courier,monospace;font-size:34px;font-weight:700;letter-spacing:10px;color:#101426;">{{ .Token }}</div>
           </td></tr>
           
-          <tr><td style="padding:28px 40px 36px 40px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.6;color:#646579;">Didn&rsquo;t ask for this? You can safely ignore this email. Nothing changes unless the link is used.</td></tr>
+          <tr><td style="padding:28px 40px 36px 40px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.6;color:#646579;">This code expires after a short time. Not expecting an invitation? You can safely ignore this email.</td></tr>
         </table>
       </td></tr>
       <tr><td style="padding:24px 8px 0 8px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.6;color:#646579;" align="center">

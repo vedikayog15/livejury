@@ -84,7 +84,7 @@ class _AdminScreenState extends State<AdminScreen> {
       // The top bar marks this destination on desktop. On a phone it is a page
       // reached from the profile, so it needs a way back instead.
       back: !expanded,
-      tab: expanded ? 4 : null,
+      tab: expanded ? 5 : null,
       wide: expanded,
       actions: [
         IconButton(

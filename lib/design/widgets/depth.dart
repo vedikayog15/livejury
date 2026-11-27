@@ -291,15 +291,15 @@ class DepthButtonFace extends StatelessWidget {
   });
   final bool enabled, apricot, hovered;
   final Widget child;
-  static const _violet = [Color(0xFF8A78E6), JColors.brand, Color(0xFF4A3B98)];
+  static const _violet = [Color(0xFF7A68D6), JColors.brand, Color(0xFF5646AA)];
   static const _apricot = [
-    Color(0xFFFFE2C8),
+    Color(0xFFFAD6B6),
     JColors.accent,
-    Color(0xFFEEB88D),
+    Color(0xFFF0C09A),
   ];
   @override
   Widget build(BuildContext context) {
-    final glow = apricot ? const Color(0x99F5CAA5) : const Color(0x8C6554B8);
+    final glow = apricot ? const Color(0x66F5CAA5) : const Color(0x596554B8);
     return AnimatedContainer(
       duration: JDepth.motion(context),
       curve: Curves.easeOutCubic,
@@ -326,13 +326,13 @@ class DepthButtonFace extends StatelessWidget {
                 ),
                 BoxShadow(
                   color: glow,
-                  blurRadius: hovered ? 28 : 21,
+                  blurRadius: hovered ? 22 : 14,
                   spreadRadius: -8,
-                  offset: Offset(0, hovered ? 16 : 10),
+                  offset: Offset(0, hovered ? 10 : 6),
                 ),
               ]
             : null,
-        border: enabled ? Border.all(color: const Color(0x2EFFFFFF)) : null,
+        border: enabled ? Border.all(color: const Color(0x1AFFFFFF)) : null,
       ),
       child: Stack(
         fit: StackFit.passthrough,
@@ -349,10 +349,10 @@ class DepthButtonFace extends StatelessWidget {
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
                       colors: [
-                        Color(0x38FFFFFF),
+                        Color(0x1AFFFFFF),
                         Color(0x00FFFFFF),
                         Color(0x00000000),
-                        Color(0x24000000),
+                        Color(0x12000000),
                       ],
                       stops: [0, .45, .78, 1],
                     ),

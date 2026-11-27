@@ -112,7 +112,10 @@ class _FakeAdminRepository extends AdminRepository {
 }
 
 Future<JuryController> _seed(Seed stage) async {
-  final repo = stage == Seed.admin
+  // Players can only reach signed-in accounts, so the screens they see before a
+  // case starts are rendered as one. Later stages rely on the demo's scripted
+  // jurors to advance, so they stay in demo mode.
+  final repo = {Seed.admin, Seed.lobby, Seed.seated}.contains(stage)
       ? _CloudLikeRepository()
       : DemoRepository(latency: Duration.zero);
   final state = JuryController(
@@ -138,7 +141,13 @@ Future<JuryController> _seed(Seed stage) async {
   for (var i = 0; i < 5; i++) {
     await repo.addSimulatedJuror(state.room!.id);
   }
-  if (stage == Seed.seated) return state;
+  if (stage == Seed.seated) {
+    final jurors = state.room!.jurors;
+    for (var i = 0; i < jurors.length; i++) {
+      jurors[i] = Juror(jurors[i].id, jurors[i].name);
+    }
+    return state;
+  }
 
   await state.startCase();
   for (final e in state.currentCase.evidence) {
@@ -217,6 +226,7 @@ void main() {
     ('auth', Seed.signedOut, '/auth'),
     ('lobby', Seed.lobby, '/home'),
     ('history', Seed.lobby, '/history'),
+    ('cases', Seed.lobby, '/cases'),
     ('leaderboard', Seed.lobby, '/leaderboard'),
     ('profile', Seed.lobby, '/profile'),
     ('profile_edit', Seed.lobby, '/profile-edit'),
@@ -305,12 +315,29 @@ void main() {
     );
   });
 
+  testWidgets('solo case at phone', (tester) async {
+    await shoot(
+      tester,
+      name: 'solo_phone',
+      size: phone,
+      stage: Seed.lobby,
+      route: '/solo',
+      argumentsFrom: (state) => state.cases.first,
+      dpr: 2,
+    );
+  });
+
   // Spot-check that the touch layout is unchanged.
   for (final (name, stage, route) in [
     ('invitation', Seed.signedOut, null),
     ('lobby', Seed.lobby, '/home'),
     ('room', Seed.seated, '/room'),
     ('admin', Seed.admin, '/admin'),
+    ('cases', Seed.lobby, '/cases'),
+    ('mini', Seed.lobby, '/mini'),
+    ('streak', Seed.lobby, '/streak'),
+    ('profile', Seed.lobby, '/profile'),
+    ('leaderboard', Seed.lobby, '/leaderboard'),
   ]) {
     testWidgets('$name at phone', (tester) async {
       await shoot(

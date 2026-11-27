@@ -264,11 +264,24 @@ class CaseRecord {
     required this.citations,
     required this.date,
     required this.changedMind,
+    this.vote,
+    this.minority = false,
+    this.mode = 'room',
   });
   final String roomId, caseId, title, outcome, reason;
   final int points, reviewed, citations;
   final DateTime date;
   final bool changedMind;
+
+  /// This juror's final verdict, when known. Older records predate it.
+  final Decision? vote;
+
+  /// True when this juror's verdict differed from most jurors on the case.
+  final bool minority;
+
+  /// `room`, `solo`, `daily` or `mini`.
+  final String mode;
+  bool get isRoom => mode == 'room';
   Map<String, dynamic> toJson() => {
     'room_id': roomId,
     'case_id': caseId,
@@ -280,6 +293,9 @@ class CaseRecord {
     'citations': citations,
     'date': date.toIso8601String(),
     'changed_mind': changedMind,
+    if (vote != null) 'vote': vote!.name,
+    'minority': minority,
+    'mode': mode,
   };
   factory CaseRecord.fromJson(Map<String, dynamic> j) => CaseRecord(
     roomId: j['room_id'],
@@ -291,7 +307,119 @@ class CaseRecord {
     reviewed: j['reviewed'],
     citations: j['citations'],
     date: DateTime.parse(j['date']),
-    changedMind: j['changed_mind'],
+    changedMind: j['changed_mind'] ?? false,
+    vote: switch (j['vote']) {
+      'responsible' => Decision.responsible,
+      'notResponsible' => Decision.notResponsible,
+      _ => null,
+    },
+    minority: j['minority'] ?? false,
+    mode: j['mode'] ?? 'room',
+  );
+}
+
+/// A sixty-second case: a scenario, two clues and one question.
+class MiniCase {
+  const MiniCase({
+    required this.id,
+    required this.title,
+    required this.category,
+    required this.scenario,
+    required this.clues,
+    required this.question,
+  });
+  final String id, title, category, scenario, question;
+  final List<String> clues;
+  String get key => 'mini:$id';
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'title': title,
+    'category': category,
+    'scenario': scenario,
+    'clues': clues,
+    'question': question,
+  };
+  factory MiniCase.fromJson(Map<String, dynamic> j) => MiniCase(
+    id: j['id'],
+    title: j['title'],
+    category: j['category'],
+    scenario: j['scenario'],
+    clues: List<String>.from(j['clues']),
+    question: j['question'],
+  );
+}
+
+/// How every juror who finished a case voted: solo verdicts plus final room
+/// ballots. Aggregates only; individual ballots stay private.
+class CaseSplit {
+  const CaseSplit({required this.responsible, required this.notResponsible});
+  final int responsible, notResponsible;
+  int get total => responsible + notResponsible;
+  double get responsibleShare => total == 0 ? 0 : responsible / total;
+  int countFor(Decision d) =>
+      d == Decision.responsible ? responsible : notResponsible;
+  int percentFor(Decision d) =>
+      total == 0 ? 0 : (countFor(d) * 100 / total).round();
+
+  /// A verdict is in the minority when strictly fewer jurors chose it.
+  bool isMinority(Decision d) => countFor(d) * 2 < total;
+  factory CaseSplit.fromJson(Map<String, dynamic> j) => CaseSplit(
+    responsible: (j['responsible'] as num?)?.toInt() ?? 0,
+    notResponsible: (j['not_responsible'] as num?)?.toInt() ?? 0,
+  );
+}
+
+/// The result of a solo verdict: the split including this juror, and points.
+class SoloResult {
+  const SoloResult({
+    required this.split,
+    required this.points,
+    required this.vote,
+    this.alreadyGiven = false,
+  });
+  final CaseSplit split;
+  final int points;
+  final Decision vote;
+  final bool alreadyGiven;
+  bool get minority => split.isMinority(vote);
+}
+
+class LeagueStanding {
+  const LeagueStanding(
+    this.name,
+    this.weekPoints,
+    this.totalPoints,
+    this.isYou,
+  );
+  final String name;
+  final int weekPoints, totalPoints;
+  final bool isYou;
+}
+
+/// A private ranking among friends, joined with a six-character code.
+class League {
+  const League({
+    required this.id,
+    required this.name,
+    required this.code,
+    required this.standings,
+  });
+  final String id, name, code;
+  final List<LeagueStanding> standings;
+  factory League.fromJson(Map<String, dynamic> j) => League(
+    id: j['id'],
+    name: j['name'],
+    code: j['code'],
+    standings: (j['standings'] as List? ?? [])
+        .map(
+          (e) => LeagueStanding(
+            e['name'],
+            (e['week_points'] as num).toInt(),
+            (e['total_points'] as num).toInt(),
+            e['is_you'] == true,
+          ),
+        )
+        .toList(),
   );
 }
 
@@ -326,6 +454,7 @@ class PlayerData {
     List<JuryNotice>? notices,
     this.haptics = true,
     this.notifications = true,
+    this.emailDigest = false,
     this.isAdmin = false,
     this.suspended = false,
     this.round,
@@ -336,6 +465,9 @@ class PlayerData {
   List<CaseRecord> history;
   List<JuryNotice> notices;
   bool haptics, notifications;
+
+  /// Opted in to the daily case email.
+  bool emailDigest;
 
   /// Both are decided by the server and are read-only to the client. The app
   /// only uses them to decide what to show; every admin action is re-checked in
@@ -350,6 +482,7 @@ class PlayerData {
     'notices': notices.map((e) => e.toJson()).toList(),
     'haptics': haptics,
     'notifications': notifications,
+    'email_digest': emailDigest,
     'is_admin': isAdmin,
     'suspended': suspended,
     'round': round?.toJson(),
@@ -365,6 +498,7 @@ class PlayerData {
         .toList(),
     haptics: j['haptics'] ?? true,
     notifications: j['notifications'] ?? true,
+    emailDigest: j['email_digest'] ?? false,
     isAdmin: j['is_admin'] ?? false,
     suspended: j['suspended'] ?? false,
     round: j['round'] == null

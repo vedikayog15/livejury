@@ -4,6 +4,8 @@ import 'dart:math';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../models/models.dart';
 import 'demo_cases.dart';
+import 'mini_cases.dart';
+import '../models/progress.dart';
 import 'jury_repository.dart';
 
 class DemoRepository implements JuryRepository {
@@ -24,6 +26,10 @@ class DemoRepository implements JuryRepository {
   Stream<void> get signedInEvents => const Stream<void>.empty();
   @override
   Future<void> resendConfirmation(String email) async {}
+  @override
+  Future<void> verifySignupCode(String email, String code) async {}
+  @override
+  Future<void> verifyRecoveryCode(String email, String code) async {}
   @override
   Future<void> updatePassword(String password) async =>
       throw const JuryException('Demo profiles do not have passwords.');
@@ -150,10 +156,8 @@ class DemoRepository implements JuryRepository {
   @override
   Future<void> startRoom(String id) async {
     final r = _room(id);
-    if (r.jurors.length != 6) {
-      throw const JuryException(
-        'The room needs a full jury before the case begins.',
-      );
+    if (r.jurors.length < 4) {
+      throw const JuryException('A jury needs at least four jurors.');
     }
     if (r.stage != RoundStage.waiting) return;
     r.stage = RoundStage.briefing;
@@ -351,6 +355,116 @@ class DemoRepository implements JuryRepository {
   ]..sort((a, b) => b.points.compareTo(a.points));
   @override
   Stream<void> watchRoom(String id) => _events.stream;
+
+  /// A stable crowd for each case, so the split looks the same every time
+  /// it is opened on this device.
+  CaseSplit _crowd(String caseKey) {
+    final seed = caseKey.codeUnits.fold(7, (a, b) => (a * 31 + b) & 0x7fffffff);
+    final total = 40 + seed % 90;
+    final yes = (total * (25 + seed % 50) / 100).round();
+    return CaseSplit(responsible: yes, notResponsible: total - yes);
+  }
+
+  final _leagues = <League>[];
+
+  @override
+  Future<SoloResult> submitSolo(
+    String caseKey,
+    Decision decision, {
+    String reason = '',
+    int reviewed = 0,
+  }) async {
+    await _pause();
+    final p = _player!;
+    final crowd = _crowd(caseKey);
+    final split = CaseSplit(
+      responsible:
+          crowd.responsible + (decision == Decision.responsible ? 1 : 0),
+      notResponsible:
+          crowd.notResponsible + (decision == Decision.notResponsible ? 1 : 0),
+    );
+    final existing = p.history.where((r) => r.caseId == caseKey && !r.isRoom);
+    if (existing.isNotEmpty) {
+      return SoloResult(
+        split: crowd,
+        points: 0,
+        vote: existing.first.vote ?? decision,
+        alreadyGiven: true,
+      );
+    }
+    final mini = caseKey.startsWith('mini:');
+    if (!mini && reason.trim().length < 20) {
+      throw const JuryException('Explain your verdict in 20–2,000 characters.');
+    }
+    final file = mini
+        ? null
+        : demoCases.where((c) => c.id == caseKey).firstOrNull;
+    final daily =
+        file?.dailyReleaseDate != null &&
+        file!.dailyReleaseDate ==
+            indiaToday().toIso8601String().substring(0, 10);
+    final mode = mini ? 'mini' : (daily ? 'daily' : 'solo');
+    final points = mini ? 15 : 20 + reviewed.clamp(0, 4) * 5 + (daily ? 15 : 0);
+    p.history.insert(
+      0,
+      CaseRecord(
+        roomId: 'solo:$caseKey',
+        caseId: caseKey,
+        title: mini ? miniForDay(indiaToday()).title : (file?.title ?? caseKey),
+        outcome: mini
+            ? 'Daily mini'
+            : (daily ? 'Daily verdict' : 'Solo verdict'),
+        reason: reason.trim(),
+        points: points,
+        reviewed: mini ? 0 : reviewed.clamp(0, 4),
+        citations: 0,
+        date: DateTime.now(),
+        changedMind: false,
+        vote: decision,
+        minority: split.isMinority(decision),
+        mode: mode,
+      ),
+    );
+    await savePlayer(p);
+    return SoloResult(split: split, points: points, vote: decision);
+  }
+
+  @override
+  Future<CaseSplit> caseSplit(String caseKey) async => _crowd(caseKey);
+  @override
+  Future<MiniCase> todayMini() async => miniForDay(indiaToday());
+
+  @override
+  Future<List<League>> leagues() async => List.of(_leagues);
+  @override
+  Future<String> createLeague(String name) async {
+    if (name.trim().length < 2) {
+      throw const JuryException('Name your league in 2–40 characters.');
+    }
+    final code = 'LG${(_leagues.length + 1).toString().padLeft(4, '0')}';
+    _leagues.add(
+      League(
+        id: code,
+        name: name.trim(),
+        code: code,
+        standings: [
+          LeagueStanding(_player!.name, 0, _player!.points, true),
+          const LeagueStanding('Maya Reed', 85, 420, false),
+          const LeagueStanding('Theo Brooks', 40, 260, false),
+        ],
+      ),
+    );
+    return code;
+  }
+
+  @override
+  Future<void> joinLeague(String code) async => throw const JuryException(
+    'Leagues with friends need an account. Demo leagues stay on this device.',
+  );
+  @override
+  Future<void> leaveLeague(String id) async =>
+      _leagues.removeWhere((l) => l.id == id);
+
   @override
   Future<void> signOut() async {
     await savePlayer(_player!);

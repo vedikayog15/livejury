@@ -524,11 +524,11 @@ class JuryTopNav extends StatelessWidget {
                   padding: const EdgeInsets.only(right: 4),
                   child: _NavLink(
                     label: 'Admin',
-                    active: selected == 4,
+                    active: selected == 5,
                     dark: dark,
                     icon: Icons.shield_outlined,
                     onTap: () {
-                      if (selected != 4) go(context, '/admin', replace: true);
+                      if (selected != 5) go(context, '/admin', replace: true);
                     },
                   ),
                 ),
@@ -553,7 +553,7 @@ class JuryTopNav extends StatelessWidget {
                   child: InkWell(
                     borderRadius: BorderRadius.circular(18),
                     onTap: () {
-                      if (selected != 3) go(context, '/profile', replace: true);
+                      if (selected != 4) go(context, '/profile', replace: true);
                     },
                     child: Avatar(state.player!.name, size: 34),
                   ),
@@ -567,9 +567,10 @@ class JuryTopNav extends StatelessWidget {
 
   static const _destinations = [
     (0, 'Lobby', '/home'),
-    (1, 'Journal', '/history'),
-    (2, 'Rankings', '/leaderboard'),
-    (3, 'You', '/profile'),
+    (1, 'Cases', '/cases'),
+    (2, 'Journal', '/history'),
+    (3, 'Rankings', '/leaderboard'),
+    (4, 'You', '/profile'),
   ];
 }
 
@@ -593,7 +594,7 @@ class _NavLink extends StatelessWidget {
       borderRadius: BorderRadius.circular(10),
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 10),
         decoration: BoxDecoration(
           color: active ? JColors.secondary : Colors.transparent,
           borderRadius: BorderRadius.circular(10),
@@ -639,7 +640,8 @@ class JuryNavigation extends StatefulWidget {
 
 class _JuryNavigationState extends State<JuryNavigation> {
   static const _destinations = [
-    (Icons.chair_alt_outlined, Icons.chair_alt_rounded, 'Lobby', '/home'),
+    (Icons.home_outlined, Icons.home_rounded, 'Lobby', '/home'),
+    (Icons.work_outline_rounded, Icons.work_rounded, 'Cases', '/cases'),
     (
       Icons.auto_stories_outlined,
       Icons.auto_stories_rounded,
@@ -647,8 +649,8 @@ class _JuryNavigationState extends State<JuryNavigation> {
       '/history',
     ),
     (
-      Icons.leaderboard_outlined,
-      Icons.leaderboard_rounded,
+      Icons.emoji_events_outlined,
+      Icons.emoji_events_rounded,
       'Rankings',
       '/leaderboard',
     ),
@@ -709,6 +711,10 @@ class _JuryNavigationState extends State<JuryNavigation> {
                             icon: d.$1,
                             activeIcon: d.$2,
                             label: d.$3,
+                            // "You" shows the juror's own initials.
+                            avatarName: d.$4 == '/profile'
+                                ? JuryScope.of(context).player?.name
+                                : null,
                             active: widget.selected == i,
                             duration: duration,
                             onTap: () {
@@ -738,9 +744,11 @@ class _NavDestination extends StatelessWidget {
     required this.active,
     required this.duration,
     required this.onTap,
+    this.avatarName,
   });
   final IconData icon, activeIcon;
   final String label;
+  final String? avatarName;
   final bool active;
   final Duration duration;
   final VoidCallback onTap;
@@ -766,11 +774,17 @@ class _NavDestination extends StatelessWidget {
                 duration: duration,
                 curve: Curves.easeOutBack,
                 scale: active ? 1.12 : 1,
-                child: Icon(
-                  active ? activeIcon : icon,
-                  size: 22,
-                  color: active ? JColors.brand : JColors.muted,
-                ),
+                child: avatarName == null
+                    ? Icon(
+                        active ? activeIcon : icon,
+                        size: 22,
+                        color: active ? JColors.brand : JColors.muted,
+                      )
+                    : _NavAvatar(
+                        name: avatarName!,
+                        active: active,
+                        duration: duration,
+                      ),
               ),
             ),
             const SizedBox(height: 3),
@@ -792,6 +806,51 @@ class _NavDestination extends StatelessWidget {
       ),
     ),
   );
+}
+
+/// The juror's initials in the tab bar, ringed in violet when selected.
+class _NavAvatar extends StatelessWidget {
+  const _NavAvatar({
+    required this.name,
+    required this.active,
+    required this.duration,
+  });
+  final String name;
+  final bool active;
+  final Duration duration;
+  @override
+  Widget build(BuildContext context) {
+    final initials = name
+        .split(' ')
+        .where((e) => e.isNotEmpty)
+        .take(2)
+        .map((e) => e[0])
+        .join()
+        .toUpperCase();
+    return AnimatedContainer(
+      duration: duration,
+      width: 24,
+      height: 24,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: active ? JColors.brand : JColors.secondary,
+        border: Border.all(
+          color: active ? JColors.glow : JColors.border,
+          width: 1.5,
+        ),
+      ),
+      child: Text(
+        initials,
+        style: TextStyle(
+          fontSize: 9,
+          fontWeight: FontWeight.w800,
+          letterSpacing: .3,
+          color: active ? JColors.surface : JColors.muted,
+        ),
+      ),
+    );
+  }
 }
 
 class PrimaryButton extends StatefulWidget {
@@ -929,7 +988,11 @@ class SectionHeading extends StatelessWidget {
   Widget build(BuildContext context) => Row(
     children: [
       Expanded(child: Text(title, style: JType.display(25))),
-      if (action != null) TextButton(onPressed: onAction, child: Text(action!)),
+      // Flexible so a large text size wraps the action instead of overflowing.
+      if (action != null)
+        Flexible(
+          child: TextButton(onPressed: onAction, child: Text(action!)),
+        ),
     ],
   );
 }

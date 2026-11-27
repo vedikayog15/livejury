@@ -211,16 +211,14 @@ and [scheduled Edge Functions](https://supabase.com/docs/guides/functions/schedu
 
 Official references: [Flutter initialization](https://supabase.com/docs/reference/dart/initializing), [Flutter quickstart](https://supabase.com/docs/guides/getting-started/quickstarts/flutter), [securing data](https://supabase.com/docs/guides/database/secure-data), [Postgres Changes](https://supabase.com/docs/guides/realtime/postgres-changes).
 
-## Auth emails and redirects
+## Auth emails
 
-Sign-up, resend and password-reset requests pass their own redirect: the web
-app's current address on the web, `com.livejury.app://auth-callback` in the
-Android app. Supabase only follows redirects on its allow list, so set these in
-**Authentication → URL Configuration**:
-
-- Site URL: `https://live-jury.web.app`
-- Redirect URLs: `https://live-jury.web.app/**` and `com.livejury.app://auth-callback`
-  (add your custom domain too once it is connected)
+Every auth email carries a six-digit code (`{{ .Token }}`) instead of a link.
+The app has a code-entry step: after creating an account it asks for the
+sign-up code and signs straight in; **Forgot password?** sends a code, and a
+valid code opens the new-password screen. Codes work on any device and do not
+depend on redirect URLs. Still set **Authentication → URL Configuration → Site
+URL** to `https://live-jury.web.app`, since Supabase uses it as a fallback.
 
 Supabase's built-in mailer only delivers to members of the project's team and
 sends a handful of emails per hour. Real players need **Authentication → Emails
@@ -230,3 +228,41 @@ Branded templates live in [`supabase/templates/`](../supabase/templates/), with
 their subjects in `SUBJECTS.md`. Paste each into **Authentication → Emails →
 Templates**. They are deliberately not wired into `config.toml`: `supabase config
 push` would also overwrite the hosted project's other auth settings.
+
+## Engagement features
+
+Migration `202611270001_engagement.sql` (with the generated
+`202611270002_mini_case_library.sql`) adds:
+
+- **Juries of four to six.** The host can open the case once four are seated;
+  discussion and the verdict wait for everyone in the room. An even split is a
+  hung jury.
+- **Solo and daily verdicts** (`jury_solo_verdict`) and **how everyone voted**
+  (`jury_case_split`, aggregates only). Solo points: 20 + 5 per exhibit opened,
+  +15 on a daily case's release day; the daily mini earns 15.
+- **The daily mini case** (`mini_cases`, `jury_today_mini`): everyone gets the
+  same one each day, by days since 2026-01-01 in India time. Edit
+  `lib/core/data/mini_cases.dart` and run `dart run tool/export_case_seed.dart`.
+- **Friend leagues** (`jury_create_league`, `jury_join_league`,
+  `jury_leave_league`, `jury_my_leagues`) with last-7-day standings.
+- **A "Today's case is live" notice** in the app when a daily case is released.
+- **The daily case email** opt-in (`profiles.email_digest`) and a sign-out-free
+  unsubscribe link (`/unsubscribe?token=…` on the web app).
+
+Apply both files in order in the SQL Editor (or `supabase db push`).
+
+### Daily case email
+
+1. Create a [Resend](https://resend.com) account, verify your sending domain,
+   and create an API key.
+2. In **Edge Functions → Secrets**, add `RESEND_API_KEY` and `DIGEST_FROM`, for
+   example `Live Jury <cases@yourdomain.com>`. Optionally set `DIGEST_SITE_URL`
+   (defaults to `https://live-jury.web.app`).
+3. Deploy: `supabase functions deploy send-daily-digest`.
+4. Run [enable_daily_digest.sql](../supabase/enable_daily_digest.sql) once. It
+   reuses the Vault entries from the daily-case setup and tries at 09:00,
+   11:00, 13:00 and 15:00 India time. The database claims each day once, so at
+   most one email goes out per day, and only after today's case is published.
+
+Players turn the email on in **You → Your preferences → Daily case email**.
+Run `node --test supabase/tests/digest_worker_test.ts` to test the sender.

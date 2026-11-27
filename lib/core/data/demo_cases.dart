@@ -10,7 +10,7 @@ const demoCases = <CaseFile>[
     minutes: 18,
     difficulty: 'A good first case',
     summary:
-        'At 9:41 pm, the lights went out at the Halden Gallery. Eleven minutes later, the lights returned. A glass sculpture called Still Water did not.\n\nGallery technician Alex Vale had a service key, a disputed invoice, and a reason to be in the building. A visitor says she saw Alex carrying a covered object toward the loading bay. Alex says it was a broken projector.\n\nThe prosecution calls it a planned theft. The defense calls it an assumption built around a familiar face. Six jurors must decide what the evidence actually proves.',
+        'At 9:41 pm, the lights went out at the Halden Gallery. Eleven minutes later, the lights returned. A glass sculpture called Still Water did not.\n\nGallery technician Alex Vale had a service key, a disputed invoice, and a reason to be in the building. A visitor says she saw Alex carrying a covered object toward the loading bay. Alex says it was a broken projector.\n\nThe prosecution calls it a planned theft. The defense calls it an assumption built around a familiar face. The jury must decide what the evidence actually proves.',
     question: 'Has the case established that Alex Vale stole Still Water?',
     parties: 'The fictional state v. Alex Vale · Alleged gallery theft',
     timeline: [

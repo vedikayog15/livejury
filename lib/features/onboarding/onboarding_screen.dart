@@ -12,7 +12,6 @@ class OnboardingScreen extends StatelessWidget {
     final s = JuryScope.of(context);
     final expanded = JSpace.isExpanded(context);
     return JuryPage(
-      dark: true,
       wide: expanded,
       // On a laptop the invitation reads as a landing page, so the call to
       // action sits beside the copy rather than in a pinned bar.
@@ -36,7 +35,7 @@ class OnboardingScreen extends StatelessWidget {
       const Text(
         'Free to play · Sign in or create an account',
         textAlign: TextAlign.center,
-        style: TextStyle(color: JColors.onDarkMuted, fontSize: 11),
+        style: TextStyle(color: JColors.muted, fontSize: 11),
       ),
     ],
   );
@@ -96,7 +95,7 @@ class OnboardingScreen extends StatelessWidget {
 
   Widget _art({required double height}) => Stack(
     children: [
-      ChamberArt(height: height, seated: 5),
+      ChamberArt(height: height, seated: 5, framed: true),
       const Positioned(
         left: 0,
         top: 12,
@@ -128,7 +127,7 @@ class OnboardingScreen extends StatelessWidget {
     const Text(
       'A SOCIAL GAME OF PERSPECTIVE',
       style: TextStyle(
-        color: JColors.accent,
+        color: JColors.brand,
         fontSize: 10,
         fontWeight: FontWeight.w600,
         letterSpacing: 1.6,
@@ -137,12 +136,12 @@ class OnboardingScreen extends StatelessWidget {
     const SizedBox(height: 14),
     Text(
       'Enter the room.\nChange your mind.',
-      style: JType.display(display, JColors.surface),
+      style: JType.display(display, JColors.ink),
     ),
     const SizedBox(height: 16),
     const Text(
       'An intriguing case. A room of other minds.\nAnd a verdict that starts with you.',
-      style: TextStyle(color: JColors.onDarkMuted, fontSize: 14, height: 1.65),
+      style: TextStyle(color: JColors.muted, fontSize: 14, height: 1.65),
     ),
   ];
 
@@ -158,7 +157,7 @@ class OnboardingScreen extends StatelessWidget {
 
   Widget _footnote() => const Text(
     'All cases are fictional. The perspectives are yours.',
-    style: TextStyle(color: JColors.onDarkMuted, fontSize: 11, height: 1.5),
+    style: TextStyle(color: JColors.muted, fontSize: 11, height: 1.5),
   );
 
   Widget _brand() => Row(
@@ -193,24 +192,29 @@ class OnboardingScreen extends StatelessWidget {
           style: TextStyle(
             fontSize: 11,
             fontWeight: FontWeight.w700,
-            color: JColors.surface,
+            color: JColors.ink,
             letterSpacing: 2,
             height: 1.5,
           ),
         ),
       ),
-      Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-        decoration: BoxDecoration(
-          border: Border.all(color: JColors.glow.withValues(alpha: .25)),
-          borderRadius: BorderRadius.circular(30),
-        ),
-        child: const Text(
-          'FICTIONAL CASES',
-          style: TextStyle(
-            color: JColors.onDarkMuted,
-            fontSize: 9,
-            letterSpacing: 1.3,
+      // Flexible so very large text sizes shrink the tag, not the row.
+      Flexible(
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+          decoration: BoxDecoration(
+            border: Border.all(color: JColors.border),
+            borderRadius: BorderRadius.circular(30),
+          ),
+          child: const Text(
+            'FICTIONAL CASES',
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              color: JColors.muted,
+              fontSize: 9,
+              letterSpacing: 1.3,
+            ),
           ),
         ),
       ),
@@ -294,9 +298,9 @@ class _Step extends StatelessWidget {
     child: Container(
       padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 10),
       decoration: BoxDecoration(
-        color: JColors.surface.withValues(alpha: .04),
+        color: JColors.surface,
         borderRadius: BorderRadius.circular(15),
-        border: Border.all(color: JColors.surface.withValues(alpha: .08)),
+        border: Border.all(color: JColors.border),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -307,7 +311,7 @@ class _Step extends StatelessWidget {
               const Spacer(),
               Text(
                 number,
-                style: const TextStyle(fontSize: 8, color: JColors.onDarkMuted),
+                style: const TextStyle(fontSize: 8, color: JColors.muted),
               ),
             ],
           ),
@@ -317,7 +321,7 @@ class _Step extends StatelessWidget {
             style: const TextStyle(
               fontSize: 11,
               fontWeight: FontWeight.w500,
-              color: JColors.surface,
+              color: JColors.ink,
             ),
           ),
         ],

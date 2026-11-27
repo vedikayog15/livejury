@@ -20,6 +20,9 @@ import '../features/profile/profile_screen.dart';
 import '../features/notifications/notifications_screen.dart';
 import '../features/leaderboard/leaderboard_screen.dart';
 import '../features/admin/admin_screen.dart';
+import '../features/cases/cases_screen.dart';
+import '../features/progress/streak_screen.dart';
+import '../features/solo/solo_screens.dart';
 
 class JuryApp extends StatelessWidget {
   const JuryApp({super.key, required this.controller});
@@ -54,6 +57,7 @@ class JuryApp extends StatelessWidget {
             '/' => const OnboardingScreen(),
             '/auth' => const AuthScreen(),
             '/home' => const HomeScreen(),
+            '/cases' => const CasesScreen(),
             '/matchmaking' => MatchmakingScreen(
               join: settings.arguments == 'join',
             ),
@@ -84,6 +88,18 @@ class JuryApp extends StatelessWidget {
             '/notifications' => const NotificationsScreen(),
             '/leaderboard' => const LeaderboardScreen(),
             '/admin' => const AdminScreen(),
+            '/solo' =>
+              settings.arguments is CaseFile
+                  ? SoloCaseScreen(file: settings.arguments! as CaseFile)
+                  : const HomeScreen(),
+            '/mini' => const MiniCaseScreen(),
+            '/solo-result' =>
+              settings.arguments is SoloResultArgs
+                  ? SoloResultScreen(
+                      args: settings.arguments! as SoloResultArgs,
+                    )
+                  : const HomeScreen(),
+            '/streak' => const StreakScreen(),
             _ =>
               controller.signedIn
                   ? const HomeScreen()

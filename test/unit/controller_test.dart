@@ -46,13 +46,98 @@ class UnconfirmedCloudRepository extends DemoRepository {
   Future<PlayerData> loadPlayer() => super.signIn();
   @override
   Future<void> resendConfirmation(String email) async => resent.add(email);
+  @override
+  Future<void> verifySignupCode(String email, String code) async {
+    if (code != '123456') {
+      throw const JuryException('That code is wrong or has expired.');
+    }
+    confirmed = true;
+  }
+
+  String? resetFor;
+  @override
+  Future<void> resetPassword(String email) async => resetFor = email;
+  @override
+  Future<void> verifyRecoveryCode(String email, String code) async {
+    if (code != '654321') {
+      throw const JuryException('That code is wrong or has expired.');
+    }
+  }
+
   void confirm() {
     confirmed = true;
     _signedIn.add(null);
   }
 }
 
+/// Stands in for the reset link arriving: a recovery session, or an error
+/// when the link has expired.
+class RecoveryLinkRepository extends DemoRepository {
+  RecoveryLinkRepository() : super(latency: Duration.zero);
+  final links = StreamController<void>.broadcast();
+  @override
+  bool get isDemo => false;
+  @override
+  Stream<void> get passwordRecoveryEvents => links.stream;
+}
+
 void main() {
+  test('a sign-up code confirms the account and signs straight in', () async {
+    final cloud = UnconfirmedCloudRepository();
+    final s = JuryController(
+      demoRepository: DemoRepository(latency: Duration.zero),
+      cloudRepository: cloud,
+    );
+    await s.signIn(
+      email: 'juror@example.com',
+      password: 'password123',
+      name: 'Juror',
+      create: true,
+    );
+    expect(s.confirmationEmail, 'juror@example.com');
+    expect(await s.confirmEmail('000000'), isFalse);
+    expect(s.error, contains('wrong or has expired'));
+    expect(s.signedIn, isFalse);
+    expect(await s.confirmEmail('123456'), isTrue);
+    expect(s.signedIn, isTrue);
+    expect(s.confirmationEmail, isNull);
+    s.dispose();
+  });
+  test('a reset code opens the new-password step', () async {
+    final cloud = UnconfirmedCloudRepository();
+    final s = JuryController(
+      demoRepository: DemoRepository(latency: Duration.zero),
+      cloudRepository: cloud,
+    );
+    expect(await s.resetPassword('juror@example.com'), isTrue);
+    expect(cloud.resetFor, 'juror@example.com');
+    expect(s.recoveryEmail, 'juror@example.com');
+    expect(await s.verifyRecoveryCode('111111'), isFalse);
+    expect(s.recoveryRequired, isFalse);
+    expect(await s.verifyRecoveryCode('654321'), isTrue);
+    expect(s.recoveryRequired, isTrue);
+    expect(s.recoveryEmail, isNull);
+    s.dispose();
+  });
+  test(
+    'a reset link opens the new-password step; a dead link explains itself',
+    () async {
+      final cloud = RecoveryLinkRepository();
+      final s = JuryController(
+        demoRepository: DemoRepository(latency: Duration.zero),
+        cloudRepository: cloud,
+      );
+      cloud.links.addError(Exception('otp_expired'));
+      await pumpEventQueue();
+      expect(s.recoveryRequired, isFalse);
+      expect(s.error, contains('expired or was already used'));
+      cloud.links.add(null);
+      await pumpEventQueue();
+      expect(s.recoveryRequired, isTrue);
+      expect(s.error, isNull);
+      s.dispose();
+    },
+  );
   test(
     'an unconfirmed account is guided, can resend, and signs in from the link',
     () async {

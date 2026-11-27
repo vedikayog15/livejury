@@ -9,7 +9,7 @@ insert into auth.users(id,raw_user_meta_data) select ('00000000-0000-0000-0000-'
 set local role authenticated;
 select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000001',true);
 select set_config('jury_test.room',public.jury_open_room('glass-hour',true,null)::text,true);
-select jury_test.expect_error('select public.jury_start_room('''||current_setting('jury_test.room')||''')','six seats');
+select jury_test.expect_error('select public.jury_start_room('''||current_setting('jury_test.room')||''')','at least four');
 select jury_test.expect_error('select public.jury_open_room(''glass-hour'',true,null)','already have a seat');
 select set_config('jury_test.code',(public.jury_room_snapshot(current_setting('jury_test.room')::uuid)->>'code'),true);
 do $$ begin for i in 2..6 loop perform set_config('request.jwt.claim.sub','00000000-0000-0000-0000-'||lpad(i::text,12,'0'),true); perform public.jury_open_room('glass-hour',true,current_setting('jury_test.code')); end loop; end $$;

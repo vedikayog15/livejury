@@ -96,9 +96,7 @@ class _CaseScreenState extends State<CaseScreen> {
     children: [
       StatusTag('${c.category.toUpperCase()} CASE'),
       StatusTag('~${c.minutes} MIN'),
-      StatusTag(
-        c.dailyReleaseDate == null ? 'FICTIONAL' : 'AI-GENERATED FICTION',
-      ),
+      StatusTag(c.dailyReleaseDate == null ? 'FICTIONAL' : 'FICTION'),
     ],
   );
 
@@ -117,7 +115,11 @@ class _CaseScreenState extends State<CaseScreen> {
       color: JColors.ink,
       borderRadius: BorderRadius.circular(20),
     ),
-    child: DossierArt(caseId: c.id, height: 170),
+    child: DossierArt(
+      caseId: c.id,
+      height: 170,
+      hint: '${c.title} ${c.summary}',
+    ),
   );
 
   Widget _toggle() => SegmentedButton<bool>(

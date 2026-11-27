@@ -1,7 +1,7 @@
 name: live_jury_room
 description: Every perspective. One room. An original social deliberation experience.
 publish_to: none
-version: 1.0.0+1
+version: 1.1.0+3
 environment:
   sdk: ^3.12.2
 dependencies:
@@ -11,6 +11,7 @@ dependencies:
   shared_preferences: ^2.5.5
   cupertino_icons: ^1.0.9
   url_launcher: ^6.3.3
+  share_plus: ^10.1.4
 dev_dependencies:
   flutter_test:
     sdk: flutter

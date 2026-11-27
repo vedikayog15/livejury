@@ -10,10 +10,15 @@ class ChamberArt extends StatelessWidget {
     this.seated = 6,
     this.height = 260,
     this.compact = false,
+    this.framed = false,
   });
   final int seated;
   final double height;
   final bool compact;
+
+  /// Draws the chamber on its own dark rounded card, for light pages. Dark
+  /// pages and cards already supply the night behind it.
+  final bool framed;
   @override
   Widget build(BuildContext context) => Semantics(
     label: 'A dimensional jury chamber with $seated jurors seated',
@@ -22,9 +27,23 @@ class ChamberArt extends StatelessWidget {
       child: SizedBox(
         height: height,
         width: double.infinity,
-        child: ClipRect(
-          child: CustomPaint(painter: _ChamberPainter(seated, compact)),
-        ),
+        child: framed
+            ? ClipRRect(
+                borderRadius: BorderRadius.circular(26),
+                child: DecoratedBox(
+                  decoration: const BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [JColors.raised, JColors.ink],
+                    ),
+                  ),
+                  child: CustomPaint(painter: _ChamberPainter(seated, compact)),
+                ),
+              )
+            : ClipRect(
+                child: CustomPaint(painter: _ChamberPainter(seated, compact)),
+              ),
       ),
     ),
   );
@@ -299,17 +318,120 @@ class _ChamberPainter extends CustomPainter {
 }
 
 class DossierArt extends StatelessWidget {
-  const DossierArt({super.key, required this.caseId, this.height = 200});
+  const DossierArt({
+    super.key,
+    required this.caseId,
+    this.height = 200,
+    this.hint = '',
+  });
   final String caseId;
   final double height;
+
+  /// The case's title and briefing. New cases, such as daily releases, get a
+  /// scene chosen from what they are about.
+  final String hint;
+
+  /// Scenes: 0 gallery, 1 rooftop, 2 station, 3 office, 4 workshop, 5 home.
+  static int sceneFor(String caseId, String hint) {
+    switch (caseId) {
+      case 'glass-hour':
+        return 0;
+      case 'last-light':
+        return 1;
+      case 'silent-platform':
+        return 2;
+    }
+    final h = hint.toLowerCase();
+    bool any(List<String> words) => words.any(h.contains);
+    if (any([
+      'gallery',
+      'museum',
+      'sculpture',
+      'painting',
+      'mural',
+      'artist',
+    ])) {
+      return 0;
+    }
+    if (any([
+      'rooftop',
+      'festival',
+      'concert',
+      'stage',
+      'wedding',
+      'party',
+      'lights',
+    ])) {
+      return 1;
+    }
+    if (any([
+      'station',
+      'train',
+      'platform',
+      'transit',
+      'bus',
+      'airport',
+      'flight',
+      'courier',
+      'parcel',
+      'delivery',
+    ])) {
+      return 2;
+    }
+    if (any([
+      'workshop',
+      'tool',
+      'garage',
+      'repair',
+      'bike',
+      'bicycle',
+      'car',
+      'ladder',
+      'fence',
+      'machine',
+      'equipment',
+    ])) {
+      return 4;
+    }
+    if (any([
+      'flat',
+      'apartment',
+      'tenant',
+      'landlord',
+      'deposit',
+      'rent',
+      'home',
+      'house',
+      'neighbour',
+      'neighbor',
+      'kitchen',
+      'carpet',
+    ])) {
+      return 5;
+    }
+    if (any([
+      'contract',
+      'office',
+      'invoice',
+      'fee',
+      'refund',
+      'agreement',
+      'payment',
+      'deadline',
+      'client',
+      'order',
+      'service',
+      'company',
+    ])) {
+      return 3;
+    }
+    final seed = caseId.codeUnits.fold(0, (a, b) => (a * 31 + b) & 0x7fffffff);
+    return 3 + seed % 3;
+  }
+
   @override
   Widget build(BuildContext context) {
-    final variant = switch (caseId) {
-      'glass-hour' => 0,
-      'last-light' => 1,
-      'silent-platform' => 2,
-      _ => 3,
-    };
+    final variant = sceneFor(caseId, hint);
     return ExcludeSemantics(
       child: RepaintBoundary(
         child: SizedBox(
@@ -352,6 +474,12 @@ class _CaseScenePainter extends CustomPainter {
         _rooftop(c);
       case 2:
         _station(c);
+      case 3:
+        _office(c);
+      case 4:
+        _workshop(c);
+      case 5:
+        _home(c);
       default:
         _glow(c, const Offset(280, 62), 185, JColors.glow, intensity: .4);
         _glow(c, const Offset(100, 180), 130, JColors.blue, intensity: .2);
@@ -642,6 +770,242 @@ class _CaseScenePainter extends CustomPainter {
         ..color = JColors.accent.withValues(alpha: .4)
         ..strokeWidth = 1.5,
     );
+  }
+
+  /// A desk after hours: a lamp, a stack of papers and a window with blinds.
+  void _office(Canvas c) {
+    _glow(c, const Offset(118, 120), 150, JColors.accent, intensity: .34);
+    _glow(c, const Offset(300, 70), 140, JColors.glow, intensity: .3);
+    // Window with blinds.
+    const window = Rect.fromLTWH(236, 34, 128, 106);
+    c.drawRect(window, Paint()..color = JColors.ink);
+    for (var i = 0; i < 9; i++) {
+      c.drawRect(
+        Rect.fromLTWH(240, 40 + i * 11.0, 120, 5),
+        Paint()..color = JColors.glow.withValues(alpha: .18 + (i % 3) * .05),
+      );
+    }
+    c.drawRect(
+      window,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2
+        ..color = JColors.onDarkMuted.withValues(alpha: .4),
+    );
+    // Desk.
+    _polygon(
+      c,
+      const [
+        Offset(20, 188),
+        Offset(380, 168),
+        Offset(400, 214),
+        Offset(0, 240),
+      ],
+      Paint()
+        ..shader = const LinearGradient(
+          colors: [JColors.raised, JColors.ink],
+        ).createShader(const Rect.fromLTWH(0, 168, 400, 72)),
+    );
+    // Lamp.
+    final arm = Paint()
+      ..strokeWidth = 3
+      ..color = JColors.onDarkMuted.withValues(alpha: .7);
+    c.drawLine(const Offset(92, 184), const Offset(92, 120), arm);
+    c.drawLine(const Offset(92, 120), const Offset(130, 92), arm);
+    _polygon(c, const [
+      Offset(116, 80),
+      Offset(150, 84),
+      Offset(146, 108),
+      Offset(120, 104),
+    ], Paint()..color = JColors.accent);
+    _glow(c, const Offset(140, 150), 70, JColors.accent, intensity: .5);
+    // Papers, slightly fanned, with typed lines.
+    for (var i = 0; i < 4; i++) {
+      c.save();
+      c.translate(170 + i * 8.0, 150 - i * 3.0);
+      c.rotate(-.12 + i * .07);
+      c.drawRRect(
+        RRect.fromRectAndRadius(
+          const Rect.fromLTWH(0, 0, 70, 44),
+          const Radius.circular(3),
+        ),
+        Paint()
+          ..color = Color.lerp(JColors.surface, JColors.glow, .2 + i * .1)!,
+      );
+      for (var j = 0; j < 4; j++) {
+        c.drawRect(
+          Rect.fromLTWH(8, 8 + j * 8.0, j == 3 ? 30 : 52, 2.5),
+          Paint()..color = JColors.ink.withValues(alpha: .35),
+        );
+      }
+      c.restore();
+    }
+    // A pen and a signature line on the top sheet.
+    c.drawLine(
+      const Offset(270, 178),
+      const Offset(318, 162),
+      Paint()
+        ..strokeWidth = 3
+        ..strokeCap = StrokeCap.round
+        ..color = JColors.accent,
+    );
+  }
+
+  /// A community workshop: a pegboard of tools, one outline left empty.
+  void _workshop(Canvas c) {
+    _glow(c, const Offset(200, 60), 170, JColors.glow, intensity: .32);
+    _glow(c, const Offset(330, 150), 110, JColors.accent, intensity: .22);
+    const board = Rect.fromLTWH(70, 40, 260, 120);
+    c.drawRRect(
+      RRect.fromRectAndRadius(board, const Radius.circular(6)),
+      Paint()..color = JColors.raised,
+    );
+    final holes = Paint()..color = JColors.ink.withValues(alpha: .55);
+    for (var x = 82.0; x < 330; x += 16) {
+      for (var y = 52.0; y < 160; y += 16) {
+        c.drawCircle(Offset(x, y), 1.4, holes);
+      }
+    }
+    final tool = Paint()..color = JColors.onDarkMuted.withValues(alpha: .85);
+    // Hammer.
+    c.drawRect(const Rect.fromLTWH(98, 70, 6, 66), tool);
+    c.drawRRect(
+      RRect.fromRectAndRadius(
+        const Rect.fromLTWH(86, 62, 30, 12),
+        const Radius.circular(3),
+      ),
+      tool,
+    );
+    // Wrench.
+    c.drawRect(const Rect.fromLTWH(144, 74, 7, 62), tool);
+    c.drawCircle(const Offset(147.5, 70), 10, tool);
+    c.drawCircle(const Offset(147.5, 66), 5, Paint()..color = JColors.raised);
+    // The missing tool: only its painted outline remains.
+    final outline = Path()
+      ..addRRect(
+        RRect.fromRectAndRadius(
+          const Rect.fromLTWH(186, 62, 52, 78),
+          const Radius.circular(8),
+        ),
+      );
+    c.drawPath(
+      outline,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2
+        ..color = JColors.accent,
+    );
+    _glow(c, const Offset(212, 100), 46, JColors.accent, intensity: .35);
+    // Saw.
+    _polygon(c, const [
+      Offset(262, 68),
+      Offset(312, 74),
+      Offset(312, 96),
+      Offset(262, 120),
+    ], tool);
+    // Workbench.
+    _polygon(
+      c,
+      const [
+        Offset(10, 196),
+        Offset(390, 180),
+        Offset(400, 222),
+        Offset(0, 240),
+      ],
+      Paint()
+        ..shader = const LinearGradient(
+          colors: [JColors.raised, JColors.ink],
+        ).createShader(const Rect.fromLTWH(0, 180, 400, 60)),
+    );
+    // Hanging lamp.
+    c.drawLine(
+      const Offset(212, 0),
+      const Offset(212, 26),
+      Paint()
+        ..strokeWidth = 1.5
+        ..color = JColors.onDarkMuted,
+    );
+    c.drawCircle(const Offset(212, 30), 6, Paint()..color = JColors.accent);
+  }
+
+  /// A flat at dusk: a window on the city, a sofa, and keys on a side table.
+  void _home(Canvas c) {
+    _glow(c, const Offset(300, 90), 150, JColors.accent, intensity: .3);
+    _glow(c, const Offset(90, 70), 140, JColors.glow, intensity: .28);
+    const window = Rect.fromLTWH(200, 30, 170, 120);
+    c.drawRect(
+      window,
+      Paint()
+        ..shader = const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [JColors.raised, JColors.ink],
+        ).createShader(window),
+    );
+    for (var i = 0; i < 9; i++) {
+      final h = 20.0 + (i * 23) % 50;
+      c.drawRect(
+        Rect.fromLTWH(204 + i * 18.0, 150 - h, 14, h),
+        Paint()..color = JColors.ink,
+      );
+      c.drawRect(
+        Rect.fromLTWH(208 + i * 18.0, 156 - h, 3, 3),
+        Paint()..color = JColors.accent.withValues(alpha: .55),
+      );
+    }
+    final frame = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 3
+      ..color = JColors.onDarkMuted.withValues(alpha: .45);
+    c.drawRect(window, frame);
+    c.drawLine(const Offset(285, 30), const Offset(285, 150), frame);
+    // Floor.
+    c.drawRect(
+      const Rect.fromLTWH(0, 190, 400, 70),
+      Paint()
+        ..shader = const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [JColors.raised, JColors.ink],
+        ).createShader(const Rect.fromLTWH(0, 190, 400, 70)),
+    );
+    // Sofa.
+    c.drawRRect(
+      RRect.fromRectAndRadius(
+        const Rect.fromLTWH(34, 130, 150, 44),
+        const Radius.circular(14),
+      ),
+      Paint()..color = Color.lerp(JColors.raised, JColors.glow, .25)!,
+    );
+    c.drawRRect(
+      RRect.fromRectAndRadius(
+        const Rect.fromLTWH(26, 160, 166, 36),
+        const Radius.circular(12),
+      ),
+      Paint()..color = Color.lerp(JColors.raised, JColors.glow, .35)!,
+    );
+    // Side table with a key ring catching the lamp.
+    c.drawRect(
+      const Rect.fromLTWH(214, 170, 60, 6),
+      Paint()..color = JColors.onDarkMuted.withValues(alpha: .6),
+    );
+    c.drawRect(
+      const Rect.fromLTWH(240, 176, 6, 26),
+      Paint()..color = JColors.onDarkMuted.withValues(alpha: .45),
+    );
+    c.drawCircle(
+      const Offset(236, 166),
+      6,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2
+        ..color = JColors.accent,
+    );
+    c.drawRect(
+      const Rect.fromLTWH(240, 163, 14, 3),
+      Paint()..color = JColors.accent,
+    );
+    _glow(c, const Offset(240, 166), 30, JColors.accent, intensity: .5);
   }
 
   void _station(Canvas c) {

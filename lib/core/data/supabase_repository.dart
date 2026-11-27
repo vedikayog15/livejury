@@ -1,7 +1,8 @@
 import 'dart:async';
-import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../models/models.dart';
+import '../models/progress.dart';
+import 'mini_cases.dart';
 import 'jury_repository.dart';
 
 /// Cloud operations mirror DemoRepository. All authority-bearing mutations are
@@ -28,23 +29,6 @@ class SupabaseRepository implements JuryRepository {
     await client.auth.updateUser(UserAttributes(password: password));
   }
 
-  /// Where email links return to. Without it Supabase falls back to the
-  /// project's Site URL, which does not open the app.
-  String get _authRedirect => kIsWeb
-      ? Uri.base
-            .replace(query: '', fragment: '')
-            .toString()
-            .replaceAll(RegExp(r'[?#]+$'), '')
-      : 'com.livejury.app://auth-callback';
-
-  String get _recoveryRedirect => kIsWeb
-      ? Uri.base
-            .replace(
-              queryParameters: {...Uri.base.queryParameters, 'recovery': '1'},
-              fragment: '',
-            )
-            .toString()
-      : 'com.livejury.app://auth-callback?recovery=1';
   @override
   String? get currentUserId => client.auth.currentUser?.id;
   @override
@@ -59,8 +43,15 @@ class SupabaseRepository implements JuryRepository {
         email: email!,
         password: password!,
         data: {'display_name': name},
-        emailRedirectTo: _authRedirect,
       );
+      // Supabase answers a sign-up for an existing address with an empty
+      // identity list and sends no email, so say so instead of waiting for a
+      // code that will never arrive.
+      if (response.user?.identities?.isEmpty ?? false) {
+        throw const JuryException(
+          'An account with this email already exists. Sign in instead, or use Forgot password?',
+        );
+      }
       if (response.session == null) throw EmailConfirmationPending(email);
     } else {
       try {
@@ -70,7 +61,9 @@ class SupabaseRepository implements JuryRepository {
         );
       } on AuthException catch (e) {
         if (e.code == 'email_not_confirmed') {
-          throw EmailConfirmationPending(email!);
+          // Send a fresh code so the code step has something to accept.
+          await client.auth.resend(type: OtpType.signup, email: email!);
+          throw EmailConfirmationPending(email);
         }
         rethrow;
       }
@@ -79,14 +72,20 @@ class SupabaseRepository implements JuryRepository {
   }
 
   @override
-  Future<void> resendConfirmation(String email) => client.auth.resend(
-    type: OtpType.signup,
-    email: email,
-    emailRedirectTo: _authRedirect,
-  );
+  Future<void> resendConfirmation(String email) =>
+      client.auth.resend(type: OtpType.signup, email: email);
+
+  /// Emails carry a six-digit code rather than a link, so they work on any
+  /// device and never depend on redirect settings.
+  @override
+  Future<void> verifySignupCode(String email, String code) =>
+      client.auth.verifyOTP(email: email, token: code, type: OtpType.signup);
   @override
   Future<void> resetPassword(String email) =>
-      client.auth.resetPasswordForEmail(email, redirectTo: _recoveryRedirect);
+      client.auth.resetPasswordForEmail(email);
+  @override
+  Future<void> verifyRecoveryCode(String email, String code) =>
+      client.auth.verifyOTP(email: email, token: code, type: OtpType.recovery);
   @override
   Future<PlayerData> loadPlayer() async => PlayerData.fromJson(
     Map<String, dynamic>.from(await client.rpc('jury_player_snapshot')),
@@ -99,6 +98,7 @@ class SupabaseRepository implements JuryRepository {
           'display_name': player.name,
           'haptics': player.haptics,
           'notifications': player.notifications,
+          'email_digest': player.emailDigest,
         })
         .eq('id', currentUserId!);
     final ids = player.notices.where((n) => n.read).map((n) => n.id).toList();
@@ -244,6 +244,62 @@ class SupabaseRepository implements JuryRepository {
     );
     return stream.stream;
   }
+
+  @override
+  Future<SoloResult> submitSolo(
+    String caseKey,
+    Decision decision, {
+    String reason = '',
+    int reviewed = 0,
+  }) async {
+    final r = Map<String, dynamic>.from(
+      await client.rpc(
+        'jury_solo_verdict',
+        params: {
+          'p_case': caseKey,
+          'p_choice': decision.name,
+          'p_reason': reason,
+          'p_reviewed': reviewed,
+        },
+      ),
+    );
+    return SoloResult(
+      split: CaseSplit.fromJson(r),
+      points: (r['points'] as num).toInt(),
+      vote: Decision.values.byName(r['vote']),
+      alreadyGiven: r['already'] == true,
+    );
+  }
+
+  @override
+  Future<CaseSplit> caseSplit(String caseKey) async => CaseSplit.fromJson(
+    Map<String, dynamic>.from(
+      await client.rpc('jury_case_split', params: {'p_case': caseKey}),
+    ),
+  );
+  @override
+  Future<MiniCase> todayMini() async {
+    final row = await client.rpc('jury_today_mini');
+    return row == null
+        ? miniForDay(indiaToday())
+        : MiniCase.fromJson(Map<String, dynamic>.from(row));
+  }
+
+  @override
+  Future<List<League>> leagues() async =>
+      ((await client.rpc('jury_my_leagues')) as List)
+          .map((e) => League.fromJson(Map<String, dynamic>.from(e)))
+          .toList();
+  @override
+  Future<String> createLeague(String name) async =>
+      await client.rpc('jury_create_league', params: {'p_name': name})
+          as String;
+  @override
+  Future<void> joinLeague(String code) async =>
+      await client.rpc('jury_join_league', params: {'p_code': code});
+  @override
+  Future<void> leaveLeague(String id) async =>
+      await client.rpc('jury_leave_league', params: {'p_league': id});
 
   @override
   Future<void> signOut() => client.auth.signOut();

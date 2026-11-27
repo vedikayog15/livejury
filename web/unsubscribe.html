@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Stop the Live Jury daily case email.">
+  <meta name="theme-color" content="#f6f5fa">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="stylesheet" href="/site.css">
+  <title>Unsubscribe · Live Jury</title>
+</head>
+<body>
+  <header><div class="bar"><img src="/icons/Icon-192.png" alt=""><a href="/">LIVE JURY</a></div></header>
+  <main>
+    <p class="eyebrow">Daily case email</p>
+    <h1 id="title">Unsubscribing…</h1>
+    <p id="status" class="muted" role="status" aria-live="polite">One moment.</p>
+    <div class="panel note">
+      Changed your mind? Turn the daily email back on in the app: open <em>You</em>, then <em>Your preferences</em>.
+    </div>
+    <p><a href="/">Open Live Jury</a></p>
+  </main>
+  <footer>© 2026 Vedika Yog · <a href="/privacy">Privacy policy</a></footer>
+
+  <!-- site-config.js is generated at build time from config/supabase.json. -->
+  <script src="/site-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+  <script>
+    (async () => {
+      const title = document.getElementById('title');
+      const status = document.getElementById('status');
+      const done = (heading, text) => { title.textContent = heading; status.textContent = text; };
+      const token = new URLSearchParams(location.search).get('token') || '';
+      if (!/^[0-9a-f-]{36}$/i.test(token)) {
+        return done('This link is incomplete', 'Open the unsubscribe link from the email again, or turn the email off in the app.');
+      }
+      const config = window.JURY_SITE_CONFIG;
+      if (!config || !window.supabase) {
+        return done('Please try again shortly', 'We could not reach the server. You can also turn the email off in the app.');
+      }
+      const client = window.supabase.createClient(config.supabaseUrl, config.supabaseKey, { auth: { persistSession: false } });
+      const { data, error } = await client.rpc('jury_unsubscribe_digest', { p_token: token });
+      if (error) return done('Please try again shortly', 'We could not reach the server. You can also turn the email off in the app.');
+      if (data) return done('You’re unsubscribed', 'You won’t get the daily case email any more. Your account and streak are unchanged.');
+      done('Already unsubscribed', 'This address is not getting the daily case email.');
+    })();
+  </script>
+</body>
+</html>

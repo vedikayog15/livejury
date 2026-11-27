@@ -3,6 +3,7 @@ import '../../core/models/models.dart';
 import '../../core/state/jury_controller.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets/jury_widgets.dart';
+import '../../design/widgets/verdict_reveal.dart';
 
 class ResultScreen extends StatelessWidget {
   const ResultScreen({super.key});
@@ -25,7 +26,8 @@ class ResultScreen extends StatelessWidget {
       );
     }
     final yes = r.responsibleCount!;
-    final no = 6 - yes;
+    final total = r.jurors.length;
+    final no = total - yes;
     final tied = yes == no;
     final outcome = tied
         ? 'A hung jury.'
@@ -48,6 +50,12 @@ class ResultScreen extends StatelessWidget {
               main: [
                 const SizedBox(height: 10),
                 _verdict(c, yes, no, tied, outcome),
+                const SizedBox(height: 18),
+                _EveryoneSplit(
+                  caseId: c.id,
+                  category: c.category,
+                  yours: r.finalDecision,
+                ),
                 const SizedBox(height: 28),
                 ..._contribution(r, c, record),
               ],
@@ -66,6 +74,12 @@ class ResultScreen extends StatelessWidget {
               children: [
                 const SizedBox(height: 18),
                 _verdict(c, yes, no, tied, outcome),
+                const SizedBox(height: 18),
+                _EveryoneSplit(
+                  caseId: c.id,
+                  category: c.category,
+                  yours: r.finalDecision,
+                ),
                 const SizedBox(height: 28),
                 ..._contribution(r, c, record),
                 const SizedBox(height: 28),
@@ -116,7 +130,7 @@ class ResultScreen extends StatelessWidget {
         const SizedBox(height: 28),
         Row(
           children: [
-            for (var i = 0; i < 6; i++)
+            for (var i = 0; i < yes + no; i++)
               Expanded(
                 child: Padding(
                   padding: const EdgeInsets.only(right: 5),
@@ -270,4 +284,44 @@ class ResultScreen extends StatelessWidget {
       ),
     ],
   ];
+}
+
+/// Beyond this room: how every juror who has decided this case voted.
+class _EveryoneSplit extends StatefulWidget {
+  const _EveryoneSplit({
+    required this.caseId,
+    required this.category,
+    required this.yours,
+  });
+  final String caseId, category;
+  final Decision? yours;
+  @override
+  State<_EveryoneSplit> createState() => _EveryoneSplitState();
+}
+
+class _EveryoneSplitState extends State<_EveryoneSplit> {
+  CaseSplit? _split;
+  bool _asked = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_asked) return;
+    _asked = true;
+    JuryScope.of(context).loadSplit(widget.caseId).then((v) {
+      if (mounted) setState(() => _split = v);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => _split == null || _split!.total == 0
+      ? const SizedBox.shrink()
+      : Panel(
+          child: VerdictReveal(
+            split: _split!,
+            category: widget.category,
+            yours: widget.yours,
+            title: 'Every juror on this case',
+          ),
+        );
 }

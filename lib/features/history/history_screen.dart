@@ -16,7 +16,7 @@ class HistoryScreen extends StatelessWidget {
     return JuryPage(
       title: 'Your case journal',
       back: false,
-      tab: 1,
+      tab: 2,
       wide: wide,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

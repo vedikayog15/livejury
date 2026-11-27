@@ -14,6 +14,8 @@ abstract class JuryRepository {
   });
   Future<void> resetPassword(String email);
   Future<void> resendConfirmation(String email);
+  Future<void> verifySignupCode(String email, String code);
+  Future<void> verifyRecoveryCode(String email, String code);
   Future<PlayerData> loadPlayer();
   Future<void> savePlayer(PlayerData player);
   Future<List<CaseFile>> loadCases();
@@ -38,6 +40,21 @@ abstract class JuryRepository {
   Future<List<RankingEntry>> rankings();
   Stream<void> watchRoom(String id);
   Future<void> signOut();
+
+  /// Solo play: a verdict on any case, today's daily case, or the daily mini
+  /// (key `mini:<id>`). Returns how everyone has voted, including this one.
+  Future<SoloResult> submitSolo(
+    String caseKey,
+    Decision decision, {
+    String reason = '',
+    int reviewed = 0,
+  });
+  Future<CaseSplit> caseSplit(String caseKey);
+  Future<MiniCase> todayMini();
+  Future<List<League>> leagues();
+  Future<String> createLeague(String name);
+  Future<void> joinLeague(String code);
+  Future<void> leaveLeague(String id);
   Future<void> deleteAccount();
   void dispose();
 }

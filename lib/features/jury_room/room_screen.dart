@@ -12,15 +12,15 @@ class RoomScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = JuryScope.of(context);
     final r = s.room!;
-    final ready = r.jurors.length == 6;
+    // A jury can sit with four; up to six can join while the host waits.
+    final ready = r.jurors.length >= 4;
     return JuryPage(
       title: r.isPrivate ? 'Private jury room' : 'Finding your jury',
-      dark: true,
       actions: [
         IconButton(
           tooltip: 'Refresh room',
           onPressed: s.busy ? null : s.refresh,
-          icon: const Icon(Icons.refresh, color: JColors.surface),
+          icon: const Icon(Icons.refresh, color: JColors.ink),
         ),
       ],
       bottom: JSpace.isExpanded(context) ? null : _action(context, s, r, ready),
@@ -33,11 +33,13 @@ class RoomScreen extends StatelessWidget {
               main: [
                 const SizedBox(height: 10),
                 ..._heading(s, ready),
-                ChamberArt(seated: r.jurors.length, height: 250),
+                const SizedBox(height: 20),
+                ChamberArt(seated: r.jurors.length, height: 250, framed: true),
+                const SizedBox(height: 16),
                 _status(r, ready),
               ],
               aside: [
-                const Eyebrow('Around the table', dark: true),
+                const Eyebrow('Around the table'),
                 const SizedBox(height: 14),
                 _seats(s, r),
                 const SizedBox(height: 24),
@@ -68,7 +70,8 @@ class RoomScreen extends StatelessWidget {
             ? (r.hostId == s.player!.id
                   ? 'Open the case file'
                   : 'Waiting for the host')
-            : 'Finding ${6 - r.jurors.length} more jurors',
+            : 'Finding ${4 - r.jurors.length} more '
+                  '${4 - r.jurors.length == 1 ? 'juror' : 'jurors'}',
         citron: true,
         loading: s.busy,
         onPressed: r.stage != RoundStage.waiting
@@ -97,21 +100,18 @@ class RoomScreen extends StatelessWidget {
             home(context);
           }
         },
-        style: TextButton.styleFrom(foregroundColor: JColors.onDarkMuted),
+        style: TextButton.styleFrom(foregroundColor: JColors.muted),
         child: const Text('Leave room'),
       ),
     ],
   );
 
   List<Widget> _heading(JuryController s, bool ready) => [
-    Eyebrow(
-      s.isDemo ? 'Simulated room · local demo' : 'Live room · Supabase',
-      dark: true,
-    ),
+    Eyebrow(s.isDemo ? 'Simulated room · local demo' : 'Live room'),
     const SizedBox(height: 14),
     Text(
       ready ? 'The room\nis yours.' : 'Different minds.\nComing together.',
-      style: JType.display(41, JColors.surface),
+      style: JType.display(41, JColors.ink),
     ),
   ];
 
@@ -125,7 +125,9 @@ class RoomScreen extends StatelessWidget {
     children: [
       const SizedBox(height: 22),
       ..._heading(s, ready),
-      ChamberArt(seated: r.jurors.length, height: 240),
+      const SizedBox(height: 20),
+      ChamberArt(seated: r.jurors.length, height: 240, framed: true),
+      const SizedBox(height: 16),
       _status(r, ready),
       const SizedBox(height: 20),
       _seats(s, r),
@@ -144,7 +146,7 @@ class RoomScreen extends StatelessWidget {
           width: 7,
           height: 7,
           decoration: const BoxDecoration(
-            color: JColors.accent,
+            color: JColors.brand,
             shape: BoxShape.circle,
           ),
         ),
@@ -153,7 +155,7 @@ class RoomScreen extends StatelessWidget {
           child: Text(
             '${r.jurors.length} jurors seated',
             style: const TextStyle(
-              color: JColors.surface,
+              color: JColors.ink,
               fontSize: 14,
               fontWeight: FontWeight.w600,
             ),
@@ -164,7 +166,7 @@ class RoomScreen extends StatelessWidget {
             width: 16,
             height: 16,
             child: CircularProgressIndicator(
-              color: JColors.accent,
+              color: JColors.brand,
               strokeWidth: 1.5,
             ),
           ),
@@ -183,7 +185,8 @@ class RoomScreen extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 16),
               decoration: BoxDecoration(
-                color: JColors.raised,
+                color: JColors.surface,
+                border: Border.all(color: JColors.border),
                 borderRadius: BorderRadius.circular(16),
               ),
               child: Column(
@@ -196,7 +199,7 @@ class RoomScreen extends StatelessWidget {
                       height: 42,
                       child: Icon(
                         Icons.person_add_alt_1_outlined,
-                        color: JColors.onDarkMuted,
+                        color: JColors.muted,
                         size: 22,
                       ),
                     ),
@@ -208,7 +211,7 @@ class RoomScreen extends StatelessWidget {
                               : r.jurors[i].name.split(' ').first)
                         : 'Open seat',
                     style: const TextStyle(
-                      color: JColors.surface,
+                      color: JColors.ink,
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
                     ),
@@ -222,10 +225,7 @@ class RoomScreen extends StatelessWidget {
                               ? 'Host'
                               : 'Juror')
                         : 'Joining…',
-                    style: const TextStyle(
-                      color: JColors.onDarkMuted,
-                      fontSize: 10,
-                    ),
+                    style: const TextStyle(color: JColors.muted, fontSize: 10),
                   ),
                 ],
               ),
@@ -238,7 +238,7 @@ class RoomScreen extends StatelessWidget {
   Widget _roomCode(BuildContext context, JuryRound r) => Container(
     padding: const EdgeInsets.fromLTRB(18, 12, 8, 12),
     decoration: BoxDecoration(
-      border: Border.all(color: JColors.raised),
+      border: Border.all(color: JColors.border),
       borderRadius: BorderRadius.circular(16),
     ),
     child: Row(
@@ -247,12 +247,12 @@ class RoomScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Eyebrow('Room code', dark: true),
+              const Eyebrow('Room code'),
               const SizedBox(height: 5),
               Text(
                 r.code,
                 style: const TextStyle(
-                  color: JColors.accent,
+                  color: JColors.brand,
                   fontSize: 23,
                   letterSpacing: 5,
                   fontWeight: FontWeight.w600,
@@ -269,11 +269,7 @@ class RoomScreen extends StatelessWidget {
               toast(context, 'Room code copied: ${r.code}');
             }
           },
-          icon: const Icon(
-            Icons.copy_rounded,
-            color: JColors.surface,
-            size: 20,
-          ),
+          icon: const Icon(Icons.copy_rounded, color: JColors.ink, size: 20),
         ),
       ],
     ),
@@ -281,6 +277,6 @@ class RoomScreen extends StatelessWidget {
 
   Widget _onTable(JuryController s) => Text(
     'On the table: ${s.currentCase.title}',
-    style: const TextStyle(color: JColors.onDarkMuted, fontSize: 13),
+    style: const TextStyle(color: JColors.muted, fontSize: 13),
   );
 }

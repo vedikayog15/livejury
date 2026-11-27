@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import '../../core/models/models.dart';
+import '../../core/models/progress.dart';
 import '../../core/state/jury_controller.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets/chamber_art.dart';
@@ -15,7 +16,6 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  String filter = 'All cases';
   late final AppLifecycleListener _lifecycle;
 
   @override
@@ -39,9 +39,6 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     final s = JuryScope.of(context);
     final featured = s.cases.first;
-    final files = s.cases
-        .where((c) => filter == 'All cases' || c.category == filter)
-        .toList();
     final resume =
         s.room != null &&
         s.room!.stage != RoundStage.complete &&
@@ -54,20 +51,15 @@ class _HomeScreenState extends State<HomeScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: expanded
-              ? _wide(s, featured, files, resume)
-              : _narrow(s, featured, files, resume),
+              ? _wide(s, featured, resume)
+              : _narrow(s, featured, resume),
         ),
       ),
     );
   }
 
   /// Phone and tablet: one column, in reading order.
-  List<Widget> _narrow(
-    JuryController s,
-    CaseFile featured,
-    List<CaseFile> files,
-    bool resume,
-  ) => [
+  List<Widget> _narrow(JuryController s, CaseFile featured, bool resume) => [
     const SizedBox(height: 16),
     _greeting(s),
     const SizedBox(height: 28),
@@ -75,10 +67,12 @@ class _HomeScreenState extends State<HomeScreen> {
     const SizedBox(height: 26),
     ..._featured(s, featured, resume),
     const SizedBox(height: 22),
+    ..._today(s),
+    const SizedBox(height: 22),
     _roomActions(),
-    const SizedBox(height: 30),
-    ..._collection(files),
-    const SizedBox(height: 12),
+    const SizedBox(height: 14),
+    _browseAll(s),
+    const SizedBox(height: 26),
     _quote(),
     const SizedBox(height: 24),
     _footerNote(s),
@@ -87,15 +81,31 @@ class _HomeScreenState extends State<HomeScreen> {
   /// Laptop and desktop: the invitation and the featured case hold the primary
   /// column while the browsable library sits beside them, so the whole lobby is
   /// visible without scrolling on a standard laptop.
-  List<Widget> _wide(
-    JuryController s,
-    CaseFile featured,
-    List<CaseFile> files,
-    bool resume,
-  ) => [
+  List<Widget> _wide(JuryController s, CaseFile featured, bool resume) => [
     // The top bar already carries identity and notifications, so the in-page
     // greeting would only repeat it here.
     const SizedBox(height: 18),
+    // Row one: the invitation beside the note, the same height.
+    IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(
+            flex: 6,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: _headline(s),
+            ),
+          ),
+          const SizedBox(width: 36),
+          Expanded(flex: 5, child: _quote(compact: true)),
+        ],
+      ),
+    ),
+    const SizedBox(height: 30),
+    // Row two: today's case beside today's ritual, their labels and first
+    // cards on the same lines.
     Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -103,13 +113,7 @@ class _HomeScreenState extends State<HomeScreen> {
           flex: 6,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              ..._headline(s),
-              const SizedBox(height: 26),
-              ..._featured(s, featured, resume),
-              const SizedBox(height: 22),
-              _roomActions(),
-            ],
+            children: _featured(s, featured, resume),
           ),
         ),
         const SizedBox(width: 36),
@@ -118,9 +122,26 @@ class _HomeScreenState extends State<HomeScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              ..._collection(files),
+              Row(
+                children: [
+                  const Expanded(child: Eyebrow('Your daily ritual')),
+                  Text(
+                    s.streak.current > 0
+                        ? '${s.streak.current} DAY STREAK'
+                        : 'NEW EACH DAY',
+                    style: JType.caption.copyWith(
+                      fontSize: 10,
+                      color: JColors.muted,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 13),
+              ..._today(s),
               const SizedBox(height: 12),
-              _quote(),
+              _browseAll(s),
+              const SizedBox(height: 12),
+              _roomActions(),
             ],
           ),
         ),
@@ -129,6 +150,131 @@ class _HomeScreenState extends State<HomeScreen> {
     const SizedBox(height: 30),
     _footerNote(s),
   ];
+
+  /// The daily ritual: a sixty-second case and the streak it keeps alive.
+  List<Widget> _today(JuryController s) {
+    final m = s.mini;
+    final answered = s.soloRecordFor(m.key) != null;
+    final streak = s.streak;
+    final days = playedDays(s.player!.history);
+    final today = indiaToday();
+    return [
+      HoverLift(
+        child: Material(
+          color: JColors.surface,
+          borderRadius: BorderRadius.circular(22),
+          child: InkWell(
+            key: const Key('daily-mini'),
+            onTap: () => go(context, '/mini'),
+            borderRadius: BorderRadius.circular(22),
+            child: Padding(
+              padding: const EdgeInsets.all(18),
+              child: Row(
+                children: [
+                  const DepthIcon(
+                    Icons.bolt_rounded,
+                    tone: DepthTone.apricot,
+                    size: 50,
+                  ),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Eyebrow('Daily mini · 60 seconds'),
+                        const SizedBox(height: 5),
+                        Text(m.title, style: JType.display(20)),
+                        const SizedBox(height: 4),
+                        Text(
+                          answered
+                              ? 'Answered. See how everyone voted.'
+                              : m.question,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            color: JColors.muted,
+                            fontSize: 12,
+                            height: 1.5,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Icon(
+                    answered
+                        ? Icons.check_circle_rounded
+                        : Icons.arrow_forward_rounded,
+                    color: answered ? JColors.success : JColors.ink,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+      const SizedBox(height: 12),
+      HoverLift(
+        child: Material(
+          color: JColors.surface,
+          borderRadius: BorderRadius.circular(22),
+          child: InkWell(
+            key: const Key('streak-strip'),
+            onTap: () => go(context, '/streak'),
+            borderRadius: BorderRadius.circular(22),
+            child: Padding(
+              padding: const EdgeInsets.all(18),
+              child: Row(
+                children: [
+                  const DepthIcon(
+                    Icons.local_fire_department_outlined,
+                    tone: DepthTone.clay,
+                    size: 50,
+                  ),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          streak.current == 0
+                              ? 'Start a streak today'
+                              : '${streak.current}-day streak',
+                          style: JType.display(20),
+                        ),
+                        const SizedBox(height: 10),
+                        // Seven days need ~200px; shrink rather than
+                        // overflow on the narrowest phones.
+                        FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: Alignment.centerLeft,
+                          child: Row(
+                            children: [
+                              for (var i = 6; i >= 0; i--) ...[
+                                _DayDot(
+                                  day: today.subtract(Duration(days: i)),
+                                  done: days.contains(
+                                    today.subtract(Duration(days: i)),
+                                  ),
+                                  isToday: i == 0,
+                                ),
+                                if (i > 0) const SizedBox(width: 6),
+                              ],
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const Icon(Icons.calendar_month_outlined),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    ];
+  }
 
   Widget _greeting(JuryController s) => Row(
     children: [
@@ -142,12 +288,12 @@ class _HomeScreenState extends State<HomeScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
-              'LIVE JURY',
-              style: TextStyle(
+            Text(
+              tierFor(s.player!.points).name.toUpperCase(),
+              style: const TextStyle(
                 fontSize: 9,
                 letterSpacing: 1.4,
-                color: JColors.muted,
+                color: JColors.brand,
                 fontWeight: FontWeight.w700,
               ),
             ),
@@ -213,7 +359,7 @@ class _HomeScreenState extends State<HomeScreen> {
           child: Eyebrow(
             featured.dailyReleaseDate == null
                 ? 'Tonight’s featured case'
-                : 'Latest daily case',
+                : (s.dailyIsToday ? 'Today’s case' : 'Latest daily case'),
           ),
         ),
         Text(
@@ -241,7 +387,11 @@ class _HomeScreenState extends State<HomeScreen> {
         children: [
           Stack(
             children: [
-              DossierArt(caseId: featured.id, height: 206),
+              DossierArt(
+                caseId: featured.id,
+                height: 206,
+                hint: '${featured.title} ${featured.summary}',
+              ),
               Positioned(
                 top: 18,
                 left: 18,
@@ -269,7 +419,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       Text(
                         featured.dailyReleaseDate == null
                             ? 'THE STARTER CASE'
-                            : 'AI-GENERATED FICTION',
+                            : 'FICTION',
                         style: const TextStyle(
                           fontSize: 8,
                           color: JColors.surface,
@@ -343,6 +493,29 @@ class _HomeScreenState extends State<HomeScreen> {
                     }
                   },
                 ),
+                if (!resume) ...[
+                  const SizedBox(height: 8),
+                  Center(
+                    child: TextButton.icon(
+                      onPressed: () =>
+                          go(context, '/solo', arguments: featured),
+                      style: TextButton.styleFrom(
+                        foregroundColor: JColors.surface,
+                      ),
+                      icon: Icon(
+                        s.soloRecordFor(featured.id) == null
+                            ? Icons.person_outline_rounded
+                            : Icons.bar_chart_rounded,
+                        size: 18,
+                      ),
+                      label: Text(
+                        s.soloRecordFor(featured.id) == null
+                            ? 'Decide alone'
+                            : 'Your verdict · how everyone voted',
+                      ),
+                    ),
+                  ),
+                ],
               ],
             ),
           ),
@@ -376,51 +549,40 @@ class _HomeScreenState extends State<HomeScreen> {
     ],
   );
 
-  List<Widget> _collection(List<CaseFile> files) => [
-    SectionHeading(
-      'The case collection',
-      action: 'How to play',
-      onAction: () => _showGuide(context),
-    ),
-    const SizedBox(height: 8),
-    const Text(
-      'Small details. Entirely different stories.',
-      style: TextStyle(color: JColors.muted, fontSize: 12),
-    ),
-    const SizedBox(height: 18),
-    Wrap(
-      spacing: 8,
-      runSpacing: 8,
-      children: [
-        for (final f in ['All cases', 'Criminal', 'Civil'])
-          ChoiceChip(
-            label: Text(f),
-            selected: filter == f,
-            onSelected: (_) => setState(() => filter = f),
-            showCheckmark: false,
-            selectedColor: JColors.ink,
-            backgroundColor: JColors.surface,
-            labelStyle: TextStyle(
-              fontSize: 12,
-              color: filter == f ? JColors.surface : JColors.muted,
-            ),
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(24),
-              side: BorderSide.none,
-            ),
+  Widget _browseAll(JuryController s) => HoverLift(
+    distance: 2,
+    child: Material(
+      color: JColors.surface,
+      borderRadius: BorderRadius.circular(18),
+      child: InkWell(
+        key: const Key('browse-cases'),
+        onTap: () => go(context, '/cases', replace: true),
+        borderRadius: BorderRadius.circular(18),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+          child: Row(
+            children: [
+              const DepthIcon(
+                Icons.folder_copy_outlined,
+                tone: DepthTone.glow,
+                size: 40,
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Text(
+                  'Browse all ${s.cases.length} cases',
+                  style: const TextStyle(fontWeight: FontWeight.w700),
+                ),
+              ),
+              const Icon(Icons.arrow_forward_rounded, size: 20),
+            ],
           ),
-      ],
-    ),
-    const SizedBox(height: 18),
-    for (final file in files)
-      Padding(
-        padding: const EdgeInsets.only(bottom: 14),
-        child: _CaseRow(file: file),
+        ),
       ),
-  ];
+    ),
+  );
 
-  Widget _quote() => Container(
+  Widget _quote({bool compact = false}) => Container(
     width: double.infinity,
     clipBehavior: Clip.antiAlias,
     decoration: BoxDecoration(
@@ -449,13 +611,17 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ),
         Padding(
-          padding: const EdgeInsets.all(24),
+          padding: EdgeInsets.all(compact ? 22 : 24),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
               const Eyebrow('A note before you enter'),
-              const SizedBox(height: 15),
-              Text('Be willing to\nbe persuaded.', style: JType.display(29)),
+              SizedBox(height: compact ? 10 : 15),
+              Text(
+                'Be willing to\nbe persuaded.',
+                style: JType.display(compact ? 26 : 29),
+              ),
               const SizedBox(height: 12),
               const Text(
                 'A changed mind is a sign of thought,\nnot defeat.',
@@ -484,49 +650,50 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
     ),
   );
+}
 
-  void _showGuide(BuildContext context) => showModalBottomSheet<void>(
-    context: context,
-    isScrollControlled: true,
-    showDragHandle: true,
-    builder: (ctx) => SafeArea(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(24, 4, 24, 24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'A little curiosity\ngoes a long way.',
-              style: JType.display(32),
-            ),
-            const SizedBox(height: 20),
-            const InfoRow(
-              icon: Icons.search_rounded,
-              title: '01 · Examine the evidence',
-              subtitle:
-                  'Read every exhibit. Notice what it establishes and what it leaves open.',
-            ),
-            const InfoRow(
-              icon: Icons.forum_outlined,
-              title: '02 · Hear another perspective',
-              subtitle:
-                  'Seal a private first impression. Compare arguments with your fellow jurors.',
-            ),
-            const InfoRow(
-              icon: Icons.how_to_vote_outlined,
-              title: '03 · Make a considered call',
-              subtitle:
-                  'Vote with a reason. Earn points for reviewing, explaining, and citing evidence.',
-            ),
-            const SizedBox(height: 20),
-            PrimaryButton('I’m ready', onPressed: () => Navigator.pop(ctx)),
-          ],
-        ),
+/// The short guide to how a case works, shared by the lobby and the cases tab.
+void showHowToPlay(BuildContext context) => showModalBottomSheet<void>(
+  context: context,
+  isScrollControlled: true,
+  showDragHandle: true,
+  builder: (ctx) => SafeArea(
+    child: SingleChildScrollView(
+      padding: const EdgeInsets.fromLTRB(24, 4, 24, 24),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'A little curiosity\ngoes a long way.',
+            style: JType.display(32),
+          ),
+          const SizedBox(height: 20),
+          const InfoRow(
+            icon: Icons.search_rounded,
+            title: '01 · Examine the evidence',
+            subtitle:
+                'Read every exhibit. Notice what it establishes and what it leaves open.',
+          ),
+          const InfoRow(
+            icon: Icons.forum_outlined,
+            title: '02 · Hear another perspective',
+            subtitle:
+                'Seal a private first impression. Compare arguments with your fellow jurors.',
+          ),
+          const InfoRow(
+            icon: Icons.how_to_vote_outlined,
+            title: '03 · Make a considered call',
+            subtitle:
+                'Vote with a reason. Earn points for reviewing, explaining, and citing evidence.',
+          ),
+          const SizedBox(height: 20),
+          PrimaryButton('I’m ready', onPressed: () => Navigator.pop(ctx)),
+        ],
       ),
     ),
-  );
-}
+  ),
+);
 
 class _Meta extends StatelessWidget {
   const _Meta(this.icon, this.text);
@@ -612,8 +779,8 @@ class _RoomAction extends StatelessWidget {
   );
 }
 
-class _CaseRow extends StatelessWidget {
-  const _CaseRow({required this.file});
+class CaseRow extends StatelessWidget {
+  const CaseRow({super.key, required this.file});
   final CaseFile file;
   @override
   Widget build(BuildContext context) => HoverLift(
@@ -640,7 +807,11 @@ class _CaseRow extends StatelessWidget {
                     color: JColors.ink,
                     borderRadius: BorderRadius.circular(13),
                   ),
-                  child: DossierArt(caseId: file.id, height: 100),
+                  child: DossierArt(
+                    caseId: file.id,
+                    height: 100,
+                    hint: '${file.title} ${file.summary}',
+                  ),
                 ),
                 const SizedBox(width: 15),
                 Expanded(
@@ -681,5 +852,33 @@ class _CaseRow extends StatelessWidget {
         ),
       ),
     ),
+  );
+}
+
+class _DayDot extends StatelessWidget {
+  const _DayDot({required this.day, required this.done, required this.isToday});
+  final DateTime day;
+  final bool done, isToday;
+  @override
+  Widget build(BuildContext context) => Column(
+    children: [
+      Container(
+        width: 22,
+        height: 22,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: done ? JColors.brand : JColors.secondary,
+          border: isToday ? Border.all(color: JColors.accent, width: 2) : null,
+        ),
+        child: done
+            ? const Icon(Icons.check_rounded, size: 13, color: JColors.surface)
+            : null,
+      ),
+      const SizedBox(height: 3),
+      Text(
+        const ['M', 'T', 'W', 'T', 'F', 'S', 'S'][day.weekday - 1],
+        style: const TextStyle(fontSize: 9, color: JColors.muted),
+      ),
+    ],
   );
 }

@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../core/config/site_config.dart';
+import 'package:flutter/services.dart';
+import 'package:share_plus/share_plus.dart';
 import '../../core/models/models.dart';
+import '../../core/models/progress.dart';
 import '../../core/state/jury_controller.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets/jury_widgets.dart';
@@ -13,35 +16,12 @@ class ProfileScreen extends StatelessWidget {
     final s = JuryScope.of(context);
     final p = s.player!;
     final badges = [
-      (
-        'Close reader',
-        Icons.auto_stories_outlined,
-        p.history.any((h) => h.reviewed >= 4),
-        'Review every exhibit in a completed case.',
-      ),
-      (
-        'Evidence advocate',
-        Icons.attach_file,
-        p.history.any((h) => h.citations > 0),
-        'Reference evidence during a completed discussion.',
-      ),
-      (
-        'Open mind',
-        Icons.psychology_outlined,
-        p.history.any((h) => h.changedMind),
-        'Revise your first impression after deliberating.',
-      ),
-      (
-        'Regular at the table',
-        Icons.chair_alt_outlined,
-        p.history.length >= 5,
-        'Complete five cases.',
-      ),
+      for (final b in badgesFor(p)) (b.name, b.icon, b.earned, b.description),
     ];
     return JuryPage(
       title: 'Your juror profile',
       back: false,
-      tab: 3,
+      tab: 4,
       actions: [
         IconButton(
           tooltip: 'Edit profile',
@@ -63,6 +43,9 @@ class ProfileScreen extends StatelessWidget {
                       _identity(s, p),
                       const SizedBox(height: 28),
                       _stats(p),
+                      const SizedBox(height: 16),
+                      _tier(p),
+                      ..._personality(context, p),
                       const SizedBox(height: 30),
                       ..._settings(context, s),
                     ],
@@ -85,6 +68,9 @@ class ProfileScreen extends StatelessWidget {
                 _identity(s, p),
                 const SizedBox(height: 28),
                 _stats(p),
+                const SizedBox(height: 16),
+                _tier(p),
+                ..._personality(context, p),
                 const SizedBox(height: 30),
                 ..._badges(badges),
                 const SizedBox(height: 20),
@@ -115,6 +101,112 @@ class ProfileScreen extends StatelessWidget {
       ),
     ],
   );
+
+  Widget _tier(PlayerData p) {
+    final tier = tierFor(p.points), next = nextTier(p.points);
+    return Panel(
+      child: Row(
+        children: [
+          DepthIcon(tier.icon, tone: DepthTone.violet, size: 52),
+          const SizedBox(width: 16),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Eyebrow('Your tier'),
+                const SizedBox(height: 4),
+                Text(tier.name, style: JType.display(24)),
+                const SizedBox(height: 10),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(6),
+                  child: LinearProgressIndicator(
+                    value: tierProgress(p.points),
+                    minHeight: 8,
+                    color: JColors.brand,
+                    backgroundColor: JColors.secondary,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  next == null
+                      ? 'The highest tier. Every case still counts.'
+                      : '${next.minPoints - p.points} points to ${next.name}',
+                  style: const TextStyle(color: JColors.muted, fontSize: 12),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  List<Widget> _personality(BuildContext context, PlayerData p) {
+    final kind = personalityFor(p.history);
+    return [
+      const SizedBox(height: 16),
+      Panel(
+        color: JColors.secondary,
+        child: kind == null
+            ? const Row(
+                children: [
+                  DepthIcon(
+                    Icons.psychology_outlined,
+                    tone: DepthTone.glow,
+                    size: 44,
+                  ),
+                  SizedBox(width: 14),
+                  Expanded(
+                    child: Text(
+                      'Give three verdicts to discover what kind of juror you are.',
+                      style: TextStyle(height: 1.5),
+                    ),
+                  ),
+                ],
+              )
+            : Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      DepthIcon(kind.icon, tone: DepthTone.apricot, size: 48),
+                      const SizedBox(width: 14),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Eyebrow('What kind of juror are you'),
+                            const SizedBox(height: 4),
+                            Text(kind.name, style: JType.display(22)),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 10),
+                  Text(kind.description, style: const TextStyle(height: 1.6)),
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: TextButton.icon(
+                      onPressed: () async {
+                        final text =
+                            '⚖️ On Live Jury I’m ${kind.name}.\n${kind.description}\nWhat kind of juror are you? https://live-jury.web.app';
+                        try {
+                          await Share.share(text);
+                        } catch (_) {
+                          await Clipboard.setData(ClipboardData(text: text));
+                          if (context.mounted) toast(context, 'Copied.');
+                        }
+                      },
+                      icon: const Icon(Icons.ios_share_rounded, size: 18),
+                      label: const Text('Share'),
+                    ),
+                  ),
+                ],
+              ),
+      ),
+    ];
+  }
 
   Widget _stats(PlayerData p) => Panel(
     color: JColors.ink,
@@ -247,6 +339,15 @@ class ProfileScreen extends StatelessWidget {
       const Divider(),
     ],
     InfoRow(
+      icon: Icons.local_fire_department_outlined,
+      tone: DepthTone.apricot,
+      title: 'Your streak',
+      subtitle:
+          '${streakFor(s.player!.history).current}-day streak · see your calendar',
+      onTap: () => go(context, '/streak'),
+    ),
+    const Divider(),
+    InfoRow(
       icon: Icons.settings_outlined,
       tone: DepthTone.violet,
       title: 'Your preferences',
@@ -264,7 +365,7 @@ class ProfileScreen extends StatelessWidget {
           title: Text('The Jury Room', style: JType.display(28)),
           content: const SingleChildScrollView(
             child: Text(
-              'Version 1.0.0\n\nA social deliberation game for curious minds. Every case, character, document, and statement is fictional.\n\nYour score reflects participation and evidence review, not legal expertise.\n\nDemo data is stored on this device. Connected accounts store profile and game records in the configured Supabase project. Ballots are account-linked and visible only to their owner; other jurors see only the final aggregate.\n\nRespect other jurors. Challenge ideas, avoid personal data, and use mute or report when needed.',
+              'Version 1.1.0\n\nA social deliberation game for curious minds. Every case, character, document, and statement is fictional.\n\nYour score reflects participation and evidence review, not legal expertise.\n\nDemo data is stored on this device. Connected accounts store profile and game records in the configured Supabase project. Ballots are account-linked and visible only to their owner; other jurors see only the final aggregate.\n\nRespect other jurors. Challenge ideas, avoid personal data, and use mute or report when needed.',
             ),
           ),
           actions: [
@@ -329,7 +430,7 @@ class ProfileScreen extends StatelessWidget {
     const SizedBox(height: 20),
     const Center(
       child: Text(
-        'LIVE JURY · 1.0.0',
+        'LIVE JURY · 1.1.0',
         style: TextStyle(
           fontSize: 10,
           color: JColors.muted,
@@ -348,7 +449,7 @@ class ProfileEditScreen extends StatefulWidget {
 
 class _ProfileEditScreenState extends State<ProfileEditScreen> {
   TextEditingController? name;
-  bool haptics = true, notifications = true;
+  bool haptics = true, notifications = true, emailDigest = false;
   final form = GlobalKey<FormState>();
   @override
   void didChangeDependencies() {
@@ -358,6 +459,7 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
       name = TextEditingController(text: p.name);
       haptics = p.haptics;
       notifications = p.notifications;
+      emailDigest = p.emailDigest;
     }
   }
 
@@ -379,6 +481,8 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
         onPressed: () async {
           if (!form.currentState!.validate()) return;
           if (await s.updateProfile(name!.text, haptics, notifications) &&
+              (emailDigest == s.player!.emailDigest ||
+                  await s.setEmailDigest(emailDigest)) &&
               context.mounted) {
             toast(context, 'Your preferences are saved.');
             Navigator.pop(context);
@@ -422,6 +526,19 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
               value: notifications,
               onChanged: (v) => setState(() => notifications = v),
             ),
+            if (!s.isDemo) ...[
+              const Divider(),
+              SwitchListTile.adaptive(
+                key: const Key('email-digest'),
+                contentPadding: EdgeInsets.zero,
+                title: const Text('Daily case email'),
+                subtitle: const Text(
+                  'Today’s case and mini case teaser, each morning. Unsubscribe any time.',
+                ),
+                value: emailDigest,
+                onChanged: (v) => setState(() => emailDigest = v),
+              ),
+            ],
             const SizedBox(height: 26),
             Panel(
               color: JColors.secondary,

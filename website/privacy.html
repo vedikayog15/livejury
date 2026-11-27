@@ -61,7 +61,7 @@
       <div>
         <span class="eyebrow reveal">Privacy policy</span>
         <h1 class="reveal" data-delay="1">Your data in Live Jury</h1>
-        <p class="reveal" data-delay="2">Effective 4 November 2026 · Applies to the Live Jury Android app, the web app and this website.</p>
+        <p class="reveal" data-delay="2">Effective 27 November 2026 · Applies to the Live Jury Android app, the web app and this website.</p>
       </div>
     </div>
   </div>
@@ -97,6 +97,9 @@
           <li><strong>Account details:</strong> your email address and password. Passwords are stored only as a secure hash by our authentication provider. We never see them.</li>
           <li><strong>Profile:</strong> your display name, points and in-app preferences (haptics, notifications).</li>
           <li><strong>Game activity:</strong> rooms you join, exhibits you review, your ballots and written reasons, chat messages you send in a jury room, and your case journal.</li>
+          <li><strong>Solo and daily verdicts:</strong> your verdict and reason on cases you play alone, the daily case and the daily mini case, and the days you played (for your streak).</li>
+          <li><strong>Leagues:</strong> the leagues you create or join.</li>
+          <li><strong>Email preference:</strong> whether you turned on the optional daily case email.</li>
           <li><strong>Safety records:</strong> messages you report, and reports made about your messages.</li>
           <li><strong>In-app notices:</strong> notifications shown inside the app and whether you have read them.</li>
         </ul>
@@ -109,8 +112,11 @@
           <li>To sign you in and keep your profile and progress across devices.</li>
           <li>To run jury rooms: seating you with other jurors, showing your display name and messages to people in the same room, and calculating results and points.</li>
           <li>To show the leaderboard, which lists display names and points.</li>
+          <li>To show league standings: members of a league you join see your display name, tier and points.</li>
+          <li>To show &ldquo;how everyone voted&rdquo; on a case. This is a combined count only; your individual verdict is never shown to others.</li>
           <li>To keep conversations respectful, by reviewing reported messages and suspending accounts that break the rules.</li>
           <li>To send password-reset emails when you ask for one.</li>
+          <li>If you turn it on, to send the daily case email. Every email has an unsubscribe link, and you can turn it off in the app any time.</li>
         </ul>
         <p>Your individual ballots are visible only to you. Other jurors see only the room's combined result. We do not sell or rent your data, or share it for advertising.</p>
       </section>
@@ -119,6 +125,7 @@
         <h2><span class="icon night"><svg><use href="#i-globe"/></svg></span>Who processes it</h2>
         <ul>
           <li><strong>Supabase</strong> hosts our database and handles authentication and email. All data is encrypted in transit (HTTPS/TLS).</li>
+          <li><strong>Resend</strong> delivers the optional daily case email, using only your email address and display name.</li>
           <li><strong>Google Firebase Hosting</strong> serves the web version of the app.</li>
           <li><strong>GitHub Pages</strong> serves this website.</li>
         </ul>

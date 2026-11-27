@@ -6,6 +6,8 @@ import '../data/admin_repository.dart';
 import '../data/demo_repository.dart';
 import '../data/jury_repository.dart';
 import '../data/demo_cases.dart';
+import '../data/mini_cases.dart';
+import '../models/progress.dart';
 import '../models/models.dart';
 
 class JuryController extends ChangeNotifier {
@@ -16,10 +18,20 @@ class JuryController extends ChangeNotifier {
     this.configurationError,
     this.simulationInterval = const Duration(milliseconds: 850),
   }) {
-    _recoverySubscription = cloudRepository?.passwordRecoveryEvents.listen((_) {
-      recoveryRequired = true;
-      _emit();
-    });
+    _recoverySubscription = cloudRepository?.passwordRecoveryEvents.listen(
+      (_) {
+        recoveryRequired = true;
+        error = null;
+        _emit();
+      },
+      // A link that was already used, has expired, or was cut short by the
+      // mail app arrives as an error rather than a session.
+      onError: (Object _) {
+        error =
+            'That email link has expired or was already used. Request a new one from the sign-in screen.';
+        _emit();
+      },
+    );
     // A confirmation link signs the user in behind the sign-in form; pick the
     // new session up so they land in the lobby instead of a stale form.
     _signedInSubscription = cloudRepository?.signedInEvents.listen((_) {
@@ -27,7 +39,7 @@ class JuryController extends ChangeNotifier {
         confirmationEmail = null;
         restoreCloud();
       }
-    });
+    }, onError: (Object _) {});
   }
   StreamSubscription<void>? _signedInSubscription;
 
@@ -64,6 +76,30 @@ class JuryController extends ChangeNotifier {
   PlayerData? player;
   List<CaseFile> cases = demoCases;
   List<RankingEntry> leaders = [];
+
+  /// Today's sixty-second case, the same for everyone.
+  MiniCase mini = miniForDay(indiaToday());
+  List<League> myLeagues = [];
+
+  /// Results of solo verdicts given this session, for the reveal screen.
+  final Map<String, SoloResult> soloResults = {};
+
+  /// Today's daily case, or the latest one while today's is still on its way.
+  CaseFile? get dailyCase {
+    final daily = cases.where((c) => c.dailyReleaseDate != null).toList()
+      ..sort((a, b) => b.dailyReleaseDate!.compareTo(a.dailyReleaseDate!));
+    return daily.isEmpty ? null : daily.first;
+  }
+
+  bool get dailyIsToday =>
+      dailyCase?.dailyReleaseDate ==
+      indiaToday().toIso8601String().substring(0, 10);
+
+  /// This juror's solo or mini verdict on a case, if they gave one.
+  CaseRecord? soloRecordFor(String caseKey) => player?.history
+      .where((r) => r.caseId == caseKey && !r.isRoom)
+      .firstOrNull;
+  Streak get streak => streakFor(player?.history ?? const []);
   bool busy = false;
   String? error;
   bool _disposed = false;
@@ -134,6 +170,8 @@ class JuryController extends ChangeNotifier {
     } catch (e) {
       error = switch (e) {
         JuryException() => e.message,
+        AuthException(code: 'otp_expired') =>
+          'That code is wrong or has expired. Check the latest email, or send a new code.',
         AuthException(code: 'over_email_send_rate_limit') =>
           'Too many emails were sent just now. Wait a few minutes, then try again.',
         AuthException() => e.message,
@@ -170,6 +208,11 @@ class JuryController extends ChangeNotifier {
       name: name,
       create: create,
     );
+    await _enter(repo, p);
+  });
+
+  /// Finishes signing in once the account has a session.
+  Future<void> _enter(JuryRepository repo, PlayerData p) async {
     final files = await repo.loadCases();
     if (files.isEmpty) {
       throw const JuryException(
@@ -181,7 +224,111 @@ class JuryController extends ChangeNotifier {
     cases = files;
     _watch();
     leaders = await repo.rankings();
+    await _loadMini(repo);
+  }
+
+  Future<void> _loadMini(JuryRepository repo) async {
+    try {
+      mini = await repo.todayMini();
+    } catch (_) {
+      // The local library has the same rotation, so the day still has a mini.
+      mini = miniForDay(indiaToday());
+    }
+  }
+
+  /// Gives a solo verdict on a case, today's case or today's mini.
+  Future<SoloResult?> giveSoloVerdict(
+    String caseKey,
+    Decision decision, {
+    String reason = '',
+    int reviewed = 0,
+  }) async {
+    SoloResult? result;
+    final ok = await perform(() async {
+      final r = await _repository!.submitSolo(
+        caseKey,
+        decision,
+        reason: reason,
+        reviewed: reviewed,
+      );
+      soloResults[caseKey] = r;
+      result = r;
+      // The server owns history and points; refresh so streaks and tiers move.
+      if (!_repository!.isDemo) player = await _repository!.loadPlayer();
+      if (player?.haptics ?? false) HapticFeedback.mediumImpact();
+    });
+    return ok ? result : null;
+  }
+
+  /// How everyone voted on a case. Quietly null when offline.
+  Future<CaseSplit?> loadSplit(String caseKey) async {
+    try {
+      return await _repository?.caseSplit(caseKey);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  Future<bool> loadLeagues() => perform(() async {
+    myLeagues = await _repository!.leagues();
   });
+  Future<String?> createLeague(String name) async {
+    String? code;
+    final ok = await perform(() async {
+      code = await _repository!.createLeague(name.trim());
+      myLeagues = await _repository!.leagues();
+    });
+    return ok ? code : null;
+  }
+
+  Future<bool> joinLeague(String code) => perform(() async {
+    await _repository!.joinLeague(code.trim().toUpperCase());
+    myLeagues = await _repository!.leagues();
+  });
+  Future<bool> leaveLeague(String id) => perform(() async {
+    await _repository!.leaveLeague(id);
+    myLeagues = await _repository!.leagues();
+  });
+
+  Future<bool> setEmailDigest(bool on) => perform(() async {
+    final old = player!.emailDigest;
+    player!.emailDigest = on;
+    try {
+      await _repository!.savePlayer(player!);
+    } catch (_) {
+      player!.emailDigest = old;
+      rethrow;
+    }
+  });
+
+  /// Confirms a new account with the code from its welcome email, then signs
+  /// straight in.
+  Future<bool> confirmEmail(String code) => perform(() async {
+    final email = confirmationEmail;
+    if (cloudRepository == null || email == null) return;
+    await cloudRepository!.verifySignupCode(email, code);
+    confirmationEmail = null;
+    await _enter(cloudRepository!, await cloudRepository!.loadPlayer());
+  });
+
+  /// The address a password-reset code was sent to, while the user enters it.
+  String? recoveryEmail;
+
+  /// Checks the reset code. A valid code opens the new-password step.
+  Future<bool> verifyRecoveryCode(String code) => perform(() async {
+    final email = recoveryEmail;
+    if (cloudRepository == null || email == null) return;
+    await cloudRepository!.verifyRecoveryCode(email, code);
+    recoveryEmail = null;
+    recoveryRequired = true;
+  });
+  void cancelCodeEntry() {
+    recoveryEmail = null;
+    confirmationEmail = null;
+    error = null;
+    _emit();
+  }
+
   Future<void> restoreCloud() async {
     if (cloudRepository?.currentUserId == null) return;
     await perform(() async {
@@ -192,6 +339,7 @@ class JuryController extends ChangeNotifier {
       player = p;
       cases = files;
       _watch();
+      await _loadMini(cloudRepository!);
     });
   }
 
@@ -224,6 +372,7 @@ class JuryController extends ChangeNotifier {
       );
     }
     await cloudRepository!.resetPassword(email);
+    recoveryEmail = email;
   });
   Future<bool> resendConfirmation() => perform(() async {
     final email = confirmationEmail;
