@@ -359,7 +359,7 @@ class _HomeScreenState extends State<HomeScreen> {
           child: Eyebrow(
             featured.dailyReleaseDate == null
                 ? 'Tonight’s featured case'
-                : (s.dailyIsToday ? 'Today’s case' : 'Latest daily case'),
+                : (s.weeklyIsCurrent ? 'This week’s case' : 'Latest case'),
           ),
         ),
         Text(
@@ -387,11 +387,7 @@ class _HomeScreenState extends State<HomeScreen> {
         children: [
           Stack(
             children: [
-              DossierArt(
-                caseId: featured.id,
-                height: 206,
-                hint: '${featured.title} ${featured.summary}',
-              ),
+              CaseArtwork(file: featured, height: 206),
               Positioned(
                 top: 18,
                 left: 18,
@@ -807,11 +803,7 @@ class CaseRow extends StatelessWidget {
                     color: JColors.ink,
                     borderRadius: BorderRadius.circular(13),
                   ),
-                  child: DossierArt(
-                    caseId: file.id,
-                    height: 100,
-                    hint: '${file.title} ${file.summary}',
-                  ),
+                  child: CaseArtwork(file: file, height: 100),
                 ),
                 const SizedBox(width: 15),
                 Expanded(

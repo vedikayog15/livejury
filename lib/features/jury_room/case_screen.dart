@@ -115,11 +115,7 @@ class _CaseScreenState extends State<CaseScreen> {
       color: JColors.ink,
       borderRadius: BorderRadius.circular(20),
     ),
-    child: DossierArt(
-      caseId: c.id,
-      height: 170,
-      hint: '${c.title} ${c.summary}',
-    ),
+    child: CaseArtwork(file: c, height: 170),
   );
 
   Widget _toggle() => SegmentedButton<bool>(

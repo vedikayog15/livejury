@@ -531,9 +531,9 @@ class _ProfileEditScreenState extends State<ProfileEditScreen> {
               SwitchListTile.adaptive(
                 key: const Key('email-digest'),
                 contentPadding: EdgeInsets.zero,
-                title: const Text('Daily case email'),
+                title: const Text('Daily email'),
                 subtitle: const Text(
-                  'Today’s case and mini case teaser, each morning. Unsubscribe any time.',
+                  'The day’s 60-second case each morning, and each new weekly case. Unsubscribe any time.',
                 ),
                 value: emailDigest,
                 onChanged: (v) => setState(() => emailDigest = v),

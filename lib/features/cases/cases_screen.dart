@@ -13,11 +13,11 @@ class CasesScreen extends StatefulWidget {
 }
 
 class _CasesScreenState extends State<CasesScreen> {
-  static const _filters = ['All', 'Criminal', 'Civil', 'Daily'];
+  static const _filters = ['All', 'Criminal', 'Civil', 'Weekly'];
   String _filter = 'All';
 
   bool _matches(CaseFile c) => switch (_filter) {
-    'Daily' => c.dailyReleaseDate != null,
+    'Weekly' => c.dailyReleaseDate != null,
     'All' => true,
     _ => c.category == _filter,
   };
@@ -84,7 +84,7 @@ class _CasesScreenState extends State<CasesScreen> {
           if (files.isEmpty)
             const EmptyState(
               title: 'Nothing here yet.',
-              body: 'A new daily case arrives every morning.',
+              body: 'A new case arrives every week.',
               icon: Icons.folder_open_outlined,
             )
           else if (expanded)

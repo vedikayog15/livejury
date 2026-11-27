@@ -75,14 +75,16 @@ select eng_test.expect_error('select public.jury_solo_verdict(''glass-hour'',''r
 reset role;
 select eng_test.check_that((select not email_digest from public.profiles where id='00000000-0000-0000-0000-100000000006'),'unsubscribing turns the email off');
 
--- The digest sends at most once a day, only once today's case is out.
-select eng_test.check_that((public.jury_digest_plan()->>'reason')='no_case_today','no digest before the daily case');
+-- The email goes out daily with the mini, even in a week with no new case.
+select set_config('eng.plan',public.jury_digest_plan()::text,true);
+select eng_test.check_that((current_setting('eng.plan')::jsonb->>'claimed')::boolean and current_setting('eng.plan')::jsonb->'case'='null'::jsonb,'the daily email goes out without a weekly case');
+select public.jury_digest_release((current_setting('eng.plan')::jsonb->>'day')::date);
 
 insert into public.cases(id,payload,daily_release_date) select 'daily-test',payload||'{"title":"Daily Trial"}',(now() at time zone 'Asia/Kolkata')::date from public.cases where id='last-light';
-select eng_test.check_that((select count(*)=6 from public.notifications where title='Today’s case is live'),'a daily release notifies every juror');
+select eng_test.check_that((select count(*)=6 from public.notifications where title='This week’s case is live'),'a weekly release notifies every juror');
 update public.profiles set email_digest=true where id='00000000-0000-0000-0000-100000000005';
 select set_config('eng.plan',public.jury_digest_plan()::text,true);
-select eng_test.check_that((current_setting('eng.plan')::jsonb->>'claimed')::boolean and current_setting('eng.plan')::jsonb->'case'->>'title'='Daily Trial','the digest claims today with today''s case');
+select eng_test.check_that((current_setting('eng.plan')::jsonb->>'claimed')::boolean and current_setting('eng.plan')::jsonb->'case'->>'title'='Daily Trial' and (current_setting('eng.plan')::jsonb->>'new_case')::boolean,'the email carries the week''s case, marked new on release day');
 select eng_test.check_that(jsonb_array_length(current_setting('eng.plan')::jsonb->'recipients')=1 and current_setting('eng.plan')::jsonb->'mini' is not null,'the digest carries recipients and the mini teaser');
 select eng_test.check_that((public.jury_digest_plan()->>'reason')='already_sent','a second call the same day sends nothing');
 select public.jury_digest_release((current_setting('eng.plan')::jsonb->>'day')::date);

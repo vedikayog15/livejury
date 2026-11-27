@@ -21,6 +21,10 @@ const draft = {
   parties: "Meren Events and Naro Displays",
   debrief:
     "The gate entry (E2) supports timely arrival. The dock receipt (E3) supports later acceptance. The agreement (E1) leaves room for interpretation about which event counted as delivery.",
+  artBrief: {
+    scene: "A loading bay at dusk, one display crate under a single warm lamp, rain on the tarmac.",
+    alt: "A crate waiting in an empty loading bay at dusk",
+  },
   evidence: ["Agreement", "Gate record", "Dock receipt", "Staff statement"].map(
     (title, index) => ({
       title,
@@ -42,14 +46,17 @@ const draft = {
 function mockRun(options: {
   published?: boolean;
   approved?: boolean;
+  /** Reviews to give in order; the last one repeats. */
+  approvals?: boolean[];
   caseDraft?: unknown;
+  revisedDraft?: unknown;
   geminiStatus?: number;
   firstGeminiStatus?: number;
   geminiError?: Error;
   unsupportedClaims?: string[];
 } = {}) {
   const calls: { route: string; body: Record<string, unknown> }[] = [];
-  let geminiCalls = 0;
+  let reviews = 0;
   const environment: Record<string, string> = {
     DAILY_CASE_JOB_TOKEN: jobToken,
     GEMINI_API_KEY: "stub-key",
@@ -70,18 +77,26 @@ function mockRun(options: {
         return new Response(null, { status: options.firstGeminiStatus });
       }
       if (options.geminiStatus) return new Response(null, { status: options.geminiStatus });
+      // Answer as whichever role the system instruction asks for.
+      const instruction = String(
+        (init?.body && JSON.parse(String(init.body)).systemInstruction?.parts?.[0]?.text) ?? "",
+      );
+      const approvals = options.approvals ?? [options.approved !== false];
+      const approved = approvals[Math.min(reviews, approvals.length - 1)];
       const text = JSON.stringify(
-        geminiCalls++ === 0
-          ? options.caseDraft ?? draft
-          : {
-            unsupportedClaims: options.unsupportedClaims ?? [],
+        instruction.startsWith("You review")
+          ? (reviews++, {
+            unsupportedClaims: approved ? [] : options.unsupportedClaims ?? [],
             content: true,
             originality: true,
             timeline: true,
             evidence: true,
-            fairness: options.approved !== false,
+            fairness: options.unsupportedClaims ? true : approved,
             debrief: true,
-          },
+          })
+          : instruction.startsWith("You revise")
+          ? options.revisedDraft ?? draft
+          : options.caseDraft ?? draft,
       );
       return Response.json({
         candidates: [{ finishReason: "STOP", content: { parts: [{ text }] } }],
@@ -145,7 +160,8 @@ test("declined reviews and inconsistent timelines never reach publication", asyn
   const response = await declined.invoke();
   assert.equal(response.status, 422);
   assert.deepEqual(await response.json(), { status: "draft_rejected", day, issue: "fairness" });
-  assert.equal(declined.calls.length, 3);
+  // Draft, review, one revision, a second review: then it gives up.
+  assert.equal(declined.calls.length, 5);
 
   const malformed = mockRun({
     caseDraft: {
@@ -162,12 +178,13 @@ test("declined reviews and inconsistent timelines never reach publication", asyn
 
 test("an unsupported claim blocks release even when the reviewer marks every other check true", async () => {
   const { calls, invoke } = mockRun({
+    approved: false,
     unsupportedClaims: ["The debrief attributes the witness statement to the accused."],
   });
   assert.deepEqual(await (await invoke()).json(), {
     status: "draft_rejected", day, issue: "unsupported_claims",
   });
-  assert.equal(calls.length, 3);
+  assert.equal(calls.length, 5);
 });
 
 test("requires dated sources and two valid debrief citations", async () => {
@@ -241,4 +258,35 @@ test("recovers from a Gemini 503 with a fallback model and still reviews the dra
   assert.deepEqual(calls[1].body.systemInstruction, calls[2].body.systemInstruction);
   assert.notDeepEqual(calls[2].body.systemInstruction, calls[3].body.systemInstruction);
   assert.equal(calls[4].route, "jury_publish_daily_case");
+});
+
+test("a flagged draft is revised once and published when the revision passes", async () => {
+  const revised = { ...draft, title: "A Late Arrival, Revised" };
+  const { calls, invoke } = mockRun({ approvals: [false, true], revisedDraft: revised });
+  assert.deepEqual(await (await invoke()).json(), { status: "published", day });
+  const instructions = calls
+    .filter((call) => call.route.endsWith(":generateContent"))
+    .map((call) => String((call.body.systemInstruction as { parts: { text: string }[] }).parts[0].text).slice(0, 11));
+  assert.deepEqual(instructions, ["You write o", "You review ", "You revise ", "You review "]);
+  const reviserInput = JSON.parse(
+    String((calls[3].body.contents as { parts: { text: string }[] }[])[0].parts[0].text),
+  );
+  assert.equal(reviserInput.review.fairness, false);
+  assert.equal(reviserInput.draft.title, draft.title);
+  assert.equal((calls.at(-1)!.body.p_payload as { title: string }).title, revised.title);
+});
+
+test("the art brief travels with the case, and a weak one is dropped without failing", async () => {
+  const good = mockRun();
+  await good.invoke();
+  const payload = good.calls.at(-1)!.body.p_payload as {
+    art_brief: { scene: string; alt: string };
+    difficulty: string;
+  };
+  assert.equal(payload.art_brief.scene, draft.artBrief.scene);
+  assert.equal(payload.difficulty, "Weekly case");
+
+  const weak = mockRun({ caseDraft: { ...draft, artBrief: { scene: "short", alt: "x" } } });
+  assert.equal((await (await weak.invoke()).json()).status, "published");
+  assert.equal("art_brief" in (weak.calls.at(-1)!.body.p_payload as object), false);
 });

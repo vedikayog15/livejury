@@ -6,6 +6,8 @@ import 'package:live_jury_room/core/data/mini_cases.dart';
 import 'package:live_jury_room/core/models/models.dart';
 import 'package:live_jury_room/core/models/progress.dart';
 import 'package:live_jury_room/core/state/jury_controller.dart';
+import 'package:live_jury_room/core/data/demo_cases.dart';
+import 'package:live_jury_room/design/widgets/chamber_art.dart';
 
 CaseRecord _record(
   DateTime date, {
@@ -101,6 +103,48 @@ void main() {
       expect(a.id, 'm01');
       expect(b.id, 'm02');
       expect(miniForDay(DateTime.utc(2026, 1, 22)).id, 'm01');
+    });
+  });
+
+  group('weekly case artwork', () {
+    test('only an https illustration is accepted', () {
+      final base = demoCases.first.toJson();
+      expect(
+        CaseFile.fromJson({
+          ...base,
+          'art_url': 'https://cdn.test/a.png',
+        }).artUrl,
+        'https://cdn.test/a.png',
+      );
+      expect(
+        CaseFile.fromJson({...base, 'art_url': 'javascript:x'}).artUrl,
+        isNull,
+      );
+      expect(CaseFile.fromJson(base).artUrl, isNull);
+    });
+
+    testWidgets('the drawing shows until there is an illustration', (
+      tester,
+    ) async {
+      final drawnOnly = demoCases.first;
+      await tester.pumpWidget(
+        MaterialApp(home: CaseArtwork(file: drawnOnly, height: 120)),
+      );
+      expect(find.byType(DossierArt), findsOneWidget);
+      expect(find.byType(Image), findsNothing);
+
+      final illustrated = CaseFile.fromJson({
+        ...drawnOnly.toJson(),
+        'art_url': 'https://cdn.test/a.png',
+        'art_alt': 'A gallery at night',
+      });
+      await tester.pumpWidget(
+        MaterialApp(home: CaseArtwork(file: illustrated, height: 120)),
+      );
+      // The drawing stays underneath while the image loads or if it fails.
+      expect(find.byType(DossierArt), findsOneWidget);
+      expect(find.byType(Image), findsOneWidget);
+      expect(find.bySemanticsLabel('A gallery at night'), findsOneWidget);
     });
   });
 

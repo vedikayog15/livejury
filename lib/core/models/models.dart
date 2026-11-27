@@ -60,6 +60,8 @@ class CaseFile {
     required this.evidence,
     required this.debrief,
     this.dailyReleaseDate,
+    this.artUrl,
+    this.artAlt,
   });
   final String id,
       number,
@@ -73,6 +75,9 @@ class CaseFile {
       debrief;
   final int minutes;
   final String? dailyReleaseDate;
+
+  /// The weekly case's illustration, once the art job has made one.
+  final String? artUrl, artAlt;
   final List<Map<String, String>> timeline;
   final List<Exhibit> evidence;
   bool get isCivil => category == 'Civil';
@@ -97,6 +102,8 @@ class CaseFile {
     'evidence': evidence.map((e) => e.toJson()).toList(),
     'debrief': debrief,
     if (dailyReleaseDate != null) 'daily_release_date': dailyReleaseDate,
+    if (artUrl != null) 'art_url': artUrl,
+    if (artAlt != null) 'art_alt': artAlt,
   };
   factory CaseFile.fromJson(Map<String, dynamic> j) => CaseFile(
     id: j['id'],
@@ -117,6 +124,13 @@ class CaseFile {
         .toList(),
     debrief: j['debrief'],
     dailyReleaseDate: j['daily_release_date'],
+    // Only an https image is shown; anything else falls back to the drawing.
+    artUrl:
+        (j['art_url'] is String &&
+            (j['art_url'] as String).startsWith('https://'))
+        ? j['art_url']
+        : null,
+    artAlt: j['art_alt'],
   );
 }
 

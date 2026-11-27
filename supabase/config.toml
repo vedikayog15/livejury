@@ -5,3 +5,6 @@ verify_jwt = false
 
 [functions.send-daily-digest]
 verify_jwt = false
+
+[functions.generate-case-art]
+verify_jwt = false

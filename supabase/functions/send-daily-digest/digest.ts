@@ -1,18 +1,26 @@
 import { timingSafeEqual } from "node:crypto";
 
-// Sends the daily email: today's case and the sixty-second mini teaser, to
-// players who opted in. The database claims each day once, so repeated
+// Sends the daily email to players who opted in: the day's sixty-second mini
+// case, and this week's case, leading the email on its release day. The database claims each day once, so repeated
 // scheduler calls never send twice; a failed send releases the claim.
 
 type ReadEnv = (name: string) => string | undefined;
 type Recipient = { email: string; name: string; token: string };
-type CasePayload = { title: string; subtitle?: string; question?: string; category?: string };
+type CasePayload = {
+  title: string;
+  subtitle?: string;
+  question?: string;
+  category?: string;
+  art_url?: string;
+  art_alt?: string;
+};
 type MiniPayload = { title: string; question: string } | null;
 type Plan = {
   day: string;
   claimed: boolean;
   reason?: string;
-  case?: CasePayload;
+  case?: CasePayload | null;
+  new_case?: boolean;
   mini?: MiniPayload;
   recipients?: Recipient[];
 };
@@ -40,27 +48,49 @@ const escape = (text: string) =>
 
 /** The email for one recipient. Exported for tests. */
 export function buildDigest(
-  plan: { case: CasePayload; mini?: MiniPayload; day: string },
+  plan: { case?: CasePayload | null; new_case?: boolean; mini?: MiniPayload; day: string },
   recipient: Recipient,
   site: string,
 ) {
-  const c = plan.case;
+  const c = plan.case ?? null;
+  const m = plan.mini ?? null;
+  const leadWithCase = Boolean(c && plan.new_case);
   const unsubscribe = `${site}/unsubscribe?token=${encodeURIComponent(recipient.token)}`;
   const first = recipient.name.split(" ")[0] || "juror";
-  const subject = `Today on Live Jury: ${c.title}`;
-  const mini = plan.mini
-    ? `<tr><td style="padding:0 40px 8px 40px;">
+  const subject = leadWithCase
+    ? `New this week on Live Jury: ${c!.title}`
+    : m
+    ? `Today's 60-second case: ${m.title}`
+    : `Live Jury: ${c?.title ?? "a case is waiting"}`;
+  const button = (label: string) =>
+    `<tr><td style="padding:0 40px 24px 40px;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+      <td style="border-radius:14px;background:#f5caa5;background-image:linear-gradient(180deg,#fad6b6,#f5caa5 45%,#f0c09a);">
+        <a href="${site}" style="display:inline-block;padding:15px 26px;font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:700;color:#101426;text-decoration:none;border-radius:14px;">${label} &rarr;</a>
+      </td></tr></table></td></tr>`;
+  const caseBlock = c
+    ? `${leadWithCase && c.art_url ? `<tr><td style="padding:0;"><img src="${escape(c.art_url)}" width="560" alt="${escape(c.art_alt ?? "")}" style="display:block;width:100%;height:auto;border:0;"></td></tr>` : ""}
+      <tr><td style="padding:28px 40px 0 40px;font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;color:#6554b8;">${leadWithCase ? "NEW THIS WEEK" : "THIS WEEK&rsquo;S CASE"} &middot; ${escape((c.category ?? "").toUpperCase())} &middot; FICTION</td></tr>
+      <tr><td style="padding:10px 40px 0 40px;font-family:Georgia,'Times New Roman',serif;font-size:${leadWithCase ? 30 : 24}px;line-height:1.2;color:#101426;">${escape(c.title)}</td></tr>
+      ${c.subtitle ? `<tr><td style="padding:8px 40px 0 40px;font-family:Arial,Helvetica,sans-serif;font-size:15px;color:#646579;">${escape(c.subtitle)}</td></tr>` : ""}
+      <tr><td style="padding:16px 40px 22px 40px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.65;color:#2b2f45;">${escape(c.question ?? "A new case is waiting for your verdict.")}</td></tr>`
+    : "";
+  const miniBlock = m
+    ? `<tr><td style="padding:${leadWithCase ? "0" : "28px"} 40px 8px 40px;">
         <div style="border-radius:16px;background:#ece9f5;padding:18px 20px;">
-          <div style="font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;color:#6554b8;">60-SECOND CASE</div>
-          <div style="font-family:Georgia,'Times New Roman',serif;font-size:20px;color:#101426;padding-top:6px;">${escape(plan.mini.title)}</div>
-          <div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.6;color:#2b2f45;padding-top:6px;">${escape(plan.mini.question)}</div>
+          <div style="font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;color:#6554b8;">TODAY&rsquo;S 60-SECOND CASE</div>
+          <div style="font-family:Georgia,'Times New Roman',serif;font-size:20px;color:#101426;padding-top:6px;">${escape(m.title)}</div>
+          <div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.6;color:#2b2f45;padding-top:6px;">${escape(m.question)}</div>
         </div>
       </td></tr>`
     : "";
+  const greeting = `<tr><td style="padding:${leadWithCase ? "0 40px 18px" : "30px 40px 0"} 40px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.65;color:#2b2f45;">Good morning, ${escape(first)}.${leadWithCase ? " A new case just arrived." : " One verdict today keeps your streak alive."}</td></tr>`;
+  const body = leadWithCase
+    ? `${caseBlock}${greeting}${button("Give your verdict")}${miniBlock}`
+    : `${greeting}${miniBlock}<tr><td style="height:16px;"></td></tr>${button("Decide in a minute")}${caseBlock}`;
   const html = `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>${escape(subject)}</title></head>
 <body style="margin:0;padding:0;background:#f6f5fa;">
-<div style="display:none;max-height:0;overflow:hidden;opacity:0;">${escape(c.question ?? c.subtitle ?? "A new case is waiting for your verdict.")}</div>
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;">${escape(leadWithCase ? c!.question ?? c!.title : m?.question ?? c?.title ?? "")}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f6f5fa;"><tr><td align="center" style="padding:32px 16px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
   <tr><td style="padding:0 8px 20px 8px;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
@@ -70,28 +100,20 @@ export function buildDigest(
   <tr><td style="background:#ffffff;border-radius:24px;overflow:hidden;box-shadow:0 1px 2px rgba(16,20,38,.06),0 16px 40px -16px rgba(16,20,38,.18);">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
       <tr><td style="height:6px;background:#6554b8;background-image:linear-gradient(90deg,#6554b8,#a99ae3,#f5caa5);font-size:0;line-height:0;">&nbsp;</td></tr>
-      <tr><td style="padding:32px 40px 0 40px;font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;color:#6554b8;">TODAY&rsquo;S CASE &middot; ${escape((c.category ?? "").toUpperCase())} &middot; FICTION</td></tr>
-      <tr><td style="padding:10px 40px 0 40px;font-family:Georgia,'Times New Roman',serif;font-size:30px;line-height:1.2;color:#101426;">${escape(c.title)}</td></tr>
-      ${c.subtitle ? `<tr><td style="padding:8px 40px 0 40px;font-family:Arial,Helvetica,sans-serif;font-size:15px;color:#646579;">${escape(c.subtitle)}</td></tr>` : ""}
-      <tr><td style="padding:18px 40px 22px 40px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.65;color:#2b2f45;">Good morning, ${escape(first)}. ${escape(c.question ?? "A new case is waiting for your verdict.")}</td></tr>
-      <tr><td style="padding:0 40px 24px 40px;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
-        <td style="border-radius:14px;background:#f5caa5;background-image:linear-gradient(180deg,#fad6b6,#f5caa5 45%,#f0c09a);">
-          <a href="${site}" style="display:inline-block;padding:15px 26px;font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:700;color:#101426;text-decoration:none;border-radius:14px;">Give your verdict &rarr;</a>
-        </td></tr></table></td></tr>
-      ${mini}
-      <tr><td style="padding:22px 40px 32px 40px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.6;color:#646579;">One verdict a day keeps your streak alive. Every case and character is fiction.</td></tr>
+      ${body}
+      <tr><td style="padding:22px 40px 32px 40px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.6;color:#646579;">A new case arrives every week, and a 60-second case every day. Every case and character is fiction.</td></tr>
     </table>
   </td></tr>
   <tr><td style="padding:24px 8px 0 8px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.6;color:#646579;" align="center">
-    You get this because you turned on the daily case email in Live Jury.<br>
+    You get this because you turned on the daily email in Live Jury.<br>
     <a href="${unsubscribe}" style="color:#6554b8;">Unsubscribe</a> &middot; Live Jury by Vedika Yog
   </td></tr>
 </table></td></tr></table></body></html>`;
   const text = [
-    `Today's case: ${c.title}`,
-    c.question ?? "",
-    plan.mini ? `60-second case: ${plan.mini.title} - ${plan.mini.question}` : "",
-    `Give your verdict: ${site}`,
+    leadWithCase && c ? `New this week: ${c.title}\n${c.question ?? ""}` : "",
+    m ? `Today's 60-second case: ${m.title} - ${m.question}` : "",
+    !leadWithCase && c ? `This week's case: ${c.title}` : "",
+    `Play: ${site}`,
     `Unsubscribe: ${unsubscribe}`,
   ].filter(Boolean).join("\n\n");
   return {
@@ -148,7 +170,7 @@ export function digestHandler(env: ReadEnv, fetcher: typeof fetch = fetch) {
       const recipients = plan.recipients ?? [];
       for (let i = 0; i < recipients.length; i += batchSize) {
         const batch = recipients.slice(i, i + batchSize).map((r) => {
-          const mail = buildDigest({ case: plan.case!, mini: plan.mini, day: plan.day }, r, site);
+          const mail = buildDigest(plan, r, site);
           return { from, to: [r.email], ...mail };
         });
         const response = await fetcher("https://api.resend.com/emails/batch", {

@@ -1,17 +1,29 @@
 import { timingSafeEqual } from "node:crypto";
-import { caseReviewerInstruction, caseWriterInstruction } from "./prompts.ts";
+import {
+  caseReviewerInstruction,
+  caseReviserInstruction,
+  caseWriterInstruction,
+} from "./prompts.ts";
 
 const defaultModel = "gemini-3.8-flash";
 const liteModel = "gemini-3.5-flash-lite";
 const retryableGeminiError = /^gemini_(?:timeout|connection_failed|http_(?:404|408|429|5\d{2}))$/;
+// One theme a week, so consecutive cases explore different ground.
 const themes = [
   ["Civil", "a disputed service deadline"],
-  ["Civil", "damage to rented property"],
   ["Criminal", "an item reported stolen from a community equipment workshop, where members routinely loan and return tools"],
+  ["Civil", "damage to rented property"],
+  ["Criminal", "an alleged nonviolent property damage incident"],
   ["Civil", "a disagreement about a refund or deposit"],
   ["Civil", "a custom order that differs from the agreement"],
-  ["Criminal", "an alleged nonviolent property damage incident"],
+  ["Criminal", "money missing from a shared fund, such as a club kitty or a charity collection"],
   ["Civil", "a disputed fee for work already completed"],
+  ["Civil", "a promise between friends or neighbours that one side says was never a firm agreement"],
+  ["Criminal", "an accusation of taking credit or copying work, framed as dishonest use of another person's property"],
+  ["Civil", "an event, trip or performance that did not go as advertised"],
+  ["Criminal", "a pet, plant or animal harmed or lost while in someone else's care, without cruelty"],
+  ["Civil", "a shared purchase or co-owned item that one person sold or kept"],
+  ["Civil", "a small business and a customer who disagree about what was promised online"],
 ];
 
 const briefFields = {
@@ -23,6 +35,7 @@ const briefFields = {
   debrief: [100, 900],
 } as const;
 const eventFields = { date: [10, 10], time: [5, 5], title: [5, 70], body: [20, 225] } as const;
+const artFields = { scene: [20, 420], alt: [5, 140] } as const;
 const exhibitFields = {
   title: [6, 75],
   source: [10, 140],
@@ -48,6 +61,7 @@ function textSchema(fields: Record<string, readonly number[]>) {
 
 const draftSchema = objectSchema({
   ...textSchema(briefFields),
+  artBrief: objectSchema(textSchema(artFields)),
   evidence: {
     type: "array",
     minItems: 4,
@@ -163,11 +177,20 @@ function validateDraft(value: unknown, category: string) {
   if (!citesExhibits(brief.debrief, 2)) {
     throw new Error("invalid_debrief_citations");
   }
+  // The art brief only steers the illustration; a weak one is dropped rather
+  // than costing the week its case.
+  let artBrief: Record<string, string> | undefined;
+  try {
+    artBrief = readFields((value as Record<string, unknown>).artBrief, artFields);
+  } catch {
+    artBrief = undefined;
+  }
   return {
     ...brief,
+    ...(artBrief ? { art_brief: artBrief } : {}),
     category,
     minutes: 18,
-    difficulty: "Daily case",
+    difficulty: "Weekly case",
     timeline,
     evidence,
   };
@@ -302,27 +325,44 @@ export function dailyCaseHandler(env: ReadEnv, fetcher: typeof fetch = fetch) {
       if (context.published === true && !preview) {
         return Response.json({ status: "already_published", day: context.day });
       }
-      const dayIndex = Math.floor(Date.parse(context.day) / 86_400_000);
-      const [category, theme] = themes[dayIndex % themes.length];
+      const weekIndex = Math.floor(Date.parse(context.day) / (7 * 86_400_000));
+      const [category, theme] = themes[weekIndex % themes.length];
 
       stage = "draft";
-      const draft = await generate(
+      let draft = await generate(
         caseWriterInstruction,
         JSON.stringify({ category, theme, recent: context.recent }),
         draftSchema,
       );
-      const payload = validateDraft(draft, category);
+      let payload = validateDraft(draft, category);
+
+      const reviewIssue = async () => {
+        const review = await generate(
+          caseReviewerInstruction,
+          JSON.stringify({ case: payload, recent: context.recent }),
+          reviewSchema,
+        );
+        const issue = reviewChecks.find((check) => review?.[check] !== true) ??
+          (Array.isArray(review?.unsupportedClaims) && review.unsupportedClaims.length === 0
+            ? null
+            : "unsupported_claims");
+        return { review, issue };
+      };
 
       stage = "review";
-      const review = await generate(
-        caseReviewerInstruction,
-        JSON.stringify({ case: payload, recent: context.recent }),
-        reviewSchema,
-      );
-      const issue = reviewChecks.find((check) => review?.[check] !== true) ??
-        (Array.isArray(review?.unsupportedClaims) && review.unsupportedClaims.length === 0
-          ? null
-          : "unsupported_claims");
+      let { review, issue } = await reviewIssue();
+      if (issue) {
+        // A weekly case is worth one careful revision before giving up.
+        stage = "revise";
+        draft = await generate(
+          caseReviserInstruction,
+          JSON.stringify({ category, theme, draft, review, recent: context.recent }),
+          draftSchema,
+        );
+        payload = validateDraft(draft, category);
+        stage = "review";
+        ({ review, issue } = await reviewIssue());
+      }
       if (issue) {
         return Response.json({ status: "draft_rejected", day: context.day, issue }, { status: 422 });
       }

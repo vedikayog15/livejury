@@ -145,29 +145,44 @@ native `com.livejury.app://auth-callback` redirect, and Realtime push over a liv
 The Realtime publication itself is configured; only end-to-end transport between physical
 devices is untested.
 
-## Automatic daily cases
+## Weekly cases with artwork
 
-Once enabled, Supabase starts a run at 8:00 a.m. India time. If the run fails, Cron
-retries at 10:00 a.m., noon, and 2:00 p.m. The worker uses Gemini 3.8 Flash to
-draft an original fictional case and make a separate review call. It validates
-the structure, timeline, and four text exhibits before publishing. The
-database accepts one case per India calendar day. The lobby features the
-latest successful daily release, including when a day's attempts fail.
-The [writer and reviewer system prompts](../supabase/functions/generate-daily-case/prompts.ts)
-require dated exhibit sources, evidence for both sides, and exhibit citations in
-the timeline and debrief. The worker builds the timeline from dated
-observations embedded in the exhibits and checks when each record was created.
-The reviewer checks each criterion individually
-and uses recent case briefings to check for repeated settings and disputes.
-If the main model is unavailable, the worker tries Gemini 3.5 Flash-Lite for that
-step before waiting for the next scheduled run.
-An internal request with the job token and the `?preview=1` query parameter runs
-the same generation and review checks without publishing.
+A new case is written **once a week** (Monday, retried Monday and Tuesday) so
+each one can be crafted with more care; the daily rhythm comes from the
+sixty-second mini case and the daily email. The worker
+(`generate-daily-case`, name kept for the deployed function):
 
-The LiveJury project has the migration, Edge Function, and Cron job deployed.
-To activate generation there, add `GEMINI_API_KEY` in [Edge Function
-Secrets](https://supabase.com/dashboard/project/aicehnhintjymrojyggx/functions/secrets).
-The updated Flutter build displays the latest release as the featured case.
+- plans several premises and picks the least familiar one, then drafts the case
+  with an **art brief** (one scene, the object at the heart of the dispute, no
+  faces, no text) — see the [system prompts](../supabase/functions/generate-daily-case/prompts.ts);
+- has a separate reviewer check it, and when the review flags problems, **revises
+  once** with the reviewer's findings and is reviewed again;
+- publishes only an approved case, at most one in any seven days.
+
+`generate-case-art` then illustrates every weekly case that has no picture:
+one image from Gemini's image model in a fixed house style (navy and violet,
+one apricot light, no faces, no text), stored in the public `case-art` Storage
+bucket and attached to the case. The app shows the illustration, with the
+hand-drawn scene behind it while it loads or if it ever fails. A blocked or
+failed image simply waits for the next run. About $0.04 an image.
+
+### Switching the live project to weekly cases
+
+1. Apply `supabase/migrations/202611280001_weekly_cases.sql` in the SQL Editor.
+2. Deploy both functions:
+
+   ```sh
+   supabase functions deploy generate-daily-case --project-ref aicehnhintjymrojyggx
+   supabase functions deploy generate-case-art --project-ref aicehnhintjymrojyggx
+   ```
+
+   `generate-case-art` reuses `GEMINI_API_KEY` and `DAILY_CASE_JOB_TOKEN`.
+   Optionally set `GEMINI_IMAGE_MODEL` (default `gemini-2.5-flash-image`). The
+   `case-art` bucket is created on the first run.
+3. Run [enable_weekly_cases.sql](../supabase/enable_weekly_cases.sql) once. It
+   retires the daily schedule and adds the weekly writer and the art job.
+4. To illustrate cases already published, use **Run now** on
+   `livejury-case-art` in Integrations → Cron. Each run illustrates up to two.
 
 ### Setup for another Supabase project
 
@@ -251,7 +266,7 @@ Migration `202611270001_engagement.sql` (with the generated
 
 Apply both files in order in the SQL Editor (or `supabase db push`).
 
-### Daily case email
+### Daily email
 
 1. Create a [Resend](https://resend.com) account, verify your sending domain,
    and create an API key.

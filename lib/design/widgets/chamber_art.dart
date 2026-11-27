@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import '../../core/models/models.dart';
 import '../tokens.dart';
 
 /// Original scenes built from projected geometry, light and surface gradients.
@@ -1100,4 +1101,61 @@ class _CaseScenePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_CaseScenePainter old) => variant != old.variant;
+}
+
+/// A case's picture: its illustration when it has one, over the hand-drawn
+/// scene, which shows while the image loads and stays if it cannot.
+class CaseArtwork extends StatelessWidget {
+  const CaseArtwork({super.key, required this.file, this.height = 200});
+  final CaseFile file;
+  final double height;
+  @override
+  Widget build(BuildContext context) {
+    final drawn = DossierArt(
+      caseId: file.id,
+      height: height,
+      hint: '${file.title} ${file.summary}',
+    );
+    final url = file.artUrl;
+    if (url == null) return drawn;
+    return SizedBox(
+      height: height,
+      width: double.infinity,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          drawn,
+          Semantics(
+            image: true,
+            label: file.artAlt ?? 'Illustration for ${file.title}',
+            child: Image.network(
+              url,
+              fit: BoxFit.cover,
+              excludeFromSemantics: true,
+              filterQuality: FilterQuality.medium,
+              frameBuilder: (context, child, frame, sync) => AnimatedOpacity(
+                opacity: sync || frame != null ? 1 : 0,
+                duration: const Duration(milliseconds: 350),
+                child: child,
+              ),
+              errorBuilder: (_, _, _) => const SizedBox.shrink(),
+            ),
+          ),
+          // The same fade the drawn scenes have, so text below sits on ink.
+          const IgnorePointer(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  stops: [0, .7, 1],
+                  colors: [Color(0x00101426), Color(0x00101426), JColors.ink],
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }

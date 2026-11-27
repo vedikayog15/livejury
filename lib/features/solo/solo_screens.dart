@@ -57,8 +57,8 @@ class _SoloCaseScreenState extends State<SoloCaseScreen> {
     final daily = c.dailyReleaseDate != null;
     final ready = _choice != null && _reason.text.trim().length >= 20;
     return JuryPage(
-      title: daily ? 'Today’s case' : 'Solo verdict',
-      eyebrow: daily ? 'Daily case' : 'Play alone',
+      title: daily ? 'This week’s case' : 'Solo verdict',
+      eyebrow: daily ? 'Weekly case' : 'Play alone',
       bottom: PrimaryButton(
         'Seal my verdict',
         icon: Icons.lock_outline,
@@ -87,11 +87,7 @@ class _SoloCaseScreenState extends State<SoloCaseScreen> {
             borderRadius: BorderRadius.circular(22),
             child: ColoredBox(
               color: JColors.ink,
-              child: DossierArt(
-                caseId: c.id,
-                height: 170,
-                hint: '${c.title} ${c.summary}',
-              ),
+              child: CaseArtwork(file: c, height: 170),
             ),
           ),
           const SizedBox(height: 18),
@@ -450,7 +446,7 @@ class _SoloResultScreenState extends State<SoloResultScreen> {
       title: a.mode == 'mini' ? 'Daily mini' : 'Your verdict',
       eyebrow: switch (a.mode) {
         'mini' => '60-second case',
-        'daily' => 'Daily case',
+        'daily' => 'Weekly case',
         _ => 'Solo verdict',
       },
       bottom: PrimaryButton(

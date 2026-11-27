@@ -17,7 +17,8 @@ const post = (headers: Record<string, string> = { "x-livejury-job-token": token 
 const plan = {
   day: "2026-11-27",
   claimed: true,
-  case: { title: "The <Locked> Gate", subtitle: "A shared yard.", question: "Is Ana liable?", category: "Civil" },
+  case: { title: "The <Locked> Gate", subtitle: "A shared yard.", question: "Is Ana liable?", category: "Civil", art_url: "https://db.example/storage/v1/object/public/case-art/gate.png", art_alt: "A gate at dusk" },
+  new_case: true,
   mini: { title: "The Raffle Money", question: "Did Joel take it?" },
   recipients: [
     { email: "a@example.com", name: "Ana Rao", token: "tok-a" },
@@ -64,16 +65,29 @@ test("a failed send releases the day for the next scheduled retry", async () => 
   assert.ok(!calls.some((c) => c.url.endsWith("/rpc/jury_digest_done")));
 });
 
-test("the email escapes case text and greets by first name", () => {
-  const mail = buildDigest(
-    { case: plan.case, mini: plan.mini, day: plan.day },
-    plan.recipients[0],
-    "https://live-jury.web.app",
-  );
-  assert.equal(mail.subject, "Today on Live Jury: The <Locked> Gate");
+test("on release day the email leads with the new case and its art", () => {
+  const mail = buildDigest(plan, plan.recipients[0], "https://live-jury.web.app");
+  assert.equal(mail.subject, "New this week on Live Jury: The <Locked> Gate");
+  assert.match(mail.html, /NEW THIS WEEK/);
+  assert.match(mail.html, /case-art\/gate\.png/);
   assert.match(mail.html, /The &lt;Locked&gt; Gate/);
   assert.doesNotMatch(mail.html, /<Locked>/);
   assert.match(mail.html, /Good morning, Ana\./);
   assert.match(mail.html, /60-SECOND CASE/);
   assert.match(mail.text, /Unsubscribe: https:\/\/live-jury\.web\.app\/unsubscribe\?token=tok-a/);
+});
+
+test("other days lead with the 60-second case and remind about the week's case", () => {
+  const mail = buildDigest(
+    { ...plan, new_case: false },
+    plan.recipients[1],
+    "https://live-jury.web.app",
+  );
+  assert.equal(mail.subject, "Today's 60-second case: The Raffle Money");
+  assert.ok(mail.html.indexOf("60-SECOND CASE") < mail.html.indexOf("THIS WEEK&rsquo;S CASE"));
+  assert.match(mail.html, /Good morning, Ben\. One verdict today/);
+  assert.doesNotMatch(mail.html, /case-art/, "the picture leads only on release day");
+  const noCase = buildDigest({ ...plan, case: null, new_case: false }, plan.recipients[1], "https://live-jury.web.app");
+  assert.doesNotMatch(noCase.html, /THIS WEEK/);
+  assert.match(noCase.text, /Today's 60-second case/);
 });

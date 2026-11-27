@@ -84,16 +84,22 @@ class JuryController extends ChangeNotifier {
   /// Results of solo verdicts given this session, for the reveal screen.
   final Map<String, SoloResult> soloResults = {};
 
-  /// Today's daily case, or the latest one while today's is still on its way.
+  /// The latest weekly case. (Stored with a release date, as `daily_release_date`.)
   CaseFile? get dailyCase {
     final daily = cases.where((c) => c.dailyReleaseDate != null).toList()
       ..sort((a, b) => b.dailyReleaseDate!.compareTo(a.dailyReleaseDate!));
     return daily.isEmpty ? null : daily.first;
   }
 
-  bool get dailyIsToday =>
-      dailyCase?.dailyReleaseDate ==
-      indiaToday().toIso8601String().substring(0, 10);
+  /// The weekly case is "this week's" for seven days after release.
+  bool get weeklyIsCurrent {
+    final release = DateTime.tryParse(dailyCase?.dailyReleaseDate ?? '');
+    if (release == null) return false;
+    final age = indiaToday()
+        .difference(DateTime.utc(release.year, release.month, release.day))
+        .inDays;
+    return age >= 0 && age < 7;
+  }
 
   /// This juror's solo or mini verdict on a case, if they gave one.
   CaseRecord? soloRecordFor(String caseKey) => player?.history

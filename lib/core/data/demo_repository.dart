@@ -399,10 +399,16 @@ class DemoRepository implements JuryRepository {
     final file = mini
         ? null
         : demoCases.where((c) => c.id == caseKey).firstOrNull;
-    final daily =
-        file?.dailyReleaseDate != null &&
-        file!.dailyReleaseDate ==
-            indiaToday().toIso8601String().substring(0, 10);
+    // The weekly case earns its bonus for seven days after release.
+    final release = DateTime.tryParse(file?.dailyReleaseDate ?? '');
+    final age = release == null
+        ? null
+        : indiaToday()
+              .difference(
+                DateTime.utc(release.year, release.month, release.day),
+              )
+              .inDays;
+    final daily = age != null && age >= 0 && age < 7;
     final mode = mini ? 'mini' : (daily ? 'daily' : 'solo');
     final points = mini ? 15 : 20 + reviewed.clamp(0, 4) * 5 + (daily ? 15 : 0);
     p.history.insert(
@@ -413,7 +419,7 @@ class DemoRepository implements JuryRepository {
         title: mini ? miniForDay(indiaToday()).title : (file?.title ?? caseKey),
         outcome: mini
             ? 'Daily mini'
-            : (daily ? 'Daily verdict' : 'Solo verdict'),
+            : (daily ? 'Weekly verdict' : 'Solo verdict'),
         reason: reason.trim(),
         points: points,
         reviewed: mini ? 0 : reviewed.clamp(0, 4),

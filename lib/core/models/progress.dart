@@ -150,9 +150,9 @@ List<JuryBadge> badgesFor(PlayerData p, [DateTime? now]) {
       3,
     ),
     JuryBadge(
-      'Daily juror',
+      'Fresh verdict',
       Icons.wb_sunny_outlined,
-      'Give a verdict on the day a daily case is released.',
+      'Give a verdict on a new case in its first week.',
       h.any((r) => r.mode == 'daily'),
       3,
     ),
