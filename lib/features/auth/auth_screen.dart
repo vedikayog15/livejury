@@ -108,7 +108,7 @@ class _AuthScreenState extends State<AuthScreen> {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const ChamberArt(height: 210, seated: 5),
+        const ScenePhoto('scene-courtroom', height: 210),
         Padding(
           padding: const EdgeInsets.fromLTRB(30, 10, 30, 32),
           child: Column(

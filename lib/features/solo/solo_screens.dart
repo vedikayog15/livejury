@@ -2,12 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:share_plus/share_plus.dart';
 import '../../core/models/models.dart';
+import '../../core/models/play.dart';
 import '../../core/models/progress.dart';
 import '../../core/state/jury_controller.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets/chamber_art.dart';
 import '../../design/widgets/jury_widgets.dart';
+import '../../design/widgets/motion.dart';
 import '../../design/widgets/verdict_reveal.dart';
+import 'holdout_screen.dart';
 
 /// What the result screen needs to show a solo or mini verdict.
 class SoloResultArgs {
@@ -34,6 +37,7 @@ class _SoloCaseScreenState extends State<SoloCaseScreen> {
   final _opened = <String>{};
   final _reason = TextEditingController();
   Decision? _choice;
+  int? _guess;
 
   @override
   void dispose() {
@@ -71,6 +75,7 @@ class _SoloCaseScreenState extends State<SoloCaseScreen> {
                   _choice!,
                   reason: _reason.text.trim(),
                   reviewed: _opened.length,
+                  guess: _guess,
                 );
                 if (result != null && context.mounted) {
                   Navigator.of(
@@ -135,7 +140,7 @@ class _SoloCaseScreenState extends State<SoloCaseScreen> {
           for (final e in c.evidence)
             Padding(
               padding: const EdgeInsets.only(bottom: 12),
-              child: _ExhibitTile(
+              child: ExhibitTile(
                 exhibit: e,
                 opened: _opened.contains(e.id),
                 onOpen: () => setState(() => _opened.add(e.id)),
@@ -148,7 +153,7 @@ class _SoloCaseScreenState extends State<SoloCaseScreen> {
             children: [
               for (final d in Decision.values) ...[
                 Expanded(
-                  child: _ChoiceTile(
+                  child: VerdictChoice(
                     label: c.label(d),
                     icon: d == Decision.responsible
                         ? Icons.gavel_rounded
@@ -174,6 +179,12 @@ class _SoloCaseScreenState extends State<SoloCaseScreen> {
               alignLabelWithHint: true,
             ),
           ),
+          const SizedBox(height: 18),
+          RoomGuess(
+            value: _guess,
+            verdict: _choice == null ? null : c.label(_choice!),
+            onChanged: (v) => setState(() => _guess = v),
+          ),
           const SizedBox(height: 24),
         ],
       ),
@@ -181,8 +192,11 @@ class _SoloCaseScreenState extends State<SoloCaseScreen> {
   }
 }
 
-class _ExhibitTile extends StatelessWidget {
-  const _ExhibitTile({
+/// An exhibit that opens in place: its source, full text and the caution
+/// that comes with it.
+class ExhibitTile extends StatelessWidget {
+  const ExhibitTile({
+    super.key,
     required this.exhibit,
     required this.opened,
     required this.onOpen,
@@ -252,8 +266,10 @@ class _ExhibitTile extends StatelessWidget {
   );
 }
 
-class _ChoiceTile extends StatelessWidget {
-  const _ChoiceTile({
+/// One of the two verdicts, as a large tile to select.
+class VerdictChoice extends StatelessWidget {
+  const VerdictChoice({
+    super.key,
     required this.label,
     required this.icon,
     required this.selected,
@@ -306,9 +322,17 @@ class _ChoiceTile extends StatelessWidget {
   );
 }
 
-/// The sixty-second case: read, decide with one tap, see the room.
-class MiniCaseScreen extends StatelessWidget {
+/// The sixty-second case: read, decide, guess how the room split, then see it.
+class MiniCaseScreen extends StatefulWidget {
   const MiniCaseScreen({super.key});
+  @override
+  State<MiniCaseScreen> createState() => _MiniCaseScreenState();
+}
+
+class _MiniCaseScreenState extends State<MiniCaseScreen> {
+  Decision? _choice;
+  int? _guess;
+
   @override
   Widget build(BuildContext context) {
     final s = JuryScope.of(context);
@@ -323,6 +347,26 @@ class MiniCaseScreen extends StatelessWidget {
     return JuryPage(
       title: 'Daily mini',
       eyebrow: '60-second case',
+      bottom: PrimaryButton(
+        'Reveal the room',
+        key: const Key('mini-reveal'),
+        icon: Icons.groups_2_outlined,
+        loading: s.busy,
+        onPressed: _choice == null
+            ? null
+            : () async {
+                final result = await s.giveSoloVerdict(
+                  m.key,
+                  _choice!,
+                  guess: _guess,
+                );
+                if (result != null && context.mounted) {
+                  Navigator.of(
+                    context,
+                  ).pushReplacementNamed('/solo-result', arguments: args);
+                }
+              },
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -379,30 +423,111 @@ class MiniCaseScreen extends StatelessWidget {
             child: Text(m.question, style: JType.display(20)),
           ),
           const SizedBox(height: 20),
-          for (final d in Decision.values) ...[
-            PrimaryButton(
-              verdictLabel(m.category, d),
-              citron: d == Decision.responsible,
-              icon: d == Decision.responsible
-                  ? Icons.gavel_rounded
-                  : Icons.do_not_disturb_on_outlined,
-              loading: s.busy,
-              onPressed: () async {
-                final result = await s.giveSoloVerdict(m.key, d);
-                if (result != null && context.mounted) {
-                  Navigator.of(
-                    context,
-                  ).pushReplacementNamed('/solo-result', arguments: args);
-                }
-              },
+          Row(
+            children: [
+              for (final d in Decision.values) ...[
+                Expanded(
+                  child: VerdictChoice(
+                    label: verdictLabel(m.category, d),
+                    icon: d == Decision.responsible
+                        ? Icons.gavel_rounded
+                        : Icons.do_not_disturb_on_outlined,
+                    selected: _choice == d,
+                    onTap: () => setState(() => _choice = d),
+                  ),
+                ),
+                if (d == Decision.responsible) const SizedBox(width: 12),
+              ],
+            ],
+          ),
+          if (_choice != null) ...[
+            const SizedBox(height: 16),
+            Arrive(
+              child: RoomGuess(
+                value: _guess,
+                verdict: verdictLabel(m.category, _choice!),
+                onChanged: (v) => setState(() => _guess = v),
+              ),
             ),
-            const SizedBox(height: 10),
           ],
           const SizedBox(height: 16),
         ],
       ),
     );
   }
+}
+
+/// Read the room: before the reveal, guess what share of players gave the
+/// same verdict. A close guess earns a bonus once enough people have voted.
+/// Optional: [value] stays null until the player moves the slider.
+class RoomGuess extends StatelessWidget {
+  const RoomGuess({
+    super.key,
+    required this.value,
+    required this.onChanged,
+    this.verdict,
+  });
+  final int? value;
+  final ValueChanged<int> onChanged;
+
+  /// The player's verdict as shown, such as "Not guilty".
+  final String? verdict;
+  @override
+  Widget build(BuildContext context) => Panel(
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            const DepthIcon(
+              Icons.groups_2_outlined,
+              tone: DepthTone.glow,
+              size: 40,
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Eyebrow('Read the room'),
+                  const SizedBox(height: 4),
+                  Text(
+                    verdict == null
+                        ? 'How many will agree with you?'
+                        : 'How many will also say $verdict?',
+                    style: JType.display(19),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        Text(
+          value == null ? 'Drag to guess' : '$value%',
+          style: value == null
+              ? const TextStyle(
+                  color: JColors.muted,
+                  fontWeight: FontWeight.w700,
+                )
+              : JType.display(36),
+        ),
+        Slider(
+          key: const Key('guess-slider'),
+          value: (value ?? 50).toDouble(),
+          max: 100,
+          divisions: 20,
+          label: '${value ?? 50}%',
+          semanticFormatterCallback: (v) => '${v.round()}% of players',
+          onChanged: (v) => onChanged(v.round()),
+        ),
+        const Text(
+          'Optional. Within 5 points earns +10, within 15 earns +5.',
+          style: TextStyle(color: JColors.muted, fontSize: 12),
+        ),
+      ],
+    ),
+  );
 }
 
 /// The reveal after a solo or mini verdict: your call, the crowd, your streak
@@ -439,6 +564,9 @@ class _SoloResultScreenState extends State<SoloResultScreen> {
     final fresh = s.soloResults[a.caseKey];
     final vote = fresh?.vote ?? record?.vote;
     final points = fresh != null && !fresh.alreadyGiven ? fresh.points : null;
+    final guess = fresh?.guess ?? record?.guess;
+    final game =
+        s.holdoutScores[a.caseKey] ?? HoldoutScore.fromJson(record?.game);
     final streak = s.streak;
     final p = s.player!;
     final tier = tierFor(p.points), next = nextTier(p.points);
@@ -514,6 +642,14 @@ class _SoloResultScreenState extends State<SoloResultScreen> {
               ],
             ),
           ),
+          if (guess != null && vote != null) ...[
+            const SizedBox(height: 14),
+            _GuessCard(guess, verdict: verdictLabel(a.category, vote)),
+          ],
+          if (game != null) ...[
+            const SizedBox(height: 14),
+            HoldoutCard(score: game),
+          ],
           const SizedBox(height: 18),
           Row(
             children: [
@@ -639,4 +775,67 @@ class _StatTile extends StatelessWidget {
       ),
     ),
   );
+}
+
+/// How a Read the room guess compared with the vote.
+class _GuessCard extends StatelessWidget {
+  const _GuessCard(this.g, {required this.verdict});
+  final GuessResult g;
+  final String verdict;
+  @override
+  Widget build(BuildContext context) {
+    final headline = !g.scored
+        ? 'Too few votes to score yet.'
+        : g.off <= 5
+        ? 'You read the room.'
+        : g.off <= 15
+        ? 'Close.'
+        : 'The room surprised you.';
+    return Panel(
+      child: Row(
+        children: [
+          const DepthIcon(
+            Icons.groups_2_outlined,
+            tone: DepthTone.glow,
+            size: 40,
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Eyebrow('Read the room'),
+                const SizedBox(height: 4),
+                Text(headline, style: JType.display(19)),
+                const SizedBox(height: 4),
+                Text(
+                  'You guessed ${g.guess}%. ${g.actual}% had said $verdict '
+                  'when you voted.',
+                  style: const TextStyle(color: JColors.muted, fontSize: 13),
+                ),
+              ],
+            ),
+          ),
+          if (g.bonus > 0) ...[
+            const SizedBox(width: 10),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+              decoration: BoxDecoration(
+                color: JColors.accent,
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: Text(
+                '+${g.bonus}',
+                style: const TextStyle(
+                  fontWeight: FontWeight.w800,
+                  fontSize: 12,
+                  color: JColors.ink,
+                ),
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
 }

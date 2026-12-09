@@ -1,0 +1,124 @@
+{
+  "id": "the-cold-chain",
+  "number": "007",
+  "title": "The Cold Chain",
+  "subtitle": "Two thousand roses. Three blank hours.",
+  "category": "Civil",
+  "minutes": 16,
+  "difficulty": "Mind the gap",
+  "summary": "At 07:30 on a hot May morning, Frostway Couriers loaded 2,000 roses into a refrigerated van outside Petal and Stem, Ananya Mehra’s flower studio. They were due at the Saffron Court estate for a wedding that afternoon. They arrived at 12:50 with their heads dropping.\n\nThe van’s temperature logger reads a steady 4°C until 09:45, when its battery died. When it was restarted at unloading, it read 14°C. The contract required 2 to 6°C until handover, but it also says delays caused by the recipient are at the recipient’s risk.\n\nThe driver says the venue’s guard kept him waiting two hours with his engine off, and the van’s cooling only runs with the engine. The venue’s gate log shows a wait of 40 minutes. Petal and Stem want the value of the roses, 160,000. Frostway says the blank hours were spent at the venue’s gate, at the venue’s risk.",
+  "question": "Is Frostway Couriers liable for the wilted roses?",
+  "parties": "Petal and Stem v. Frostway Couriers · Cold-chain delivery dispute",
+  "timeline": [
+    {"time": "07:30", "title": "Loaded cold", "body": "2,000 roses leave the florist’s cold room at 4°C in Frostway’s van."},
+    {"time": "09:45", "title": "The logger goes dark", "body": "The last temperature reading before the logger’s battery fails."},
+    {"time": "11:40", "title": "At the barrier", "body": "The venue’s gate log records the van arriving, held for approval."},
+    {"time": "12:45", "title": "Fourteen degrees", "body": "A new battery is fitted at unloading, and the logger reads 14.2°C."}
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "title": "What was promised",
+      "kind": "document",
+      "source": "Frostway booking terms and delivery note · 14 MAY",
+      "summary": "A temperature promise, a risk clause, a note.",
+      "content": "Booking terms, signed by Ananya Mehra for Petal and Stem.\nClause 4: The carrier will keep the goods between 2°C and 6°C from collection until handover.\nClause 7: Delays caused by the recipient are at the recipient’s risk.\nClause 9: The carrier will tell the sender of any delay over 30 minutes.\nThe recipient is named as Saffron Court, the wedding venue.\n\nDelivery note, signed at 12:50 by venue coordinator Chloe Mbeki: “Received 40 boxes of roses. Heads dropping in most boxes. Stems dry in at least six boxes.”\n\nPetal and Stem invoiced the roses at 160,000. Ms Mehra says the roses were packed dry for transport, as is usual when they travel cold.",
+      "caution": "The clauses set out who carries which risk. They do not say who caused the delay or when the roses warmed."
+    },
+    {
+      "id": "E2",
+      "title": "Three blank hours",
+      "kind": "document",
+      "source": "Frostway logger, unit 12 · printout · 14 MAY",
+      "summary": "Steady at 4°C, then nothing, then 14°C.",
+      "content": "07:30 — 4.1°C. Roses loaded at Petal and Stem’s cold room.\n08:30 — 4.0°C.\n09:30 — 4.3°C.\n09:45 — 4.2°C. Last reading before the battery fails.\n12:45 — 14.2°C. Logger restarted with a new battery at unloading.\n\nThe depot’s pre-trip check recorded a low-battery warning on this logger on each of the three previous mornings. The van’s maker states that its cooling runs only while the engine runs. With the cooling off, the insulated box gains about five degrees an hour on a hot day. The outside temperature at noon was 31°C.\nPrintout footer: readings are supplied as a courtesy and do not form part of the contracted service.",
+      "caution": "The printout shows the start and the end. It cannot show what happened in between, or why."
+    },
+    {
+      "id": "E3",
+      "title": "Stuck in the lane",
+      "kind": "witness",
+      "source": "Statement of Mateo Fernandes, driver · 16 MAY",
+      "summary": "A two-hour wait, a short phone call.",
+      "content": "“I made one other drop on the way, at a hotel kitchen around 09:50, and the rear doors were open for about ten minutes. I reached the venue gate at about 10:20. The guard walked over, said the planner had to approve every van, and told me to wait in the lane with my engine off. I called Petal and Stem at 10:48 to say I was stuck. Nobody let me in until about 12:20. At unloading I saw the logger screen was blank and put in a fresh battery. I did not check it that morning, because the depot checks every logger before dispatch.”\n\nHis phone record shows a 52-second call to the florist at 10:48. The florist’s assistant recalls him saying he was “running late,” not that he was at the gate.",
+      "caution": "The phone record proves a call was made. It does not prove where the van was or what was said."
+    },
+    {
+      "id": "E4",
+      "title": "The barrier log",
+      "kind": "document",
+      "source": "Saffron Court gate log and guard’s note · 14 MAY",
+      "summary": "Forty minutes on paper.",
+      "content": "Gate log, Saffron Court service entrance, kept on paper by guard Dilip Rawat.\n11:40 — Refrigerated van, Frostway, at barrier, not on the delivery list, held for planner approval.\n12:20 — Planner approves. Van admitted to the service yard.\n\nGuard’s note: “I write each vehicle down when it reaches the barrier. Vehicles waiting at the barrier must switch their engines off, because of the marquee. On busy mornings, vehicles queue on the access lane before they reach the barrier, out of sight of the hut. I don’t remember seeing the van before 11:40.”\n\nThe venue’s delivery instructions, sent to Frostway two days before, asked for every vehicle to be pre-registered 24 hours ahead. Frostway says the email went to an old booking address.",
+      "caution": "The log records arrival at the barrier, not arrival at the estate. It cannot show the lane."
+    }
+  ],
+  "debrief": "This file turns on two things: a gap in the data and the way a contract allocates risk. The logger proves the roses left cold and arrived warm, but the three blank hours could hold a long wait at the venue, an open door at a hotel, or both. The physics fits the driver’s two hours; the gate log fits forty minutes.\n\nThen the contract asks a second question: even if the van waited, who caused the wait? The venue held it for approval, but Frostway had been asked to pre-register. Strong reasoning separates what the record shows from what each side needs the gap to contain, and decides which version is more likely.",
+  "art_brief": "Boxes of drooping red roses inside an empty refrigerated van, harsh daylight falling through the open rear doors.",
+  "art_queries": ["wilted red roses", "refrigerated van interior", "flower delivery boxes"],
+  "script": {
+    "leans": {"maya": "notResponsible", "theo": "responsible", "imani": "notResponsible", "sam": "responsible", "noor": "notResponsible"},
+    "favors": {"E1": "notResponsible", "E2": "responsible", "E3": "notResponsible", "E4": "responsible"},
+    "openers": [
+      {"by": "theo", "text": "The venue logged the van at its barrier at 11:40, not 10:20. If the wait was 40 minutes, the courier has an unexplained hour and twenty minutes inside the gap.", "cites": "E4"},
+      {"by": "noor", "text": "The cooling only runs with the engine, and the box gains about five degrees an hour without it. Four to 14 is a two-hour wait almost exactly.", "reply": 0, "cites": "E2"},
+      {"by": "sam", "text": "Frostway’s own depot saw low-battery warnings on that logger three mornings running. They let the record die, and now they want the gap read in their favour.", "cites": "E2"},
+      {"by": "imani", "text": "He called the florist at 10:48, right when a 30-minute delay would need reporting. That reads like a driver stuck and doing his job, not one hiding a detour.", "cites": "E3"},
+      {"by": "maya", "text": "Clause 7 puts delays the recipient causes on the recipient, and the venue held the van for approval. Where did your first vote land, and which exhibit carried it?", "cites": "E1"}
+    ],
+    "points": {
+      "responsible": [
+        {"text": "Clause 4 promises 2 to 6°C until handover. The roses were handed over at 14°C, which is a breach on the face of it.", "cites": "E1", "keys": ["clause 4", "14", "handover", "breach"]},
+        {"text": "The gate log puts the van at the barrier at 11:40 and inside at 12:20. That is 40 minutes, not two hours.", "cites": "E4", "keys": ["gate log", "40 minutes", "11:40", "barrier"]},
+        {"text": "The logger showed a low-battery warning three mornings before this run. The gap in the data is Frostway’s own doing.", "cites": "E2", "keys": ["battery", "warning", "three mornings", "depot"]},
+        {"text": "The venue asked for every vehicle to be pre-registered a day ahead, and Frostway’s van wasn’t on the list. The hold-up started on the courier’s side.", "cites": "E4", "keys": ["pre-registered", "list", "approval", "instructions"]},
+        {"text": "The driver opened the rear doors at a hotel kitchen at 09:50, right inside the blank hours, on a hot day.", "cites": "E3", "keys": ["hotel", "doors", "09:50", "drop"]},
+        {"text": "The florist’s assistant remembers “running late”, not “stuck at the gate”. A driver stuck at a venue would say exactly that.", "cites": "E3", "keys": ["running late", "call", "assistant", "10:48"]},
+        {"text": "The guard doesn’t remember the van before 11:40. Only the driver places it at the venue at 10:20.", "cites": "E4", "keys": ["guard", "remember", "10:20", "lane"]},
+        {"text": "The roses left the florist at 4.1°C, so they were fine at loading. Whatever went wrong happened after Frostway took them.", "cites": "E2", "keys": ["loaded", "4.1", "cold room", "loading"]},
+        {"text": "The driver didn’t check the logger that morning. A cold-chain firm that doesn’t watch its own thermometer takes that risk on itself.", "cites": "E3", "keys": ["check", "logger", "morning", "careless"]}
+      ],
+      "notResponsible": [
+        {"text": "Clause 7 puts delays caused by the recipient on the recipient, and the venue held the van for its planner’s approval.", "cites": "E1", "keys": ["clause 7", "recipient", "risk", "delay"]},
+        {"text": "With the cooling off, the box gains about five degrees an hour. Two hours from 4°C lands right on 14°C.", "cites": "E2", "keys": ["five degrees", "engine", "cooling", "two hours"]},
+        {"text": "The driver called at 10:48, just as a delay would pass 30 minutes, which is what clause 9 asks of him. That fits a 10:20 arrival.", "cites": "E3", "keys": ["10:48", "call", "clause 9", "30 minutes"]},
+        {"text": "The guard admits vans queue in the lane out of sight of his hut. His log starts the clock at the barrier, not at the estate.", "cites": "E4", "keys": ["queue", "lane", "out of sight", "hut"]},
+        {"text": "The printout says readings are a courtesy, not part of the service. A dead logger is not a broken promise.", "cites": "E2", "keys": ["courtesy", "footer", "service", "logger"]},
+        {"text": "The venue’s own coordinator found stems dry in at least six boxes. That points at packing, not the van.", "cites": "E1", "keys": ["dry", "stems", "six boxes", "packing"]},
+        {"text": "If the wait really was 40 minutes, the box should have read nearer 8°C. The 14°C reading backs the driver’s two hours.", "cites": "E2", "keys": ["8", "40 minutes", "14", "physics"]},
+        {"text": "Vehicles at the barrier must switch their engines off, the guard says. The venue’s own rule shut the cooling down.", "cites": "E4", "keys": ["engines off", "rule", "marquee", "switch off"]},
+        {"text": "Ten minutes with the doors open at 09:50 can’t explain ten degrees on its own. The long engine-off wait explains it better.", "cites": "E3", "keys": ["ten minutes", "doors", "hotel", "explanation"]}
+      ]
+    },
+    "questions": [
+      {"text": "Who caused the wait at the barrier: the venue’s approval process, or Frostway not pre-registering the van?", "cites": "E4"},
+      {"text": "Should a gap in the data count against the firm that kept the logger, or against the side that has to prove the claim?", "cites": "E2"},
+      {"text": "Does “running late” on a 52-second call fit a driver who was already stuck at the venue?", "cites": "E3"},
+      {"text": "Do the dry stems in six boxes change how you read the wilting in the rest?", "cites": "E1"},
+      {"text": "If you had to place the van at 11:00, where would you put it, and which exhibit decides that for you?"}
+    ],
+    "turns": {
+      "maya": "The pre-registration instructions change it for me. If Frostway caused its own hold-up, clause 7 doesn’t protect it, so I’m moving to liable.",
+      "theo": "A queue out of sight of the hut explains how 40 minutes on paper could be two hours in the lane. I’m moving to not liable.",
+      "imani": "Three mornings of battery warnings bother me. A courier that lets its own record die should carry the gap, so I’m moving to liable.",
+      "sam": "The five-degrees-an-hour figure fits the driver’s two hours too neatly to wave away. I’m moving to not liable.",
+      "noor": "The hotel drop with the doors open sits inside the blank hours, so the physics doesn’t point only at the venue. I’m moving to liable."
+    }
+  },
+  "holdout": {
+    "responsible": [
+      {"by": "theo", "claim": "The driver phoned the florist at 10:48, more than an hour before the venue logged him. That call shows he was already stuck at Saffron Court.", "answer": "E3", "quote": "The florist’s assistant recalls him saying he was “running late,” not that he was at the gate", "won": "Fair. A call proves he dialled, and the person who took it heard “running late”, which could mean anywhere.", "why": "The assistant who took the call remembers “running late”, not “stuck at the gate”, so the call does not place the van at the venue."},
+      {"by": "imani", "claim": "A little gadget giving up halfway through a run is plain bad luck. It’s unfair to let a piece of bad luck decide who pays for the roses.", "answer": "E2", "quote": "The depot’s pre-trip check recorded a low-battery warning on this logger on each of the three previous mornings", "won": "That isn’t bad luck, then. Three warnings and no new battery is a choice, and I can’t call it fate.", "why": "The depot saw a low-battery warning three mornings running, so the gap was foreseeable, not chance."},
+      {"by": "sam", "claim": "Nobody can show what the box read between 09:45 and 12:45. Whatever you believe happened in those three hours, it’s a belief, not a reading.", "answer": null, "quote": null, "won": "Respect for saying it plainly. Admitting the gap is the gap makes your liable vote a judgment, not a bluff.", "why": "The logger is blank for three hours and no exhibit fills it. Conceding that, and arguing about likelihood instead, is the honest move."},
+      {"by": "maya", "claim": "The contract puts hold-ups caused by the venue on the venue. Saffron Court kept the van waiting for its planner’s approval, so that wait isn’t the courier’s fault.", "answer": "E4", "quote": "The venue’s delivery instructions, sent to Frostway two days before, asked for every vehicle to be pre-registered 24 hours ahead", "won": "Good point. If Frostway was asked to register the van and didn’t, the venue didn’t simply cause that wait.", "why": "Frostway was asked to pre-register the van and did not, so the hold-up may have been caused by the courier, not the recipient."},
+      {"by": "noor", "claim": "Going from 4 to 14 degrees takes about two hours without cooling. Nothing in this file except time stopped at the venue explains warming on that scale.", "answer": "E3", "quote": "I made one other drop on the way, at a hotel kitchen around 09:50, and the rear doors were open for about ten minutes", "won": "Fair. An open door on a hot morning is another source of heat inside the gap, so the venue isn’t the only explanation.", "why": "The driver opened the rear doors at a hotel during the blank hours, which is another way the box could have warmed."}
+    ],
+    "notResponsible": [
+      {"by": "theo", "claim": "The guard writes down every vehicle that arrives, and he wrote 11:40. The driver’s two-hour wait simply isn’t in the venue’s record.", "answer": "E4", "quote": "On busy mornings, vehicles queue on the access lane before they reach the barrier, out of sight of the hut", "won": "Right, his log only starts once a van reaches him. A wait further back would never make it onto that sheet.", "why": "Vans can queue out of sight of the hut, and the log starts at the barrier, so a longer wait need not appear on it."},
+      {"by": "imani", "claim": "Frostway’s driver didn’t even check the logger that morning. A firm that careless with its records should pay for whatever those records can’t show.", "answer": "E2", "quote": "readings are supplied as a courtesy and do not form part of the contracted service", "won": "Fair. If the readings were never part of the deal, a dead logger is sloppy, not a broken promise.", "why": "The printout says the readings are a courtesy outside the contracted service, so the gap itself is not a breach."},
+      {"by": "sam", "claim": "On the driver’s own account, the rear doors stood open at a hotel at 09:50, inside the blank hours, on a hot morning. Nothing measures what that did, and it was all on the courier’s watch.", "answer": null, "quote": null, "won": "Thank you for owning that. Admitting the open door makes me trust the rest of your not liable vote more.", "why": "The hotel drop happened during the gap and nothing in the file measures its effect. Conceding it is honest."},
+      {"by": "maya", "claim": "Clause 4 says 2 to 6 degrees until handover, and the roses arrived at 14. The courier broke its promise, and that settles it.", "answer": "E1", "quote": "Clause 7: Delays caused by the recipient are at the recipient’s risk", "won": "Okay, clause 4 doesn’t stand alone. If the venue caused the wait, the contract moves that risk off the courier.", "why": "Clause 7 shifts the risk of delays the recipient causes, so a warm handover alone does not settle who pays."},
+      {"by": "noor", "claim": "A properly insulated box should hold its cold for a good while with the engine off. Reaching 14 degrees points to a faulty cooling unit, not a wait.", "answer": "E2", "quote": "With the cooling off, the insulated box gains about five degrees an hour on a hot day", "won": "Right, at five degrees an hour, two hours with the engine off gets you to 14 without any fault at all.", "why": "At about five degrees an hour, a two-hour engine-off wait explains 14°C without needing a faulty unit."}
+    ]
+  }
+}

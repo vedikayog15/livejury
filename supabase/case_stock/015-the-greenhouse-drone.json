@@ -1,0 +1,124 @@
+{
+  "id": "the-greenhouse-drone",
+  "number": "015",
+  "title": "The Greenhouse Drone",
+  "subtitle": "Forty seconds of drift. Fourteen panes of glass.",
+  "category": "Civil",
+  "minutes": 17,
+  "difficulty": "Fault or foreseeable?",
+  "summary": "On a bright March afternoon, Felix Ong flew his drone from Millbrook Field, a public field beside Brightfield Nursery, to photograph the old hedgerows. Just after 14:38 it came down through the roof of the nursery’s third glasshouse, breaking fourteen panes and ruining a spring crop of seedlings. The nursery puts its loss at 310,000.\n\nThe flight log shows a “GPS signal weak” warning forty seconds before the crash, then a sideways drift. The drone’s manual warns that large glass structures can disturb its sensors and advises staying 50 metres away. Felix says he kept well back until a gust took it; a weather station six kilometres off recorded gusts of 38 km/h. A ‘No drones’ sign hangs on the nursery gate, but Felix launched from the field next door.\n\nWas this a machine and a gust beyond his control, or a foreseeable risk he chose to take?",
+  "question": "Is Felix Ong liable for the damage to Brightfield Nursery’s glasshouse?",
+  "parties": "Brightfield Nursery v. Felix Ong · Property damage dispute",
+  "timeline": [
+    {"time": "14:31", "title": "Take-off from the field", "body": "Felix launches from Millbrook Field to photograph the hedgerows."},
+    {"time": "14:36", "title": "A wind warning", "body": "The drone logs a strong-wind warning while over the field."},
+    {"time": "14:38", "title": "GPS signal weak", "body": "The drone loses position hold, drifts, and hits glasshouse three."},
+    {"time": "08:00", "title": "Boarded up", "body": "Next morning the roof is boarded. The cold has reached the seedlings."}
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "title": "Forty seconds",
+      "kind": "document",
+      "source": "Kite 4 flight log, plotted by the nursery’s insurer · weather record",
+      "summary": "Warnings, distances and a full-reverse stick.",
+      "content": "Kite 4 flight log, 14 March. Distances to the glasshouse were plotted from the log by the nursery’s insurer.\n14:31:02 — Take-off from Millbrook Field. Satellites: 15.\n14:35:40 — Over the field, 128 metres from the glasshouse.\n14:36:30 — Warning: “Strong wind, fly with caution.”\n14:37:16 — Turning over the field’s east hedge, 72 metres from the glasshouse.\n14:38:02 — Warning: “GPS signal weak.” Satellites: 6. Position hold lost, 88 metres from the glasshouse.\n14:38:10 — Pilot input: full reverse, held.\n14:38:42 — Last record. Height 9 metres, drifting south-east.\n\nThe Oakridge weather station, 6 kilometres away on open ground, recorded a highest gust of 38 km/h from the north-west in the ten minutes to 14:40.",
+      "caution": "The log shows what the drone sensed and what the pilot pressed. The distances are an insurer’s plot, and the wind was measured elsewhere."
+    },
+    {
+      "id": "E2",
+      "title": "Page 14 of the manual",
+      "kind": "document",
+      "source": "Aerolume Kite 4 user manual · maker’s update page",
+      "summary": "A safe distance, a drift, and a fix.",
+      "content": "Aerolume Kite 4 user manual, page 14:\n“Large glass or metal structures can disturb the aircraft’s sensors. Keep at least 50 metres away from them.”\n“If GPS signal is lost, the aircraft holds height but not position, and will drift with the wind. Fly it back manually and land as soon as it is safe.”\n“Always choose a take-off point with a clear area downwind.”\n“Maximum wind resistance: 36 km/h.”\n\nThe maker’s update page lists a firmware release, issued three weeks before the crash, that “improves position holding near reflective surfaces.” Felix’s drone was still running the previous version. Updates install only when the owner connects the drone to its app and accepts them.",
+      "caution": "The manual says what a careful pilot should do. It cannot show that any one missed step caused this crash."
+    },
+    {
+      "id": "E3",
+      "title": "The pilot’s account",
+      "kind": "witness",
+      "source": "Statement of Felix Ong · 16 March",
+      "summary": "A forecast, a sign and three hundred hours.",
+      "content": "“The forecast that morning said 20 km/h with gusts to 30, well inside what the Kite is built for. I saw the ‘No drones’ sign on the nursery gate, so I launched from Millbrook Field, which is public land, and kept over the field.\n\nI was photographing the old hedgerows along the boundary. I stayed well back from the glasshouses, over 120 metres I would have said. When the GPS warning came, the drone slid sideways like it was on ice. Forty seconds is nothing when the wind has hold of it.\n\nI have flown about 300 hours without a single incident. I had read the manual. I did not think a field next to a glasshouse was a problem.”",
+      "caution": "Felix’s account is first-hand but self-interested, and his distance estimate differs from the plotted log."
+    },
+    {
+      "id": "E4",
+      "title": "Glasshouse three",
+      "kind": "witness",
+      "source": "Statement of Grace Mutua, nursery manager · 15 March",
+      "summary": "Ordinary wind, a sign with a history, a cold night.",
+      "content": "“It was breezy that afternoon but nothing unusual for us; we did not tie anything down. Our glasshouses sit just south-east of Millbrook Field, across a hedge. I could hear the drone from the potting shed for a good ten minutes. I went out to look once, but I could not tell you how far away it was.\n\nThe ‘No drones’ sign went up last spring after someone else’s drone hovered over our roof.\n\nIt came down through the roof of house three and broke fourteen panes. Glass went into the seedling benches, and the cold got into the rest overnight before we could board it up the next morning. We lost about 9,000 plug plants for a spring order, 310,000 in all.”",
+      "caution": "Grace describes the day and the loss first-hand, but she cannot say where the drone was or why it fell."
+    }
+  ],
+  "debrief": "This file turns on the line between equipment failure and foreseeable risk, and on the care owed when choosing where to fly. The log shows Felix outside the manual’s 50 metres when the GPS failed, and fighting the drift (E1), and the maker had shipped a fix for this very weakness (E2). Yet the same manual describes the drift as expected behaviour and asks for a clear area downwind, and the drone warned of strong wind before the fault (E1, E2). Respecting the sign and the maker’s yardstick may be enough, or a careful pilot may also need to ask what lay downwind. Strong verdicts say which, and why.",
+  "art_brief": "A shattered glasshouse roof pane above rows of small seedling trays, glass fragments on the benches, a field hedge visible beyond in low afternoon light.",
+  "art_queries": ["broken greenhouse glass", "greenhouse seedling trays", "greenhouse roof"],
+  "script": {
+    "leans": {"maya": "notResponsible", "theo": "responsible", "imani": "responsible", "sam": "notResponsible", "noor": "responsible"},
+    "favors": {"E1": "notResponsible", "E2": "responsible", "E3": "notResponsible", "E4": "responsible"},
+    "openers": [
+      {"by": "theo", "text": "The log has a strong-wind warning at 14:36:30, then a minute and a half of flying near the glass before the GPS drops. That window is where this crash was decided.", "cites": "E1"},
+      {"by": "maya", "text": "Read the same log further, Theo: closest pass 72 metres, GPS lost at 88, both outside the manual’s 50. And the 38 km/h gust was measured six kilometres away.", "cites": "E1", "reply": 0},
+      {"by": "noor", "text": "The manual tells you three things: glass disturbs the sensors, a drone without GPS drifts with the wind, and you launch with clear space downwind. He had a glasshouse downwind.", "cites": "E2"},
+      {"by": "imani", "text": "The nursery put that sign up after a drone hovered over its roof last spring. They lost 9,000 plants to someone’s hobby after doing what they could to keep drones away.", "cites": "E4"},
+      {"by": "sam", "text": "Counterpoint: the maker shipped a fix for position holding near reflective surfaces three weeks earlier. Sounds like a weak drone to me. Where did your first vote land, and which exhibit carried it?"}
+    ],
+    "points": {
+      "responsible": [
+        {"text": "The drone itself warned of strong wind at 14:36:30. Landing then would have ended the story.", "cites": "E1", "keys": ["strong wind", "warning", "14:36", "land"]},
+        {"text": "Felix remembers 120 metres, but the log puts him at 72 at 14:37:16. His sense of distance was well off.", "cites": "E1", "keys": ["72", "distance", "120", "closer"]},
+        {"text": "The manual says a drone without GPS drifts with the wind. That is not a malfunction; it is documented behaviour he had to plan for.", "cites": "E2", "keys": ["drift", "position", "normal", "manual"]},
+        {"text": "The manual names large glass structures as a sensor risk, and he chose to fly the boundary of a field beside a glasshouse.", "cites": "E2", "keys": ["glass", "sensors", "structures", "boundary"]},
+        {"text": "Launch with a clear area downwind, says the manual. The wind came from the north-west and the glasshouses sit to the south-east.", "cites": "E2", "keys": ["downwind", "north-west", "south-east", "take-off"]},
+        {"text": "The maker released a fix three weeks earlier and he was still on the old version. Keeping the kit updated is part of flying it.", "cites": "E2", "keys": ["update", "firmware", "old version", "fix"]},
+        {"text": "The drone is rated for 36 km/h and the area saw 38 km/h gusts. Even six kilometres off, that says something about the day.", "cites": "E1", "keys": ["36", "38", "gust", "rating"]},
+        {"text": "The nursery manager calls the wind nothing unusual. If an ordinary breeze can push this drone into glass, it should not be flown beside glass.", "cites": "E4", "keys": ["breezy", "unusual", "ordinary", "wind"]},
+        {"text": "The sign went up after another drone hovered over that roof. Anyone standing beside that farm could see drones were already a problem there.", "cites": "E4", "keys": ["sign", "last spring", "no drones", "hovered"]}
+      ],
+      "notResponsible": [
+        {"text": "Even his closest pass was 72 metres, outside the 50 metres the manual asks for. He kept to the maker’s own rule.", "cites": "E1", "keys": ["50 metres", "72", "manual", "rule"]},
+        {"text": "The GPS dropped at 88 metres, well outside the manual’s safe distance. If anything failed there, it was the maker’s yardstick.", "cites": "E1", "keys": ["88", "gps", "weak", "yardstick"]},
+        {"text": "He had full reverse on eight seconds after the GPS warning and held it to the end. That is a pilot fighting for control.", "cites": "E1", "keys": ["reverse", "held", "reacted", "eight seconds"]},
+        {"text": "The 38 km/h gust was recorded six kilometres away on open ground. Nobody measured the wind over Millbrook Field.", "cites": "E1", "keys": ["6 kilometres", "station", "oakridge", "open ground"]},
+        {"text": "The maker shipped a fix for position holding near reflective surfaces. That is an admission the drone had exactly this weakness.", "cites": "E2", "keys": ["firmware", "fix", "reflective", "weakness"]},
+        {"text": "The forecast was 20 km/h with gusts to 30, well inside the drone’s rating. Flying on that forecast was a reasonable call.", "cites": "E3", "keys": ["forecast", "20", "30", "gusts"]},
+        {"text": "He saw the sign and launched from public land instead. He respected the farm’s wishes as far as the farm could ask.", "cites": "E3", "keys": ["sign", "public land", "field", "respected"]},
+        {"text": "Three hundred hours without an incident is a real track record. This looks like a bad moment, not a reckless pilot.", "cites": "E3", "keys": ["300 hours", "experience", "record", "incident"]},
+        {"text": "Part of the 310,000 is seedlings lost to cold overnight before the roof was boarded. Not all of that loss flows from the crash itself.", "cites": "E4", "keys": ["overnight", "cold", "boarded", "310,000"]}
+      ]
+    },
+    "questions": [
+      {"text": "If the manual’s 50 metres turned out not to be enough, whose problem is that: the pilot’s or the maker’s?", "cites": "E2"},
+      {"text": "What should a careful pilot do the moment the drone flashes a strong-wind warning?", "cites": "E1"},
+      {"text": "Does a ‘No drones’ sign on a farm gate say anything about flying from the field next door?", "cites": "E4"},
+      {"text": "How much should a weather reading taken six kilometres away count?", "cites": "E1"},
+      {"text": "Is an uninstalled firmware fix a mark against the pilot, or against the drone?", "cites": "E2"}
+    ],
+    "turns": {
+      "maya": "The strong-wind warning at 14:36:30 is in the record, and he flew on for ninety seconds beside the glass. I’m moving to liable.",
+      "theo": "Full reverse at 14:38:10, held to the end: he was fighting it, not watching. I’m moving to not liable.",
+      "imani": "He read their sign and moved off their land, which is more than many would do. I’m moving to not liable.",
+      "sam": "Fine, the downwind point lands: a glasshouse in the drift path was a choice he made on the ground. I’m moving to liable.",
+      "noor": "The maker shipped a fix for position holding near reflective surfaces, so the system had a known weakness. I’m moving to not liable."
+    }
+  },
+  "holdout": {
+    "responsible": [
+      {"by": "sam", "claim": "The drone stopped keeping its spot in the sky and wandered off on its own. That is a faulty machine, not a careless pilot.", "answer": "E2", "quote": "the aircraft holds height but not position, and will drift with the wind", "won": "Fair. The manual describes that drift as normal once GPS goes, and tells the pilot to fly it back. That is not a fault.", "why": "The manual says a drone without GPS drifts with the wind by design, so the drift was expected behaviour that the pilot had to manage."},
+      {"by": "theo", "claim": "Felix says he stayed over 120 metres from the glass the whole time. Trouble that far out is nothing a pilot could have prevented.", "answer": "E1", "quote": "Turning over the field’s east hedge, 72 metres from the glasshouse", "won": "That is a fair catch on my own timeline. At 14:37 he was at 72 metres, not 120, so his memory of the distance is off.", "why": "The plotted log puts the drone 72 metres from the glasshouse a minute before the fault, far closer than the 120 metres Felix claims."},
+      {"by": "noor", "claim": "The log never puts him inside the manual’s 50 metres before the GPS warning. By the maker’s own yardstick, he kept a safe distance.", "answer": null, "quote": null, "won": "Respect. That is the best fact on his side and you did not dodge it. Now your liable vote has to rest on something else, and I will listen.", "why": "The plotted log shows 72 metres at the closest before the fault, outside the manual’s 50. Nothing in the file disputes it."},
+      {"by": "imani", "claim": "He saw the farm’s ‘No drones’ sign and stayed on public land instead. Respecting the farm like that is all anyone could ask of him.", "answer": "E2", "quote": "Always choose a take-off point with a clear area downwind", "won": "Hm, that is the manual’s own test, and a glasshouse sat downwind of his field. Respecting the sign is not the same as picking a safe spot.", "why": "The manual asks pilots to launch with clear space downwind. The wind came from the north-west, and the glasshouses lay south-east, in its path."},
+      {"by": "maya", "claim": "That day was exceptional: gusts beyond what the drone is even built for. Nobody can blame a pilot for freak weather.", "answer": "E4", "quote": "breezy that afternoon but nothing unusual for us", "won": "Okay, the people who work under that sky every day called it ordinary. That makes freak weather hard to sustain.", "why": "The nursery manager, outdoors that day, describes the wind as breezy and unremarkable, which undercuts the idea of a freak gust."}
+    ],
+    "notResponsible": [
+      {"by": "sam", "claim": "There was a ‘No drones’ sign on the farm gate and he flew anyway. A pilot who brushes past a warning like that owns what happens next.", "answer": "E3", "quote": "so I launched from Millbrook Field, which is public land", "won": "Fine, he did not brush past it. He read the sign and moved off the farm, which is what it asked.", "why": "Felix says the sign is exactly why he launched from public land, and the sign was on the nursery’s gate, not the field."},
+      {"by": "theo", "claim": "Forty seconds passed between the GPS warning and the crash. That is a long time to sit there letting the wind push it into the glass.", "answer": "E1", "quote": "Pilot input: full reverse, held", "won": "That is in the log, eight seconds after the warning, and held. He was not sitting there; the drone just could not beat the wind.", "why": "The log records full reverse eight seconds after the GPS warning, held to the end, so he was actively fighting the drift."},
+      {"by": "imani", "claim": "His own drone flashed a strong-wind warning a minute and a half before the GPS went, and he kept flying beside a glasshouse.", "answer": null, "quote": null, "won": "Thank you for owning that. It is the warning he never mentions, and facing it makes your not liable vote feel earned rather than hopeful.", "why": "The log shows the wind warning and no landing afterwards. Nothing in the file explains it away, so conceding is honest."},
+      {"by": "noor", "claim": "Nothing about this drone was faulty. It did exactly what its manual says it does when GPS drops, so the only failure here is the pilot’s.", "answer": "E2", "quote": "improves position holding near reflective surfaces", "won": "That is fair. If the maker shipped a fix for exactly this weakness, the machine was not blameless, even if the update was there to install.", "why": "The maker issued a fix for position holding near reflective surfaces, which admits the drone had a weakness in exactly this situation."},
+      {"by": "maya", "claim": "The record is plain: gusts of 38 km/h against a drone rated for 36. Whatever he believed, he was flying a machine beyond its limit.", "answer": "E1", "quote": "6 kilometres away on open ground", "won": "Ha, you caught me on my own rule. That station is six kilometres off on open ground, so it records Oakridge’s wind, not the field’s.", "why": "The 38 km/h gust was measured 6 kilometres away on open ground, so it does not establish the wind over the field where Felix flew."}
+    ]
+  }
+}

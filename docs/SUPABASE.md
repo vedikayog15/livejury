@@ -5,23 +5,15 @@ both migrations are applied: all ten tables, the RLS policies, the RPC contract 
 three seeded cases are live. Demo mode remains fully available without any of this.
 
 Sections 1 and 2 describe first-time provisioning and do not need to be repeated for the
-current project. See `TEST_ACCOUNTS.md` (local, uncommitted) for the six usable accounts.
+current project. The six shared test jurors (`juror1..6@livejury.test`) are being retired so
+only real players remain: run `supabase/remove_test_accounts.sql` in the SQL editor once.
+`supabase/seed_test_accounts.sql` recreates them and is for test projects only.
 
-## Outstanding configuration
+## Email delivery
 
-Email confirmation is still enabled (`mailer_autoconfirm: false`) and the project uses the
-built-in email sender, which allows roughly two messages per hour. New sign-ups through the
-app therefore fail with `over_email_send_rate_limit` once that allowance is spent.
-
-Choose one before real users sign up:
-
-- Turn off **Authentication → Sign In / Providers → Email → Confirm email** for immediate
-  sign-in without email delivery. Appropriate for a test or demo deployment.
-- Or configure a custom SMTP sender under **Project Settings → Authentication → SMTP** and
-  keep confirmation enabled. Appropriate for production.
-
-The existing test accounts are unaffected either way; they were created pre-confirmed
-through the Auth admin API.
+Email confirmation stays on, and auth email (confirmation codes, password recovery) is sent
+through a custom SMTP sender, Resend, configured under **Project Settings → Authentication →
+SMTP**. That replaces the built-in sender and its limit of roughly two messages per hour.
 
 ## 1. Create the project
 
@@ -145,79 +137,60 @@ native `com.livejury.app://auth-callback` redirect, and Realtime push over a liv
 The Realtime publication itself is configured; only end-to-end transport between physical
 devices is untested.
 
-## Weekly cases with artwork
+## Weekly cases and daily minis from stock
 
-A new case is written **once a week** (Monday, retried Monday and Tuesday) so
-each one can be crafted with more care; the daily rhythm comes from the
-sixty-second mini case and the daily email. The worker
-(`generate-daily-case`, name kept for the deployed function):
+Cases are written by hand, in advance, instead of by the Gemini writer. Each
+case lives in `supabase/case_stock/NNN-<id>.json` with four exhibits, a room
+**script** (how the simulated jurors discuss it) and a **Holdout** (the solo
+game: five objections against each verdict). `dart run
+tool/export_case_seed.dart` writes them, with every daily mini, into
+`supabase/migrations/202612090002_case_stock_seed.sql`.
 
-- plans several premises and picks the least familiar one, then drafts the case
-  with an **art brief** (one scene, the object at the heart of the dispute, no
-  faces, no text) — see the [system prompts](../supabase/functions/generate-daily-case/prompts.ts);
-- has a separate reviewer check it, and when the review flags problems, **revises
-  once** with the reviewer's findings and is reviewed again;
-- publishes only an approved case, at most one in any seven days.
+- **Weekly case.** `jury_release_weekly_case()` publishes the next case in
+  stock order into `cases`, exactly as the generated ones were published, so
+  the app receives it unchanged. Supabase Cron calls it on Monday at 08:00
+  India time (retried through Tuesday); it does nothing while a case released
+  in the last seven days is live. The stock table is server-only: no client can
+  read a case before its week. A case that clashes with a live title or id is
+  skipped and marked in `case_stock.problem`.
+- **Daily mini.** `jury_today_mini()` releases one new mini a day in stock
+  order, each played once. When every mini has been out, the one seen longest
+  ago returns as a copy with its own id (`m07-2`), so everyone can play it
+  again. The mini that was live when the migration ran stays that day's mini.
+- **How much is left:** `select public.jury_case_stock_status();`
 
-`generate-case-art` then illustrates every weekly case that has no picture:
-one image from Gemini's image model in a fixed house style (navy and violet,
-one apricot light, no faces, no text), stored in the public `case-art` Storage
-bucket and attached to the case. The app shows the illustration, with the
-hand-drawn scene behind it while it loads or if it ever fails. A blocked or
-failed image simply waits for the next run. About $0.04 an image.
+To add cases, write new files with the next numbers, run the export tool and
+apply the regenerated seed (it only adds or updates unreleased stock).
 
-### Switching the live project to weekly cases
+### Switching the live project to the stock
 
-1. Apply `supabase/migrations/202611280001_weekly_cases.sql` in the SQL Editor.
-2. Deploy both functions:
+1. Apply `202612090001_case_stock.sql`, then `202612090002_case_stock_seed.sql`.
+   The first also adds replies and reactions in the room and the Read the room
+   guess and Holdout result on solo verdicts. Older apps keep working: every
+   changed function still accepts its old arguments.
+2. When pg_cron is enabled the migration itself unschedules
+   `livejury-weekly-case` and `livejury-case-art` (the Gemini writer and
+   artwork jobs) and schedules the stock release in their place.
+   [enable_weekly_cases.sql](../supabase/enable_weekly_cases.sql) does the same
+   by hand.
+3. The Gemini Edge Functions (`generate-daily-case`, `generate-case-art`) stay
+   deployed and their secrets stay set, for other uses. Nothing calls them.
 
-   ```sh
-   supabase functions deploy generate-daily-case --project-ref aicehnhintjymrojyggx
-   supabase functions deploy generate-case-art --project-ref aicehnhintjymrojyggx
-   ```
+### Case photographs
 
-   `generate-case-art` reuses `GEMINI_API_KEY` and `DAILY_CASE_JOB_TOKEN`.
-   Optionally set `GEMINI_IMAGE_MODEL` (default `gemini-2.5-flash-image`). The
-   `case-art` bucket is created on the first run.
-3. Run [enable_weekly_cases.sql](../supabase/enable_weekly_cases.sql) once. It
-   retires the daily schedule and adds the weekly writer and the art job.
-4. To illustrate cases already published, use **Run now** on
-   `livejury-case-art` in Integrations → Cron. Each run illustrates up to two.
+Each hand-written case has a real photograph of objects or places, bundled with
+the app in `assets/cases/` and listed in `lib/design/case_photos.dart`, with the
+credit shown on the image. Sources and licences are in
+[PHOTO_CREDITS.md](PHOTO_CREDITS.md). The original three cases are keyed by id;
+stock cases carry `"photo": "case-NNN"` in their payload, added by the export
+tool when the asset exists. Images made by the retired art job are no longer
+shown: cases without a photograph keep the drawn scene.
 
-### Setup for another Supabase project
+### Retired: the Gemini writer
 
-1. Create a Gemini API key in [Google AI Studio](https://aistudio.google.com/api-keys).
-   Add it as `GEMINI_API_KEY` in the Supabase project's **Edge Functions →
-   Secrets**. Enter the value directly there.
-2. Run `openssl rand -hex 32` locally to create a job token. Save it in Edge
-   Function Secrets as `DAILY_CASE_JOB_TOKEN` and enter the same value in
-   Supabase **Vault** as `daily_case_job_token`. In Vault, also add
-   `daily_case_project_url` with the project's HTTPS API URL.
-3. Log in to the Supabase CLI and link the project if needed. Check the remote
-   migration history before applying the daily-case migration.
-
-   ```sh
-   supabase login
-   supabase link --project-ref YOUR_PROJECT_REF
-   supabase migration list
-   supabase db push --dry-run
-   supabase db push
-   supabase functions deploy generate-daily-case
-   ```
-
-   If this project was provisioned through the SQL Editor, apply only pending
-   migrations in order. Apply `202611200001_daily_cases.sql` and
-   `202611210001_daily_case_context.sql` before releasing the updated Flutter app.
-4. Run [enable_daily_cases.sql](../supabase/enable_daily_cases.sql) once in the
-   hosted SQL Editor. This registers `livejury-daily-case` in Supabase Cron.
-   Use **Run now** on the Cron job to verify the first release immediately,
-   then check **Edge Functions → Logs** and the lobby with a connected account.
-
-The CLI deploy reads the function configuration from `supabase/config.toml`.
-The endpoint requires the matching cron token before it uses Gemini or writes
-to Supabase. The Gemini key stays in Edge Function Secrets and the worker uses
-Supabase's injected server credentials. Pause generation by deactivating
-`livejury-daily-case` in Supabase Cron.
+Until December 2026 `generate-daily-case` wrote a weekly case with Gemini and
+`generate-case-art` illustrated it. Their code, prompts and tests remain in
+`supabase/functions/` for reuse.
 
 Run `node --test supabase/tests/daily_case_worker_test.ts` with Node.js 22.18+
 and `bash scripts/test_database.sh` to verify the worker and SQL contract locally.

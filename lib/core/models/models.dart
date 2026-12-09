@@ -1,3 +1,5 @@
+import 'play.dart';
+
 enum RoundStage {
   waiting,
   briefing,
@@ -62,6 +64,9 @@ class CaseFile {
     this.dailyReleaseDate,
     this.artUrl,
     this.artAlt,
+    this.photo,
+    this.script,
+    this.holdout,
   });
   final String id,
       number,
@@ -76,8 +81,18 @@ class CaseFile {
   final int minutes;
   final String? dailyReleaseDate;
 
-  /// The weekly case's illustration, once the art job has made one.
+  /// An illustration made by the retired art job. Kept so old payloads load,
+  /// but no longer shown: cases use a bundled photograph or the drawn scene.
   final String? artUrl, artAlt;
+
+  /// The key of a photograph bundled with the app (see case_photos.dart).
+  final String? photo;
+
+  /// How simulated jurors discuss this case, and its solo Holdout. Older and
+  /// admin-written cases have neither; the room then improvises from the
+  /// exhibits and solo play keeps the classic form.
+  final RoomScript? script;
+  final Holdout? holdout;
   final List<Map<String, String>> timeline;
   final List<Exhibit> evidence;
   bool get isCivil => category == 'Civil';
@@ -104,6 +119,9 @@ class CaseFile {
     if (dailyReleaseDate != null) 'daily_release_date': dailyReleaseDate,
     if (artUrl != null) 'art_url': artUrl,
     if (artAlt != null) 'art_alt': artAlt,
+    if (photo != null) 'photo': photo,
+    if (script != null) 'script': script!.toJson(),
+    if (holdout != null) 'holdout': holdout!.toJson(),
   };
   factory CaseFile.fromJson(Map<String, dynamic> j) => CaseFile(
     id: j['id'],
@@ -131,6 +149,13 @@ class CaseFile {
         ? j['art_url']
         : null,
     artAlt: j['art_alt'],
+    photo: j['photo'] is String ? j['photo'] : null,
+    script: j['script'] is Map
+        ? RoomScript.fromJson(Map<String, dynamic>.from(j['script']))
+        : null,
+    holdout: j['holdout'] is Map
+        ? Holdout.fromJson(Map<String, dynamic>.from(j['holdout']))
+        : null,
   );
 }
 
@@ -150,18 +175,41 @@ class Juror {
       Juror(j['id'], j['name'], isDemo: j['is_demo'] ?? false);
 }
 
+/// The reactions a juror can leave on a message.
+enum Reaction { agree, point, evidence }
+
+String reactionLabel(Reaction r) => switch (r) {
+  Reaction.agree => 'Agree',
+  Reaction.point => 'Good point',
+  Reaction.evidence => 'Needs evidence',
+};
+
 class RoomMessage {
-  const RoomMessage({
+  RoomMessage({
     required this.id,
     required this.senderId,
     required this.name,
     required this.body,
     this.exhibitId,
     this.system = false,
-  });
+    this.replyTo,
+    this.note,
+    Map<Reaction, int>? reactions,
+    this.mine,
+  }) : reactions = reactions ?? {};
   final String id, senderId, name, body;
   final String? exhibitId;
   final bool system;
+
+  /// The message this one answers, shown as a quote above it.
+  final String? replyTo;
+
+  /// A small label above the message, such as “Changed their mind”.
+  final String? note;
+
+  /// Counts by reaction, and this juror's own reaction if any.
+  final Map<Reaction, int> reactions;
+  Reaction? mine;
   Map<String, dynamic> toJson() => {
     'id': id,
     'sender_id': senderId,
@@ -169,6 +217,11 @@ class RoomMessage {
     'body': body,
     'exhibit_id': exhibitId,
     'system': system,
+    if (replyTo != null) 'reply_to': replyTo,
+    if (note != null) 'note': note,
+    if (reactions.isNotEmpty)
+      'reactions': {for (final e in reactions.entries) e.key.name: e.value},
+    if (mine != null) 'my_reaction': mine!.name,
   };
   factory RoomMessage.fromJson(Map<String, dynamic> j) => RoomMessage(
     id: j['id'],
@@ -177,6 +230,16 @@ class RoomMessage {
     body: j['body'],
     exhibitId: j['exhibit_id'],
     system: j['system'] ?? false,
+    replyTo: j['reply_to'],
+    note: j['note'],
+    reactions: {
+      for (final e in Map<String, dynamic>.from(
+        j['reactions'] as Map? ?? {},
+      ).entries)
+        if (Reaction.values.any((r) => r.name == e.key) && (e.value as num) > 0)
+          Reaction.values.byName(e.key): (e.value as num).toInt(),
+    },
+    mine: Reaction.values.where((r) => r.name == j['my_reaction']).firstOrNull,
   );
 }
 
@@ -196,9 +259,11 @@ class JuryRound {
     this.reason = '',
     this.responsibleCount,
     this.finalCount = 0,
+    Map<String, dynamic>? sim,
   }) : jurors = jurors ?? [],
        reviewed = reviewed ?? {},
-       messages = messages ?? [];
+       messages = messages ?? [],
+       sim = sim ?? {};
   final String id, code, caseId, hostId;
   final bool isPrivate;
   RoundStage stage;
@@ -209,6 +274,10 @@ class JuryRound {
   String reason;
   int? responsibleCount;
   int finalCount;
+
+  /// Where a demo room's simulated jurors stand and what they have said.
+  /// Owned by the room's conversation; empty in a real room.
+  Map<String, dynamic> sim;
   // Constructor field defaults stay independently allocated for each round.
   JuryRound._({
     required this.id,
@@ -225,6 +294,7 @@ class JuryRound {
     required this.reason,
     this.responsibleCount,
     required this.finalCount,
+    required this.sim,
   });
   Map<String, dynamic> toJson() => {
     'id': id,
@@ -241,6 +311,7 @@ class JuryRound {
     'reason': reason,
     'responsible_count': responsibleCount,
     'final_count': finalCount,
+    if (sim.isNotEmpty) 'sim': sim,
   };
   factory JuryRound.fromJson(Map<String, dynamic> j) => JuryRound._(
     id: j['id'],
@@ -263,6 +334,7 @@ class JuryRound {
     reason: j['reason'] ?? '',
     responsibleCount: j['responsible_count'],
     finalCount: j['final_count'] ?? 0,
+    sim: Map<String, dynamic>.from(j['sim'] as Map? ?? {}),
   );
 }
 
@@ -281,6 +353,8 @@ class CaseRecord {
     this.vote,
     this.minority = false,
     this.mode = 'room',
+    this.guess,
+    this.game,
   });
   final String roomId, caseId, title, outcome, reason;
   final int points, reviewed, citations;
@@ -295,6 +369,12 @@ class CaseRecord {
 
   /// `room`, `solo`, `daily` or `mini`.
   final String mode;
+
+  /// The player's guess at how many would agree with them, when they made one.
+  final GuessResult? guess;
+
+  /// How a solo Holdout went (see HoldoutScore), when the case had one.
+  final Map<String, dynamic>? game;
   bool get isRoom => mode == 'room';
   Map<String, dynamic> toJson() => {
     'room_id': roomId,
@@ -310,6 +390,8 @@ class CaseRecord {
     if (vote != null) 'vote': vote!.name,
     'minority': minority,
     'mode': mode,
+    if (guess != null) 'guess': guess!.toJson(),
+    if (game != null) 'game': game,
   };
   factory CaseRecord.fromJson(Map<String, dynamic> j) => CaseRecord(
     roomId: j['room_id'],
@@ -329,6 +411,59 @@ class CaseRecord {
     },
     minority: j['minority'] ?? false,
     mode: j['mode'] ?? 'room',
+    guess: j['guess'] is Map
+        ? GuessResult.fromJson(Map<String, dynamic>.from(j['guess']))
+        : null,
+    game: j['game'] is Map ? Map<String, dynamic>.from(j['game']) : null,
+  );
+}
+
+/// A guess at what share of all jurors reached the same verdict as you,
+/// scored once the split is known. Too few votes and it does not count yet.
+class GuessResult {
+  const GuessResult({
+    required this.guess,
+    required this.actual,
+    required this.bonus,
+    required this.scored,
+  });
+  final int guess, actual, bonus;
+  final bool scored;
+  int get off => (guess - actual).abs();
+
+  /// Votes needed, including yours, before a guess earns points.
+  static const minVotes = 5;
+
+  /// The same rule as the server: within 5 points earns 10, within 15 earns 5.
+  factory GuessResult.score(int guess, CaseSplit split, Decision vote) {
+    final g = guess.clamp(0, 100);
+    final actual = split.percentFor(vote);
+    final scored = split.total >= minVotes;
+    final off = (g - actual).abs();
+    return GuessResult(
+      guess: g,
+      actual: actual,
+      scored: scored,
+      bonus: !scored
+          ? 0
+          : off <= 5
+          ? 10
+          : off <= 15
+          ? 5
+          : 0,
+    );
+  }
+  Map<String, dynamic> toJson() => {
+    'guess': guess,
+    'actual': actual,
+    'bonus': bonus,
+    'scored': scored,
+  };
+  factory GuessResult.fromJson(Map<String, dynamic> j) => GuessResult(
+    guess: (j['guess'] as num?)?.toInt() ?? 0,
+    actual: (j['actual'] as num?)?.toInt() ?? 0,
+    bonus: (j['bonus'] as num?)?.toInt() ?? 0,
+    scored: j['scored'] == true,
   );
 }
 
@@ -390,11 +525,13 @@ class SoloResult {
     required this.points,
     required this.vote,
     this.alreadyGiven = false,
+    this.guess,
   });
   final CaseSplit split;
   final int points;
   final Decision vote;
   final bool alreadyGiven;
+  final GuessResult? guess;
   bool get minority => split.isMinority(vote);
 }
 

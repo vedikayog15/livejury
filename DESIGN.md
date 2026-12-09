@@ -28,7 +28,11 @@ Each case receives a distinct, code-drawn scene with foreground, subject, backgr
 2. The Last Light: a rooftop light installation, rain, skyline, and a warm horizon.
 3. The Silent Platform: a receding station tunnel, rails, amber platform edge, and an abandoned bag.
 
-The jury illustration becomes a dimensional chamber: an elliptical table, upholstered seats, floor shadows, a luminous halo, and one warm highlighted seat. Gradients and deterministic texture provide depth; no AI-generated or stock images are used. Entry animations are short, finite and disabled for reduced motion.
+Hand-written cases also carry a real photograph: objects and places only, never faces, logos or readable text, chosen for the case and found under free licences (see `docs/PHOTO_CREDITS.md`). Each is cropped to 2:1 and lightly graded the same way (a little less saturation and brightness, a soft vignette) so every case sits in the same evening palette, and the credit is printed on the image. The drawn scene stays underneath and remains the art for any case without a photograph. Generated illustrations are not used.
+
+The jury illustration becomes a dimensional chamber: an elliptical table, upholstered seats, floor shadows, a luminous halo, and one warm highlighted seat. Gradients and deterministic texture provide depth. Entry animations are short, finite and disabled for reduced motion.
+
+Every juror carries an **emblem**: a lit disc with a mark. The five simulated jurors each have their own (Maya's magnifier, Theo's clock, Imani's open hand, Sam's crossing arrows, Noor's compass); a real player's emblem is derived from their id, so the same person always looks the same. An emblem rings apricot while its juror types or speaks, and green once won over in the Holdout.
 
 ## Guidance applied
 
@@ -64,11 +68,13 @@ Primitive palette values map to semantic colors in `lib/design/tokens.dart`, the
 5. **Case file** — case narrative, parties, question to resolve, fictional game standard, timeline. A persistent stage indicator explains review → first vote → discussion → final vote.
 6. **Evidence desk** — filterable exhibits: original schematics, documents, witness transcript and accessible simulated audio visualization. Detail views show provenance, contradictory interpretations, mark-reviewed state and discussion reference action.
 7. **First impression** — private ballot; no aggregate revealed before final voting. Evidence review is required. Choices can be revised until submitted.
-8. **Deliberation** — readable discussion, attached exhibit references, message composer, participant drawer, community guidance, report and mute controls. Draft survives evidence inspection. Explicit progress to final voting.
+8. **Deliberation** — a table strip of emblems above the conversation, typing indicators, messages that rise into place, replies quoted above the answer, three reactions (agree, good point, show the evidence), attached exhibit references, composer, participant drawer, community guidance, report and mute controls. In a demo room the five simulated jurors argue the case from its script: each starts on a side, answers what the player writes, and can be persuaded by evidence. Draft survives evidence inspection. Explicit progress to final voting.
 9. **Final ballot** — anonymous choice plus a reason of at least 20 characters. Clear irreversible submission state; waiting state for remaining jurors.
 10. **Verdict** — only closed rounds show aggregate counts; dissent and tied results are valid. Debrief explains ambiguity. Performance rewards reviewing, citing, and explaining rather than conformity or a supposedly correct legal result.
 11. **Journal** — saved cases, outcome, points, individual reasoning, empty state for first-time accounts.
 12. **Profile, notices, rankings** — editable display name, earned badges, demo/cloud indicator, preference controls, persistent read state, participant ranking with honest sample labeling.
+13. **The Holdout** (solo) — make a first call on a whole case, then face five jurors who see it the other way. Each raises one objection; answer it by choosing the exhibit and tapping the exact sentence that settles it, or concede it when it is fair (one in five is). The right exhibit with the wrong line earns one retry; three weak answers spend the player's credibility and the room stops listening. Stars for jurors won over, a review of every objection, then the final verdict (which may change) and its reason.
+14. **Read the room** — before any solo or mini reveal, an optional guess at the share who gave the same verdict. Within 5 points earns 10, within 15 earns 5, once five people have voted.
 
 ## Architecture
 

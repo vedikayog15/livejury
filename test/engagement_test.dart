@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:live_jury_room/app/jury_app.dart';
+import 'package:live_jury_room/core/data/case_plays.dart';
 import 'package:live_jury_room/core/data/demo_repository.dart';
 import 'package:live_jury_room/core/data/mini_cases.dart';
 import 'package:live_jury_room/core/models/models.dart';
+import 'package:live_jury_room/core/models/play.dart';
 import 'package:live_jury_room/core/models/progress.dart';
 import 'package:live_jury_room/core/state/jury_controller.dart';
 import 'package:live_jury_room/core/data/demo_cases.dart';
+import 'package:live_jury_room/design/case_photos.dart';
 import 'package:live_jury_room/design/widgets/chamber_art.dart';
 
 CaseRecord _record(
@@ -102,7 +105,12 @@ void main() {
       final b = miniForDay(DateTime.utc(2026, 1, 2));
       expect(a.id, 'm01');
       expect(b.id, 'm02');
-      expect(miniForDay(DateTime.utc(2026, 1, 22)).id, 'm01');
+      expect(
+        miniForDay(
+          DateTime.utc(2026, 1, 1).add(Duration(days: miniCases.length)),
+        ).id,
+        'm01',
+      );
     });
   });
 
@@ -123,28 +131,100 @@ void main() {
       expect(CaseFile.fromJson(base).artUrl, isNull);
     });
 
-    testWidgets('the drawing shows until there is an illustration', (
+    testWidgets('a bundled photo for every case, the drawing beneath it', (
       tester,
     ) async {
-      final drawnOnly = demoCases.first;
+      final photographed = demoCases.first;
+      final photo = photoFor(photographed);
       await tester.pumpWidget(
-        MaterialApp(home: CaseArtwork(file: drawnOnly, height: 120)),
+        MaterialApp(home: CaseArtwork(file: photographed, height: 120)),
       );
-      expect(find.byType(DossierArt), findsOneWidget);
-      expect(find.byType(Image), findsNothing);
-
-      final illustrated = CaseFile.fromJson({
-        ...drawnOnly.toJson(),
-        'art_url': 'https://cdn.test/a.png',
-        'art_alt': 'A gallery at night',
-      });
-      await tester.pumpWidget(
-        MaterialApp(home: CaseArtwork(file: illustrated, height: 120)),
-      );
-      // The drawing stays underneath while the image loads or if it fails.
+      // The drawing stays underneath in case the asset fails.
       expect(find.byType(DossierArt), findsOneWidget);
       expect(find.byType(Image), findsOneWidget);
-      expect(find.bySemanticsLabel('A gallery at night'), findsOneWidget);
+      expect(find.bySemanticsLabel(photo.alt), findsOneWidget);
+      expect(find.text('Photo · ${photo.credit}'), findsOneWidget);
+
+      // A thumbnail is too small to carry the credit legibly.
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Center(
+            child: SizedBox(
+              width: 160,
+              child: CaseArtwork(file: photographed, height: 100),
+            ),
+          ),
+        ),
+      );
+      expect(find.byType(Image), findsOneWidget);
+      expect(find.textContaining('Photo ·'), findsNothing);
+
+      // A case written before the stock has no photo of its own: it gets a
+      // themed one, and its generated illustration is not shown.
+      final generated = CaseFile.fromJson({
+        ...photographed.toJson(),
+        'id': 'daily-2026-11-30',
+        'art_url': 'https://cdn.test/a.png',
+      });
+      await tester.pumpWidget(
+        MaterialApp(home: CaseArtwork(file: generated, height: 120)),
+      );
+      expect(find.byType(DossierArt), findsOneWidget);
+      final shown = tester.widget<Image>(find.byType(Image));
+      expect((shown.image as AssetImage).assetName, startsWith('assets/'));
+
+      // A stock case names its photo in the payload.
+      final stock = CaseFile.fromJson({
+        ...generated.toJson(),
+        'photo': 'case-005',
+      });
+      expect(photoFor(stock).asset, 'assets/cases/case-005.jpg');
+    });
+
+    test('cases without their own photo get one matched to their theme', () {
+      CaseFile themed(String title, String summary, {String cat = 'Civil'}) =>
+          CaseFile.fromJson({
+            ...demoCases.first.toJson(),
+            'id': 'daily-test',
+            'title': title,
+            'subtitle': '',
+            'summary': summary,
+            'category': cat,
+          });
+      String asset(CaseFile f) => photoFor(f).asset;
+      expect(
+        asset(themed('The Burnt Risotto', 'A chef and a restaurant kitchen.')),
+        'assets/cases/theme-kitchen.jpg',
+      );
+      expect(
+        asset(themed('The Leaked Paper', 'Students, an exam, a teacher.')),
+        'assets/cases/theme-classroom.jpg',
+      );
+      expect(
+        asset(themed('The Dented Bumper', 'A car in a parking lot.')),
+        'assets/cases/theme-road.jpg',
+      );
+      expect(
+        asset(themed('The Unpaid Invoice', 'A contract and a late payment.')),
+        'assets/cases/theme-desk.jpg',
+      );
+      // Nothing matches: the room fits the kind of case.
+      expect(
+        asset(themed('A Question', 'Who knew what, and when?')),
+        'assets/cases/scene-deliberation.jpg',
+      );
+      expect(
+        asset(themed('A Question', 'Who knew?', cat: 'Criminal')),
+        'assets/cases/scene-courtroom.jpg',
+      );
+    });
+
+    test('every bundled photo is an asset in the pubspec folder', () {
+      for (final p in casePhotos.values) {
+        expect(p.asset, startsWith('assets/cases/'));
+        expect(p.alt, isNotEmpty);
+        expect(p.credit, contains('·'));
+      }
     });
   });
 
@@ -154,6 +234,7 @@ void main() {
       state = JuryController(
         demoRepository: DemoRepository(latency: Duration.zero),
         simulationInterval: const Duration(days: 1),
+        talkPace: Duration.zero,
       );
     });
     tearDown(() => state.dispose());
@@ -180,20 +261,47 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    testWidgets('solo: read, decide, explain, reveal, and points', (
+    testWidgets('the Holdout: answer five jurors, seal, see the stars', (
       tester,
     ) async {
       await launch(tester);
+      final file = state.cases.first;
+      final holdout = holdoutFor(file)!;
       await tapText(tester, 'Decide alone');
-      expect(find.text('Seal my verdict'), findsOneWidget);
-      // Open two exhibits for reading points.
-      for (final title in [
-        state.cases.first.evidence[0].title,
-        state.cases.first.evidence[1].title,
-      ]) {
-        await tapText(tester, title);
+      expect(find.text('Face the room'), findsOneWidget);
+      for (final e in file.evidence.take(2)) {
+        await tapText(tester, e.title);
       }
-      await tapText(tester, 'Not guilty');
+      await tapText(tester, file.label(Decision.notResponsible));
+      await tester.tap(find.byKey(const Key('holdout-start')));
+      await tester.pumpAndSettle();
+      // Answer every objection correctly: the right line, or a fair concession.
+      final challenges = holdout.facing(Decision.notResponsible);
+      for (final c in challenges) {
+        expect(find.text(c.claim), findsOneWidget);
+        if (c.concede) {
+          await tester.ensureVisible(find.byKey(const Key('holdout-concede')));
+          await tester.tap(find.byKey(const Key('holdout-concede')));
+        } else {
+          final pick = find.byKey(Key('pick-${c.answer}'));
+          await tester.ensureVisible(pick);
+          await tester.tap(pick);
+          await tester.pumpAndSettle();
+          final lines = sentencesOf(
+            file.evidence.firstWhere((e) => e.id == c.answer).content,
+          );
+          final line = find.byKey(
+            Key('line-${lines.indexWhere((l) => l.contains(c.quote!))}'),
+          );
+          await tester.ensureVisible(line);
+          await tester.tap(line);
+        }
+        await tester.pumpAndSettle();
+        expect(find.text(c.won), findsOneWidget);
+        await tester.tap(find.byKey(const Key('holdout-next')));
+        await tester.pumpAndSettle();
+      }
+      expect(find.text('You turned the whole room.'), findsOneWidget);
       await tester.enterText(
         find.byType(TextField).last,
         'The access log names a key, not the person holding it.',
@@ -201,10 +309,74 @@ void main() {
       await tester.pump();
       await tapText(tester, 'Seal my verdict');
       expect(find.text('You said'.toUpperCase()), findsOneWidget);
-      expect(find.text('+30 points'), findsOneWidget);
+      expect(find.textContaining(RegExp(r'^\+\d+ points$')), findsOneWidget);
       expect(find.text('Share your verdict'), findsOneWidget);
-      expect(state.player!.history.first.mode, 'solo');
+      final record = state.player!.history.first;
+      expect(record.mode, 'solo');
+      expect(HoldoutScore.fromJson(record.game)!.stars, 3);
+      expect(record.changedMind, isFalse);
       expect(state.streak.current, 1);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets(
+      'a wrong line costs credibility; the right exhibit gets a retry',
+      (tester) async {
+        await launch(tester);
+        final file = state.cases.first;
+        await tapText(tester, 'Decide alone');
+        await tapText(tester, file.label(Decision.responsible));
+        await tester.tap(find.byKey(const Key('holdout-start')));
+        await tester.pumpAndSettle();
+        final c = holdoutFor(file)!.facing(Decision.responsible).first;
+        expect(c.concede, isFalse, reason: 'the first objection is answerable');
+        final exhibit = file.evidence.firstWhere((e) => e.id == c.answer);
+        final lines = sentencesOf(exhibit.content);
+        final wrong = lines.indexWhere((l) => !l.contains(c.quote!));
+        await tester.tap(find.byKey(Key('pick-${c.answer}')));
+        await tester.pumpAndSettle();
+        await tester.ensureVisible(find.byKey(Key('line-$wrong')));
+        await tester.tap(find.byKey(Key('line-$wrong')));
+        await tester.pumpAndSettle();
+        expect(
+          find.text('Right exhibit, wrong line. One more try.'),
+          findsOneWidget,
+        );
+        // A second wrong line loses the juror and a point of credibility.
+        final again = lines.indexWhere(
+          (l) => !l.contains(c.quote!) && l != lines[wrong],
+        );
+        await tester.ensureVisible(find.byKey(Key('line-$again')));
+        await tester.tap(find.byKey(Key('line-$again')));
+        await tester.pumpAndSettle();
+        expect(find.text('−1 credibility'), findsOneWidget);
+        expect(find.bySemanticsLabel('Credibility: 2 of 3'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      },
+    );
+
+    testWidgets('a case without a Holdout keeps the classic solo form', (
+      tester,
+    ) async {
+      await launch(tester);
+      final plain = CaseFile.fromJson({
+        ...state.cases.first.toJson(),
+        'id': 'plain-case',
+      });
+      tester
+          .state<NavigatorState>(find.byType(Navigator))
+          .pushNamed('/solo', arguments: plain);
+      await tester.pumpAndSettle();
+      expect(find.text('Seal my verdict'), findsOneWidget);
+      expect(find.text('Face the room'), findsNothing);
+      await tapText(tester, plain.label(Decision.notResponsible));
+      await tester.enterText(
+        find.byType(TextField).last,
+        'The access log names a key, not the person holding it.',
+      );
+      await tester.pump();
+      await tapText(tester, 'Seal my verdict');
+      expect(find.text('+20 points'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
 
@@ -220,6 +392,11 @@ void main() {
         tester,
         verdictLabelFor(state.mini.category, Decision.responsible),
       );
+      // Choosing opens Read the room; the guess is optional.
+      expect(find.byKey(const Key('guess-slider')), findsOneWidget);
+      expect(find.text('Drag to guess'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('mini-reveal')));
+      await tester.pumpAndSettle();
       expect(find.text('+15 points'), findsOneWidget);
       expect(state.soloRecordFor(state.mini.key), isNotNull);
       tester.state<NavigatorState>(find.byType(Navigator)).pushNamed('/streak');

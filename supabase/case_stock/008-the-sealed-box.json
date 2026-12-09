@@ -1,0 +1,126 @@
+{
+  "id": "the-sealed-box",
+  "number": "008",
+  "title": "The Sealed Box",
+  "subtitle": "One seal, two numbers. A win by three votes.",
+  "category": "Criminal",
+  "minutes": 17,
+  "difficulty": "Mind the chain",
+  "summary": "At 6 pm on Sunday, Silverleaf Housing Society closed its vote for a new committee chair. Returning officer Shobha Rangan sealed the steel ballot box and wrote the seal number in her log: 40817. The box spent the night in the society office.\n\nAt nine the next morning, before the count, the seal read 40871. Lata Deshmukh then won by three votes, 58 to 55. The society secretary, Gautam Khanna, a known ally of Lata’s, held the office key overnight, and the corridor camera had been under repair since Thursday.\n\nShobha admits she filled in the log in a hurry. The prosecution says the box was opened and resealed with a fresh seal. The defence says a tired hand swapped two digits, and nobody touched the box at all.",
+  "question": "Has the case proved that Gautam Khanna tampered with the ballot box?",
+  "parties": "The fictional state v. Gautam Khanna · Alleged ballot tampering",
+  "timeline": [
+    {"time": "18:00", "title": "The box is sealed", "body": "Shobha logs seal 40817 with Joseph’s agent watching."},
+    {"time": "18:10", "title": "The office is locked", "body": "Gautam locks the office after Shobha leaves."},
+    {"time": "22:47", "title": "A voice note", "body": "Gautam tells Lata that everything is sorted for tomorrow."},
+    {"time": "09:05", "title": "A different number", "body": "Before the count, the seal on the box reads 40871."}
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "title": "The returning officer’s log",
+      "kind": "document",
+      "source": "Election log, page 2 · Sunday evening and Monday morning",
+      "summary": "Logged 40817. Found 40871.",
+      "content": "Sunday 18:00 · Poll closed. Ballot papers issued: 113. Unused: 7, sealed in an envelope.\nSunday 18:00 · Box sealed with seal 40817. Signed Shobha Rangan, returning officer; witnessed by Ayesha Khan, agent for Joseph Mathew.\nMonday 09:05 · Seal on the box reads 40871. The seal is whole, with no cut or stretch marks.\nMonday 09:40 · Count: 113 ballots, matching 113 signatures in the voters’ register. Lata Deshmukh 58, Joseph Mathew 55.\nEvery ballot carries the society stamp and the returning officer’s initials.\nThe seals come loose in a bag numbered 40801 to 40900, kept in the office drawer with the society stamp. On Monday 61 remained, including 40816 and 40818, but neither 40817 nor 40871.",
+      "caution": "The log shows two different numbers; it cannot say which one is the mistake."
+    },
+    {
+      "id": "E2",
+      "title": "The returning officer",
+      "kind": "witness",
+      "source": "Statement of Shobha Rangan · Monday afternoon",
+      "summary": "A hurried log, by phone torch.",
+      "content": "“I filled the log in a hurry, by phone torch, and I even wrote the wrong date.\nThe tube light in the office had gone, and my son was double-parked downstairs.\nI took a seal from the bag without looking at the number, threaded it through the hasp and tugged it twice. That seal was not coming off without scissors.\nI read the number once and wrote it straight down.\nGautam was waiting at the door with his keys, and he locked up after me at 6:10.\nThat morning I had initialled all 120 ballot papers in batches, two quick letters each.”\nShobha Rangan is a retired schoolteacher, appointed returning officer with the agreement of both candidates.",
+      "caution": "Her haste makes a slip plausible; it does not show that a slip happened."
+    },
+    {
+      "id": "E3",
+      "title": "The agent who signed",
+      "kind": "witness",
+      "source": "Statement of Ayesha Khan · Monday",
+      "summary": "“The number ended in 17.”",
+      "content": "“I watched Shobha thread the seal and pull it tight, and I signed under her entry without reading the number again.\nThe number ended in 17, which is my flat number, and I said so out loud.\nShe was busy packing her bag and I don’t think she heard me.\nGautam stood by the door the whole time, checking his watch.\nLata’s agent had gone home at 5:40, so nobody from her side saw the box sealed.\nI only mentioned it after the count, when the seal was read aloud and the number sounded wrong.”\nAyesha Khan acted as polling agent for Joseph Mathew, the losing candidate.",
+      "caution": "A vivid personal memory, first reported after the dispute began, by the losing side’s agent."
+    },
+    {
+      "id": "E4",
+      "title": "A voice note at 22:47",
+      "kind": "audio",
+      "source": "Gautam Khanna to Lata Deshmukh · Sunday 22:47",
+      "summary": "“Sleep well, we’ve done it.”",
+      "content": "Gautam: “Lata, all sorted for tomorrow. The box is locked away, and the tea man is coming at nine sharp. Whatever happens, we ran a clean campaign. Sleep well, we’ve done it.”\nThe gate log shows Gautam’s car leaving the compound at 21:15 and returning at 23:50; he says he was at his brother’s anniversary dinner. Residents on foot are not logged.\nThe spare office key in the security cabin was not signed out that night.\nThe office corridor camera has been under repair since Thursday’s storm, which also knocked out the car park camera. Gautam raised both repair tickets.\nNo original audio is available in this fictional file.",
+      "caution": "The note can be read as confidence or as relief; the records show access, not an act."
+    }
+  ],
+  "debrief": "This case separates a gap in the chain of custody from proof of tampering. The overnight gap is real: one key in use, no camera, a holder with a motive. But a gap shows that tampering was possible, not that it happened.\n\nThe second distinction is between a transposed digit and a swapped seal. 40817 and 40871 differ only by two swapped digits, written by torchlight in a hurry, yet Ayesha remembers 17 and the seal could not be reopened, only replaced. Strong jurors ask how likely each story makes that exact number, and whether opportunity and motive can carry a case beyond reasonable doubt.",
+  "art_brief": "A grey steel ballot box on a wooden office table, a small plastic seal threaded through its hasp, lit by a single desk lamp in a dark room.",
+  "art_queries": ["ballot box seal", "steel box hasp", "dark office desk lamp"],
+  "script": {
+    "leans": {"maya": "notResponsible", "theo": "notResponsible", "imani": "notResponsible", "sam": "responsible", "noor": "responsible"},
+    "favors": {"E1": "notResponsible", "E2": "notResponsible", "E3": "responsible", "E4": "responsible"},
+    "openers": [
+      {"by": "noor", "text": "Shobha tugged that seal twice and says it was not coming off without scissors. If the number changed by morning, physically the seal was replaced.", "cites": "E2"},
+      {"by": "theo", "text": "Or it never changed, Noor. She wrote by phone torch with her son double-parked and got the date wrong on the same page. Swapping 17 for 71 is an everyday slip.", "cites": "E2", "reply": 0},
+      {"by": "sam", "text": "Ayesha said 17 out loud at the sealing because it is her flat number. And the spare key never left the security cabin, so the only key in play was Gautam’s.", "cites": "E3"},
+      {"by": "imani", "text": "Listen to his voice note again: “Whatever happens, we ran a clean campaign.” That sounds like a nervous ally the night before a count, not a man who has fixed it.", "cites": "E4"},
+      {"by": "maya", "text": "A gap in custody tells us tampering was possible, not that it happened. Where did your first vote land, and which exhibit put it there?"}
+    ],
+    "points": {
+      "responsible": [
+        {"text": "The log says 40817 and the box says 40871. Those are two different seals unless someone can show otherwise.", "cites": "E1", "keys": ["40817", "40871", "different", "seal"]},
+        {"text": "Ayesha said the last two digits out loud at the sealing because 17 is her flat number. That memory backs the log.", "cites": "E3", "keys": ["17", "flat number", "ayesha", "out loud"]},
+        {"text": "The spare key in the security cabin was not signed out. The only key in play that night was Gautam’s.", "cites": "E4", "keys": ["spare key", "security cabin", "only key"]},
+        {"text": "Gautam locked up after Shobha left at 6:10. He had the box to himself three hours before he drove out.", "cites": "E2", "keys": ["locked up", "6:10", "alone", "keys"]},
+        {"text": "The seal bag lives in the same drawer as the society stamp. Everything a swap needs was in one place behind his door.", "cites": "E1", "keys": ["drawer", "stamp", "bag", "seals"]},
+        {"text": "Shobha initialled the ballots in batches, two quick letters each. Initials like that are not hard to copy.", "cites": "E2", "keys": ["initials", "two letters", "batches", "copy"]},
+        {"text": "Gautam raised the repair ticket for the corridor camera himself, so he knew that corridor was dark that night.", "cites": "E4", "keys": ["camera", "ticket", "knew", "repair"]},
+        {"text": "“Sleep well, we’ve done it” is an odd thing to say before a single vote has been counted.", "cites": "E4", "keys": ["done it", "voice note", "sleep well"]},
+        {"text": "The margin is three votes. Swapping two ballots would have been enough to flip it, so nothing dramatic had to happen.", "cites": "E1", "keys": ["three votes", "margin", "58", "swap"]},
+        {"text": "Neither 40817 nor 40871 is left in the bag. If 40817 went on the box at 6 pm, someone took it off again.", "cites": "E1", "keys": ["missing", "bag", "taken off", "40817"]}
+      ],
+      "notResponsible": [
+        {"text": "Shobha wrote by phone torch in a hurry and got the date wrong on the same page. A log like that can swap two digits.", "cites": "E2", "keys": ["hurry", "torch", "wrong date", "log"]},
+        {"text": "A tamperer grabbing a seal from that bag would almost never land on the logged number with two digits flipped. A slip of the pen is far likelier.", "cites": "E1", "keys": ["transposed", "flipped", "slip", "digits"]},
+        {"text": "40816 and 40818 were still in the bag. Anyone hunting for a look-alike had closer choices than 40871.", "cites": "E1", "keys": ["40816", "40818", "look-alike"]},
+        {"text": "Ayesha only brought up the 17 after the count, when the number sounded wrong. Memories that surface after a dispute are fragile.", "cites": "E3", "keys": ["after the count", "memory", "ayesha"]},
+        {"text": "Ayesha was Joseph’s agent and signed the log without rereading the number. She checked it no better than Shobha did.", "cites": "E3", "keys": ["signed", "without reading", "agent", "joseph"]},
+        {"text": "The count matched the register exactly, 113 and 113. Nothing was added to that box.", "cites": "E1", "keys": ["113", "register", "count", "matched"]},
+        {"text": "The storm also knocked out the car park camera. A dead camera that night was weather, not a plan.", "cites": "E4", "keys": ["storm", "car park", "camera"]},
+        {"text": "“Whatever happens, we ran a clean campaign” is not how a man talks once he has fixed the result.", "cites": "E4", "keys": ["whatever happens", "clean campaign", "voice note"]},
+        {"text": "Gautam was off the compound from 21:15 to 23:50 at a family dinner. Locking the office is his job, not evidence.", "cites": "E4", "keys": ["dinner", "21:15", "23:50", "gate log"]},
+        {"text": "The seal on the box was whole, with no cut or stretch marks. There is no physical sign anyone opened it.", "cites": "E1", "keys": ["whole", "no cut", "stretch marks"]}
+      ]
+    },
+    "questions": [
+      {"text": "How likely is it that a replacement seal pulled from that bag would match the logged number with just two digits swapped?", "cites": "E1"},
+      {"text": "Does a gap in the chain of custody tell us anything beyond the fact that tampering was possible?"},
+      {"text": "How much weight should Ayesha’s memory carry, given when she first mentioned it?", "cites": "E3"},
+      {"text": "What did Gautam mean by “we’ve done it”, and what else could it mean?", "cites": "E4"},
+      {"text": "If Shobha got the date wrong, how far should we trust the rest of her page?", "cites": "E2"}
+    ],
+    "turns": {
+      "maya": "The spare key never leaving the cabin narrows it to one man, and Ayesha’s 17 came from somewhere. I’m moving to guilty.",
+      "theo": "He had the box alone from 6:10, three hours before he drove out, and the log and Ayesha both say 17. I’m moving to guilty.",
+      "imani": "“We’ve done it” before a single vote was counted is hard to hear kindly. I’m now at guilty.",
+      "sam": "A random seal landing on exactly the swapped digits is too neat; a tired hand is likelier. I’m switching to not guilty.",
+      "noor": "With 40816 and 40818 sitting in the bag, a look-alike swap makes little sense and a torchlit slip makes plenty. I’m moving to not guilty."
+    }
+  },
+  "holdout": {
+    "responsible": [
+      {"by": "noor", "claim": "A pull-tight seal can’t be reopened, and Monday’s seal was whole, with no cut or stretch marks. Physically, the box shows no sign of being opened.", "answer": "E1", "quote": "Seal on the box reads 40871", "won": "Fair. A whole seal only proves something if it’s the same seal, and this one carries a different number from the log.", "why": "A perfect seal is exactly what a replacement looks like. The seal found in the morning does not carry the number logged at 6 pm."},
+      {"by": "sam", "claim": "The office was hardly a vault. Anyone with a key could have walked in overnight, so why pin it on the one man we happen to know about?", "answer": "E4", "quote": "The spare office key in the security cabin was not signed out that night", "won": "Annoying, but fair. With the spare never signed out, ‘anyone with a key’ shrinks to one person.", "why": "The only other key stayed in the security cabin, so the key that could open the office that night was Gautam’s."},
+      {"by": "imani", "claim": "Nobody saw anyone touch that box overnight, and no cut seal was ever found. There is no direct evidence that anyone opened it.", "answer": null, "quote": null, "won": "Thank you for admitting it. A case built on access and inference can still convince you, but owning the gap makes me trust you more.", "why": "True: no witness, camera or physical trace shows the box being opened. The guilty case rests on inference, and conceding that is honest."},
+      {"by": "theo", "claim": "Gautam was never alone with that box. Shobha and Ayesha were beside him when it was sealed, and he had no reason to stay behind.", "answer": "E2", "quote": "Gautam was waiting at the door with his keys, and he locked up after me at 6:10", "won": "Hm, fair. He was the last one out, keys in hand, with three hours before he drove off. That is time alone with the box.", "why": "Shobha says Gautam locked the office after she left, so he was the last person with the box, hours before the gate log shows him leaving."},
+      {"by": "maya", "claim": "Shobha was writing by torchlight in a rush. A hurried log is no proof of what the seal really said at six o’clock.", "answer": "E3", "quote": "The number ended in 17, which is my flat number, and I said so out loud", "won": "That’s the right answer. A second person anchored those last digits at the sealing, so the log isn’t standing alone.", "why": "Ayesha, watching the sealing, remembered the ending 17 because it matched her flat number, which backs the logged 40817."}
+    ],
+    "notResponsible": [
+      {"by": "theo", "claim": "The corridor camera just happens to be dead on the one night the ballot box sits in that office. That is a very convenient blind spot.", "answer": "E4", "quote": "The office corridor camera has been under repair since Thursday’s storm, which also knocked out the car park camera", "won": "Okay, a storm that took out two cameras three days earlier isn’t a plan. I’ll stop calling it convenient.", "why": "The camera failed in a storm days before the vote, along with another camera, so its outage was not arranged for that night."},
+      {"by": "sam", "claim": "Joseph’s agent remembers those exact digits for a personal reason, and she is certain. That is a second witness backing the log.", "answer": "E3", "quote": "I only mentioned it after the count, when the seal was read aloud and the number sounded wrong", "won": "Fair hit. A memory first spoken after the mismatch was known is weaker than one recorded at the time.", "why": "Ayesha raised her memory only after the dispute arose, so it may have been shaped by the mismatch rather than confirming the log."},
+      {"by": "maya", "claim": "Gautam held the only key used that night, raised the ticket for the dead camera, and wanted Lata to win. Whatever else is true, the opportunity was real.", "answer": null, "quote": null, "won": "Good. Admitting the opportunity and still asking for proof of an act is exactly the right line, and I trust your verdict more for it.", "why": "True: the spare key stayed in the cabin, Gautam raised the camera tickets and backed Lata. Nothing in the file removes his opportunity."},
+      {"by": "imani", "claim": "“Sleep well, we’ve done it,” sent the night before the count. That sounds like a man who already knew the result.", "answer": "E4", "quote": "Whatever happens, we ran a clean campaign", "won": "That’s fair to him. Someone who knew the result wouldn’t say ‘whatever happens’. I’ll read it as relief, not a confession.", "why": "In the same note he says “whatever happens”, which sounds like someone who does not yet know the result."},
+      {"by": "noor", "claim": "Those seals cannot be undone without cutting, and the number changed overnight. Physically, that means the seal was replaced.", "answer": "E2", "quote": "I filled the log in a hurry, by phone torch, and I even wrote the wrong date", "won": "Fair. The physics only holds if the number really changed, and a log written that hastily may never have matched the seal.", "why": "The replacement theory assumes the log was right. Shobha wrote it in a hurry by torchlight and even got the date wrong."}
+    ]
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "id": "the-borrowed-story",
+  "number": "014",
+  "title": "The Borrowed Story",
+  "subtitle": "One story. Two authors. Only one can be first.",
+  "category": "Criminal",
+  "minutes": 18,
+  "difficulty": "Trust the timestamp?",
+  "summary": "Ishita Varma, a librarian who writes in the evenings, won the Harbourline Short Story Prize and its 100,000 with “Low Water”, a story about a woman who keeps a ledger of the boats leaving her quay. Two days later a reader sent the panel a link. Five months before the deadline, a pen-name blog called Quietwater had published almost the same story, word for word but for one sentence.\n\nIshita says the blog copied her. She posted the draft to the Thursday Desk, a private online writing group, on 15 March, two months before the blog appeared. The group’s archive shows that date. It also lets authors rewrite a post at any time, leaving no trace.\n\nThe prosecution says she lifted a stranger’s story and backfilled her own history. The defence says a stranger lifted hers. Only one of them can have written it first.",
+  "question": "Has the case proved that Ishita Varma entered a story she knew was someone else’s work?",
+  "parties": "The fictional state v. Ishita Varma · Alleged prize fraud",
+  "timeline": [
+    {"time": "15 MAR", "title": "A draft in the group", "body": "Ishita posts “Low Water” to the Thursday Desk, a private writing group."},
+    {"time": "12 MAY", "title": "The Quietwater blog", "body": "A near-identical story appears on a pen-name blog and is archived."},
+    {"time": "02 JUL", "title": "A bridge opens", "body": "The new footbridge at Kestrel Quay opens to the public."},
+    {"time": "28 NOV", "title": "The prize and the tip", "body": "Ishita wins the prize. Two days later a reader sends the panel the blog."}
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "title": "A date that holds, words that don’t",
+      "kind": "document",
+      "source": "Thursday Desk archive · platform printout",
+      "summary": "A fixed date over editable words.",
+      "content": "Thursday Desk archive, post “Low Water” by Ishita Varma.\nPosted 15 March, 22:41. Opened by 17 of the group’s 38 members.\nComment, 16 March, 08:12, Rohan Desai: “The ferry steps, counting boats, then the ledger. Perfect ending.”\nComment, 16 March, 21:30, Ana Ferreira: “Lovely rhythm. Could the middle be tighter?”\n\nPlatform note: an author can change a post’s text at any time, and the platform keeps no earlier versions. Comments can be edited by the people who wrote them, also without any record. The post date itself cannot be changed.\n\nAs it reads today, the post matches the prize entry word for word, including the sentence about the new footbridge at Kestrel Quay.",
+      "caution": "The archive fixes when the post was made. It cannot show what the post, or the comments under it, said on that day."
+    },
+    {
+      "id": "E2",
+      "title": "Quietwater",
+      "kind": "document",
+      "source": "Quietwater blog · independent archive captures, 12 and 21 May",
+      "summary": "The same story, a pen name, one different line.",
+      "content": "Blog: Quietwater, written under a pen name.\nAccount opened 3 May; the sign-up email has since been deleted.\n4 May and 8 May: two short poems about tides.\n12 May: a story, “Low Tide Accounts”, about 3,100 words.\n20 May: a reader asks where the story is set. The blogger replies: “It is set on the quay where I grew up. It took me a year to write.”\n\nThe archive capture fixes the post’s text as it stood on 12 May. Apart from its title, the story matches the prize entry word for word except for one sentence. The blog reads: “She climbed the ferry steps, counting boats.” The entry reads: “She crossed the new footbridge at Kestrel Quay, its rails still smelling of paint, counting boats.”\nThe footbridge opened to the public on 2 July.",
+      "caution": "The capture proves the blog text existed on 12 May. It does not show who wrote it, or when it was first written."
+    },
+    {
+      "id": "E3",
+      "title": "Whose habits?",
+      "kind": "witness",
+      "source": "Statement of Meera Iyer, forensic linguist · commissioned by the defence",
+      "summary": "Her habits in the story, and in the poems.",
+      "content": "“I was asked by Ms Varma’s lawyers to compare the prize entry with two stories she published in a library anthology in earlier years. I tested three habits. All three texts use long sentences broken by semicolons, open paragraphs with ‘And so’, and carry dialogue without the word ‘said’.\n\nThe blog’s two poems are short, but they share both markers a poem can show. They contain no dialogue, so the third cannot be tested.\n\nStyle markers are habits, and habits can be shared or picked up. My method can say whose habits a text resembles. It cannot say which version of a text was written first.\n\nIn my opinion the entry sits comfortably within Ms Varma’s known writing.”",
+      "caution": "Style evidence shows resemblance, not who wrote first, and the blogger’s sample is two short poems."
+    },
+    {
+      "id": "E4",
+      "title": "Before the panel",
+      "kind": "audio",
+      "source": "Prize panel interview with Ishita Varma · 2 December",
+      "summary": "“I changed that line in July.”",
+      "content": "Panel: “Had you seen the Quietwater blog before?”\nIshita: “Never, not until your letter.”\nPanel: “Who could have read your story before May?”\nIshita: “Anyone in the Thursday Desk. I only know Rohan in real life.”\nPanel: “Your group post mentions the footbridge, and it is dated March.”\nIshita: “Because I keep my drafts in that post and edit them there. I changed that line in July, after I walked across it.”\nPanel: “Have you lived near Kestrel Quay?”\nIshita: “Never lived there. I have taken the ferry there a few times.”\nPanel: “Did you change anything else?”\nIshita: “Small things, probably. I did not take anyone’s story.”\n\nNo original audio is available in this fictional file.",
+      "caution": "Her account explains the footbridge line, but it cannot be checked against any earlier version of the post."
+    }
+  ],
+  "debrief": "This file asks who copied whom, and how far to trust a timestamp attached to words that can change. The blog’s text is fixed by an outside archive on 12 May (E2). Ishita’s post has a fixed date but editable words, and Rohan’s supporting comment is editable too (E1). The footbridge line proves her post changed after July, and she calls that ordinary revision (E4). The linguist finds her habits in the story, but notes that the blogger’s poems share them and that style cannot put versions in order (E3). On a criminal standard, the question is whether the doubts that remain are reasonable ones.",
+  "art_brief": "A stack of face-down manuscript pages beside an old ribbon-marked ledger on a wooden desk, a rain-streaked window behind it looking out over a grey harbour.",
+  "art_queries": ["manuscript pages desk window", "old ledger desk", "grey harbour window"],
+  "script": {
+    "leans": {"maya": "notResponsible", "theo": "responsible", "imani": "notResponsible", "sam": "notResponsible", "noor": "responsible"},
+    "favors": {"E1": "notResponsible", "E2": "responsible", "E3": "notResponsible", "E4": "responsible"},
+    "openers": [
+      {"by": "theo", "text": "Only one date in this file is locked by an outsider: the archive capture of the blog on 12 May. Her 15 March post is a fixed date wrapped around words she could rewrite whenever she liked.", "cites": "E2"},
+      {"by": "maya", "text": "The archive fixes when the blog text existed, Theo, not who wrote it first. And Rohan’s 16 March comment mentions the ferry steps and the ledger two months before the blog went up.", "cites": "E1", "reply": 0},
+      {"by": "noor", "text": "As a system, that group archive is the weak link. The post date cannot change but the words can, silently, and so can Rohan’s comment. There is no chain of custody at all.", "cites": "E1"},
+      {"by": "imani", "text": "Seventeen people opened her draft, and she only knows one of them. That is plenty of room for someone to take a story and run with it under a pen name."},
+      {"by": "sam", "text": "And her writing habits run all through the text, even if her own lawyers paid for that opinion. Where did your first vote land, and which exhibit carried it?", "cites": "E3"}
+    ],
+    "points": {
+      "responsible": [
+        {"text": "The archive capture is the only outside lock on any version of this text, and it belongs to the blog on 12 May.", "cites": "E2", "keys": ["archive", "capture", "12 may", "locked"]},
+        {"text": "Her group post can be rewritten at any time with no record. A March date over editable words proves when the post was made, not what it said.", "cites": "E1", "keys": ["editable", "no record", "edit", "march"]},
+        {"text": "The footbridge opened on 2 July, yet her March post describes crossing it. That post was changed after the blog existed.", "cites": "E2", "keys": ["footbridge", "july", "bridge", "changed"]},
+        {"text": "She admits she keeps drafts in that post and edits them there, and says she changed small things too. Nobody can say where the edits stop.", "cites": "E4", "keys": ["edited", "drafts", "small things", "admits"]},
+        {"text": "Rohan is the one group member she knows in real life, and his comment is editable too. The only outside support for March comes from her friend.", "cites": "E4", "keys": ["rohan", "friend", "comment", "real life"]},
+        {"text": "The blogger says the story is set on the quay where they grew up. Ishita told the panel she has only taken the ferry there a few times.", "cites": "E4", "keys": ["grew up", "quay", "ferry", "setting"]},
+        {"text": "The linguist was commissioned by her lawyers, and even she says the method cannot tell which version came first.", "cites": "E3", "keys": ["linguist", "lawyers", "which came first", "commissioned"]},
+        {"text": "The blogger’s poems share her stylistic habits. If the blogger writes like her, the style match points nowhere.", "cites": "E3", "keys": ["poems", "style", "markers", "semicolons"]},
+        {"text": "It took me a year to write, the blogger said in May. That is an author talking about their own work, publicly, months before any prize existed.", "cites": "E2", "keys": ["year", "reply", "reader", "author"]}
+      ],
+      "notResponsible": [
+        {"text": "Rohan’s comment on 16 March names the ferry steps, the counting boats and the ledger. That is two months before the blog existed.", "cites": "E1", "keys": ["rohan", "16 march", "comment", "ferry steps"]},
+        {"text": "The post date itself cannot be changed. Something called “Low Water” sat in that group on 15 March, whatever its words were.", "cites": "E1", "keys": ["post date", "15 march", "fixed", "cannot be changed"]},
+        {"text": "Seventeen group members opened her post. Any one of them could have set up a pen-name blog in May.", "cites": "E1", "keys": ["17", "members", "opened", "group"]},
+        {"text": "The blog account was opened nine days before the story went up, and its email was later deleted. That looks like someone who did not want to be found.", "cites": "E2", "keys": ["deleted", "email", "pen name", "3 may"]},
+        {"text": "The blog has the ferry steps, exactly what Rohan remembers from March. The blog matches her older draft, not her later one.", "cites": "E2", "keys": ["ferry steps", "older", "version", "draft"]},
+        {"text": "Her change in July has a plain explanation: she walked across the new bridge and revised the line. Writers do that all the time.", "cites": "E4", "keys": ["revised", "walked", "july", "explanation"]},
+        {"text": "Every marker the linguist tested in the entry matches her earlier published stories, including dialogue without ‘said’. The poems cannot even be tested on that one.", "cites": "E3", "keys": ["dialogue", "said", "markers", "stories"]},
+        {"text": "This is a criminal charge. Nobody has identified the blogger, so a group member copying her draft is still a live possibility.", "keys": ["blogger", "unidentified", "doubt", "copying"]},
+        {"text": "She told the panel she had never seen the blog before their letter. Nothing in the file shows her visiting it.", "cites": "E4", "keys": ["never seen", "letter", "blog", "visit"]}
+      ]
+    },
+    "questions": [
+      {"text": "If a post’s date is fixed but its words can change, what exactly does the date prove?", "cites": "E1"},
+      {"text": "How much weight should a comment from her one real-life friend in the group carry?", "cites": "E1"},
+      {"text": "Does the footbridge sentence tell us anything about who wrote the rest of the story?", "cites": "E2"},
+      {"text": "Should a style match count for much when the other writer’s sample is two short poems?", "cites": "E3"},
+      {"text": "What would you need to see to be sure beyond reasonable doubt, either way?"}
+    ],
+    "turns": {
+      "maya": "The only text anyone outside can vouch for is the blog’s, and her version only ever lived in editable records. I’m moving to guilty.",
+      "theo": "Rohan’s comment sits on 16 March with the ferry steps in it, and I cannot explain that timeline away. I’m moving to not guilty.",
+      "imani": "The blogger says the quay is where they grew up, and Ishita has taken the ferry there a few times. That tips it for me. I’m moving to guilty.",
+      "sam": "Fine, I’ll stop playing defence: an outside archive beats an editable post. I’m moving to guilty.",
+      "noor": "The system is weak, but weak cuts both ways: nothing identifies the blogger, so a copier in the group is still possible. I’m moving to not guilty."
+    }
+  },
+  "holdout": {
+    "responsible": [
+      {"by": "sam", "claim": "Nobody knows what the blogger sounds like, but her voice is all over this text. If someone else wrote it, why would it sound like nobody but her?", "answer": "E3", "quote": "they share both markers a poem can show", "won": "Fair hit. If the blogger’s poems carry the same habits, the style match cannot pick her out from them.", "why": "The linguist found that the blogger’s poems share the testable markers too, so the style match does not single out Ishita."},
+      {"by": "theo", "claim": "A blogger can backdate a post as easily as anyone edits one. That May date could have been set months later and nobody would know.", "answer": "E2", "quote": "The archive capture fixes the post’s text as it stood on 12 May", "won": "Right, the capture is an outside snapshot, not the blogger’s own date. That text really existed in May.", "why": "An independent archive captured the blog story’s text on 12 May, so the blogger could not have backdated it."},
+      {"by": "maya", "claim": "Nothing in this file identifies the blogger. On a criminal charge, you cannot rule out a group member lifting her draft and posting it first.", "answer": null, "quote": null, "won": "Thank you for granting that instead of waving it off. It is the strongest doubt in the file, and owning it makes your guilty vote more honest.", "why": "The file never names the blogger, so a copier in the group stays possible. Conceding is honest; the question is whether that doubt is reasonable."},
+      {"by": "imani", "claim": "Rohan praised the ferry steps and the ledger on 16 March, two months before that blog appeared. A friend’s comment that early is very hard to fake.", "answer": "E1", "quote": "Comments can be edited by the people who wrote them, also without any record", "won": "Oh. So Rohan could have changed his comment later and nothing would show it. That takes the shine off it.", "why": "Group comments can be rewritten by their authors without a trace, so Rohan’s comment does not fix its words to 16 March."},
+      {"by": "noor", "claim": "Her draft sat in a closed group of 38 people. The blogger shows no tie of their own to this story or the place where it is set.", "answer": "E2", "quote": "It is set on the quay where I grew up", "won": "Fair, the blogger did claim the setting as their own, back in May. That is a tie, whether or not it is true.", "why": "In May the blogger told a reader the story is set where they grew up, a public claim of a personal link to the setting."}
+    ],
+    "notResponsible": [
+      {"by": "sam", "claim": "A March post describing a bridge that only opened in July? The only explanation is that she rebuilt that post after the blog came out.", "answer": "E4", "quote": "I changed that line in July, after I walked across it", "won": "Okay, there is another explanation on the table, and it is a plain one. One revised line is not a rebuilt post.", "why": "Ishita gave a simple account of the footbridge line: she revised it after walking the bridge in July. That is an alternative to rebuilding."},
+      {"by": "imani", "claim": "Everything that points to March comes from her own post, which she can rewrite. Nothing outside it shows she had this story before May.", "answer": "E1", "quote": "The ferry steps, counting boats, then the ledger", "won": "True, Rohan’s comment sits outside her post and describes the story in March. It is a second record, even if it comes from her friend.", "why": "Rohan’s comment, dated 16 March, describes the ferry steps and the ledger, so something beyond her own post points to March."},
+      {"by": "theo", "claim": "The blog’s date is locked by an outside archive. Hers is the only date in this case that nobody can check.", "answer": "E1", "quote": "The post date itself cannot be changed", "won": "Fair, the date itself is fixed. My problem is the words underneath it, not the date.", "why": "The platform says post dates cannot be changed, so 15 March is a reliable date, even if the words under it are not."},
+      {"by": "maya", "claim": "The only version of this text fixed by an outsider is the blog’s. Every earlier date for her wording sits on records that can be silently edited.", "answer": null, "quote": null, "won": "I appreciate that. You are not pretending the March record is stronger than it is, which makes your doubt about the blogger easier to trust.", "why": "Her post’s words and Rohan’s comment are both editable without a trace; only the blog text is fixed by an archive. Admitting that is accurate."},
+      {"by": "noor", "claim": "The blogger told a reader the story took a year to write. A thief does not publicly stake a claim like that; an author does.", "answer": "E2", "quote": "the sign-up email has since been deleted", "won": "Point taken. Someone who wipes the only route back to them is not standing behind that claim very firmly.", "why": "The blogger deleted the account’s sign-up email, the only trace back to them, which fits someone hiding more than an author standing firm."}
+    ]
+  }
+}

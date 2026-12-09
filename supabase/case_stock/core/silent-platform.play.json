@@ -1,0 +1,68 @@
+{
+  "id": "silent-platform",
+  "script": {
+    "leans": {"maya": "notResponsible", "theo": "notResponsible", "imani": "responsible", "sam": "responsible", "noor": "notResponsible"},
+    "favors": {"E1": "responsible", "E2": "notResponsible", "E3": "notResponsible", "E4": "notResponsible"},
+    "openers": [
+      {"by": "theo", "text": "Timeline first: Robin leaves at 22:16, calls at 22:23 unable to find a notebook ‘in my bag’, and the camera is only found missing at 22:25. The confusion came before anyone knew to fake it.", "cites": "E4"},
+      {"by": "imani", "text": "But Robin kept that bag all night, Theo. If I’d grabbed a stranger’s bag and couldn’t find my notebook, I’d ring the station that evening, not turn up at 08:30.", "cites": "E1", "reply": 0},
+      {"by": "maya", "text": "Separate what was seen from what we assume. Camera A shows Robin leaving with a bag; a pillar hides the bench, so nobody filmed a camera leaving that sleeve.", "cites": "E3"},
+      {"by": "sam", "text": "Fine, I’ll take the unpopular seat. The sleeve came back empty after ten hours with Robin, and the attendant never saw the other person touch anything. So who else had the camera?", "reply": 2},
+      {"by": "noor", "text": "Physically, two near-identical navy bags on one bench is a mix-up waiting to happen, and the attendant says they looked the same. Where did your first vote land, and which exhibit decided it?", "cites": "E2"}
+    ],
+    "points": {
+      "responsible": [
+        {"text": "The bag came back with an empty camera sleeve. The camera travelled in that bag, and Robin had the bag from 22:16 until 08:30.", "cites": "E1", "keys": ["camera sleeve", "empty", "sleeve", "overnight"]},
+        {"text": "Ten hours between leaving the platform and reaching the lost-property desk. That’s a long time to hold a bag you say you took by mistake.", "cites": "E1", "keys": ["08:30", "ten hours", "next morning", "kept the bag"]},
+        {"text": "At 22:23 Robin was already searching the bag for a notebook. Anyone looking that hard would have seen a camera if one was there.", "cites": "E4", "keys": ["22:23", "searching", "looked in the bag", "notebook"]},
+        {"text": "The attendant didn’t see the other person touch anything. The ‘someone else’ theory has nobody actually doing anything.", "cites": "E2", "keys": ["someone else", "did not touch", "other person", "attendant"]},
+        {"text": "The receipt only records what Robin states about a wrong bag. That’s Robin’s account written down by the desk, not something the station checked.", "cites": "E1", "keys": ["robin states", "receipt", "own account", "statement"]},
+        {"text": "Robin is the only person the camera shows leaving with a bag. Every other theory needs someone the file never shows doing anything.", "cites": "E3", "keys": ["only person", "camera", "leaving", "footage"]},
+        {"text": "If the notebook was missing at 22:23, Robin had a strong clue that night that something was wrong with the bag. Still no call to the station.", "cites": "E4", "keys": ["clue", "notebook", "that night", "no call"]},
+        {"text": "The attendant was busy helping a passenger, so the attendant can’t vouch for what Robin did at the bench either. That account doesn’t clear Robin.", "cites": "E2", "keys": ["busy", "helping a passenger", "distracted", "vouch"]},
+        {"text": "The camera was the one valuable thing in that bag, and it’s the one thing missing. Scarf and paperback came back; the camera didn’t.", "cites": "E1", "keys": ["scarf", "paperback", "valuable", "missing camera"]}
+      ],
+      "notResponsible": [
+        {"text": "The call at 22:23 comes two minutes before the complainant even opened the other bag. Robin was confused before anyone knew there was anything to hide.", "cites": "E4", "keys": ["22:23", "22:25", "before", "call"]},
+        {"text": "Robin asked someone to check whether the notebook was at home. That’s a person who still believed they had their own bag.", "cites": "E4", "keys": ["notebook", "at home", "own bag", "my bag"]},
+        {"text": "The attendant says the bags looked the same. A swap between near-identical navy bags is an ordinary mistake.", "cites": "E2", "keys": ["looked the same", "identical", "navy", "mistake"]},
+        {"text": "Someone else was near those bags while the attendant was busy. That person had the same chance at the camera as Robin did.", "cites": "E2", "keys": ["someone else", "other person", "near the bags", "busy"]},
+        {"text": "A pillar blocks the bench from Camera A. Nobody filmed the camera leaving its sleeve, so we don’t know when or where it went.", "cites": "E3", "keys": ["pillar", "bench", "blind spot", "camera a"]},
+        {"text": "The footage can’t even show which bag Robin collected. It proves Robin left with a bag, nothing about what Robin intended.", "cites": "E3", "keys": ["which bag", "footage", "intent", "leaving"]},
+        {"text": "Robin walked the bag into lost property and gave a name. A thief rarely hands the evidence back under their own name.", "cites": "E1", "keys": ["returned", "lost property", "handed back", "own name"]},
+        {"text": "The question is whether Robin knowingly took the camera. Taking the wrong bag is proved; knowing about the camera isn’t.", "keys": ["knowingly", "intent", "wrong bag", "mistake"]},
+        {"text": "The empty sleeve doesn’t tell us when the camera left it. It could have gone before 22:16, at the bench, out of sight.", "cites": "E1", "keys": ["sleeve", "when", "before 22:16", "at the bench"]}
+      ]
+    },
+    "questions": [
+      {"text": "What would an honest person who noticed the swap at home that night have done, and does 08:30 the next morning fit that?", "cites": "E1"},
+      {"text": "How much does the other person at the bench matter if the attendant never saw them touch anything?", "cites": "E2"},
+      {"text": "Since Camera A cannot see the bench, what exactly is the footage good for in this case?", "cites": "E3"},
+      {"text": "Does the 22:23 call tell us what Robin knew, or only what Robin said?", "cites": "E4"},
+      {"text": "Where could the camera have left its sleeve: at the bench, on the journey, or at Robin’s home?"}
+    ],
+    "turns": {
+      "maya": "The ten hours keep bothering me. Robin was searching that bag at 22:23 and still held it until 08:30, so I’m moving to guilty.",
+      "theo": "Okay, the timeline cuts the other way too: noticing at 22:23 and returning at 08:30 leaves a whole night unexplained. I’m moving to guilty.",
+      "imani": "That 22:23 call does it for me. Robin was confused about a notebook before anyone knew a camera was missing, so I’m moving to not guilty.",
+      "sam": "I’ve argued it as far as it goes. The footage can’t show the bench and someone else was there, so I’m moving to not guilty.",
+      "noor": "The empty sleeve is the physical fact I can’t get around. The camera’s home was that bag, and the bag was Robin’s for the night, so I’m moving to guilty."
+    }
+  },
+  "holdout": {
+    "responsible": [
+      {"by": "imani", "claim": "Robin handed the bag straight back to the station. Someone who had just stolen a camera wouldn’t hurry to return the bag it came from.", "answer": "E1", "quote": "08:30 — Navy canvas bag received from Robin Ellis.", "won": "You’re right, ‘straight back’ was generous. Robin left at 22:16 and the desk got the bag at 08:30, a whole night later.", "why": "The desk received the bag at 08:30 the next morning, roughly ten hours after Robin left at 22:16. That is not ‘straight back’."},
+      {"by": "maya", "claim": "What does the file actually show? Robin took a bag. Nobody saw Robin handle the camera, and nothing in the file puts the camera with Robin.", "answer": null, "quote": null, "won": "Thank you for saying it plainly. You can still find Guilty on the circumstances, but admitting the gap tells me you know exactly what you are inferring.", "why": "True: no exhibit shows Robin handling the camera or having it later. The Guilty case is an inference from the bag and the delay."},
+      {"by": "theo", "claim": "The attendant puts another person at those bags, before Robin even left. That window belongs to them as much as it does to Robin.", "answer": "E2", "quote": "I did not see them touch anything.", "won": "Fair. Being near the bags isn’t doing anything to them, and the only witness saw no contact. The other person stays a possibility, not a suspect.", "why": "The attendant did not see the other person touch anything. Presence near the bags is all the file gives that person."},
+      {"by": "sam", "claim": "Devil’s advocate: who says the camera was ever in that bag? The owner might have left it at home and blamed the nearest stranger.", "answer": "E1", "quote": "Contents: scarf, paperback, empty camera sleeve.", "won": "Okay, the sleeve came back empty. That bag was packed to carry a camera, which makes the owner’s report more believable than I allowed.", "why": "The returned bag held an empty camera sleeve. That points to the camera travelling in that bag, so ‘never in the bag’ is hard to sustain."},
+      {"by": "noor", "claim": "A closed bag carried home is just a closed bag. Robin had no reason to go into it on the journey, so the camera had no chance to come out.", "answer": "E4", "quote": "I can’t find it in my bag.", "won": "That’s fair. At 22:23 Robin was already searching that bag for a notebook, so it was open on the journey and the contents were in reach.", "why": "At 22:23 Robin says the notebook can’t be found in the bag, so Robin was searching inside it on the way home, with the contents in reach."}
+    ],
+    "notResponsible": [
+      {"by": "sam", "claim": "Let me make the prosecution’s case: one person walked off with that bag, and it was Robin. Robin is the only person this file puts at the bench.", "answer": "E2", "quote": "There was someone else near those bags while I was helping a passenger.", "won": "Fair, I skipped the attendant. Another person was at those bags while the attendant was busy, so Robin isn’t the only one in the picture.", "why": "The attendant saw someone else near the bags while helping a passenger. Robin was not the only person the file places there."},
+      {"by": "imani", "claim": "Two bags side by side are easy to tell apart. Picking up the wrong one takes real carelessness or a plan.", "answer": "E2", "quote": "The bags looked the same from where I was.", "won": "That’s fair. If the attendant couldn’t tell them apart, a passenger grabbing one in a hurry might not have either.", "why": "The attendant says the two bags looked the same. A mix-up between matching bags is an ordinary mistake, not proof of a choice."},
+      {"by": "noor", "claim": "The station camera has Robin walking off with the complainant’s navy bag. That recording identifies the bag Robin chose.", "answer": "E3", "quote": "the footage cannot show which bag was collected", "won": "Fair. The camera shows Robin and a bag, not whose bag it was. I was reading a label onto the footage.", "why": "The reconstruction says the footage cannot show which bag was collected. It records a departure, not whose bag Robin picked up."},
+      {"by": "theo", "claim": "Robin left at 22:16 and the bag reached lost property at 08:30. Nothing in this file explains why it wasn’t handed in that night.", "answer": null, "quote": null, "won": "Appreciated. Owning the ten-hour gap and still finding doubt about the camera itself is the strongest way to argue Not guilty.", "why": "True: no exhibit explains the overnight delay. Admitting it is honest; the real question is whether a delay proves knowledge of the camera."},
+      {"by": "maya", "claim": "That notebook call is Robin’s own story, and a story can be told at any time. Why should we believe it was made that night at all?", "answer": "E4", "quote": "The call was logged at 22:23.", "won": "Fair. It’s logged at 22:23, two minutes before the complainant opened the other bag. That isn’t a story invented the next day.", "why": "The call was logged at 22:23, the same night and before the complainant opened the other bag at 22:25. It is a timed record, not a later invention."}
+    ]
+  }
+}

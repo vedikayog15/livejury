@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../../core/models/models.dart';
+import '../case_photos.dart';
 import '../tokens.dart';
 
 /// Original scenes built from projected geometry, light and surface gradients.
@@ -1103,8 +1104,90 @@ class _CaseScenePainter extends CustomPainter {
   bool shouldRepaint(_CaseScenePainter old) => variant != old.variant;
 }
 
-/// A case's picture: its illustration when it has one, over the hand-drawn
-/// scene, which shows while the image loads and stays if it cannot.
+/// A photograph of a real room for the welcome and sign-in pages, keyed in
+/// [casePhotos] (`scene-…`). The drawn chamber sits beneath it in case the
+/// asset cannot load. [framed] gives it its own rounded dark card.
+class ScenePhoto extends StatelessWidget {
+  const ScenePhoto(
+    this.scene, {
+    super.key,
+    this.height = 260,
+    this.framed = false,
+    this.alignment = Alignment.center,
+    this.creditAlignment = Alignment.bottomRight,
+  });
+  final String scene;
+  final double height;
+  final bool framed;
+  final Alignment alignment;
+
+  /// Where the photographer's credit sits, clear of anything laid on top.
+  final Alignment creditAlignment;
+
+  @override
+  Widget build(BuildContext context) {
+    final photo = casePhotos[scene];
+    final fallback = ChamberArt(height: height, seated: 5, framed: framed);
+    if (photo == null) return fallback;
+    final picture = SizedBox(
+      height: height,
+      width: double.infinity,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          ExcludeSemantics(child: fallback),
+          Semantics(
+            image: true,
+            label: photo.alt,
+            child: Image.asset(
+              photo.asset,
+              fit: BoxFit.cover,
+              alignment: alignment,
+              excludeFromSemantics: true,
+              filterQuality: FilterQuality.medium,
+              errorBuilder: (_, _, _) => const SizedBox.shrink(),
+            ),
+          ),
+          const IgnorePointer(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  stops: [0, .55, 1],
+                  colors: [Color(0x1A101426), Color(0x00101426), JColors.ink],
+                ),
+              ),
+            ),
+          ),
+          Align(
+            alignment: creditAlignment,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(14, 0, 14, 8),
+              child: ExcludeSemantics(
+                child: Text(
+                  'Photo · ${photo.credit}',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 9,
+                    color: JColors.surface.withValues(alpha: .62),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+    return framed
+        ? ClipRRect(borderRadius: BorderRadius.circular(26), child: picture)
+        : ClipRect(child: picture);
+  }
+}
+
+/// A case's photograph (its own, or one matched to its theme) over the
+/// hand-drawn scene, which shows while the image loads and stays if it cannot.
 class CaseArtwork extends StatelessWidget {
   const CaseArtwork({super.key, required this.file, this.height = 200});
   final CaseFile file;
@@ -1116,8 +1199,9 @@ class CaseArtwork extends StatelessWidget {
       height: height,
       hint: '${file.title} ${file.summary}',
     );
-    final url = file.artUrl;
-    if (url == null) return drawn;
+    // Every case gets a bundled photograph; generated illustrations are not
+    // shown.
+    final photo = photoFor(file);
     return SizedBox(
       height: height,
       width: double.infinity,
@@ -1127,17 +1211,12 @@ class CaseArtwork extends StatelessWidget {
           drawn,
           Semantics(
             image: true,
-            label: file.artAlt ?? 'Illustration for ${file.title}',
-            child: Image.network(
-              url,
+            label: photo.alt,
+            child: Image.asset(
+              photo.asset,
               fit: BoxFit.cover,
               excludeFromSemantics: true,
               filterQuality: FilterQuality.medium,
-              frameBuilder: (context, child, frame, sync) => AnimatedOpacity(
-                opacity: sync || frame != null ? 1 : 0,
-                duration: const Duration(milliseconds: 350),
-                child: child,
-              ),
               errorBuilder: (_, _, _) => const SizedBox.shrink(),
             ),
           ),
@@ -1148,11 +1227,34 @@ class CaseArtwork extends StatelessWidget {
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
-                  stops: [0, .7, 1],
-                  colors: [Color(0x00101426), Color(0x00101426), JColors.ink],
+                  stops: [0, .62, 1],
+                  colors: [Color(0x00101426), Color(0x14101426), JColors.ink],
                 ),
               ),
             ),
+          ),
+          // The credit rides on pictures wide enough to read it; thumbnails
+          // lead to the case, whose header carries it in full.
+          LayoutBuilder(
+            builder: (context, box) => box.maxWidth < 260
+                ? const SizedBox.shrink()
+                : Align(
+                    alignment: Alignment.bottomRight,
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(10, 0, 10, 6),
+                      child: ExcludeSemantics(
+                        child: Text(
+                          'Photo · ${photo.credit}',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 9,
+                            color: JColors.surface.withValues(alpha: .62),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
           ),
         ],
       ),

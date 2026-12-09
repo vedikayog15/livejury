@@ -1,0 +1,68 @@
+{
+  "id": "glass-hour",
+  "script": {
+    "leans": {"maya": "notResponsible", "theo": "responsible", "imani": "notResponsible", "sam": "responsible", "noor": "notResponsible"},
+    "favors": {"E1": "responsible", "E2": "responsible", "E3": "notResponsible", "E4": "notResponsible"},
+    "openers": [
+      {"by": "theo", "text": "Walk the log with me: side door at 21:32, west service corridor at 21:39, lights out at 21:41, loading bay at 21:47. That key moved through the dark on a route, not by accident.", "cites": "E1"},
+      {"by": "maya", "text": "That’s a key’s route, Theo, not a person’s. The exhibit itself says the log records an identifier, not who held it, and staff leave shared keys in an unlocked drawer.", "cites": "E1", "reply": 0},
+      {"by": "imani", "text": "What stays with me is the 21:36 voice note. Who plans a theft, then tells facilities they’re heading out through the bay and asks when their invoice will be paid?", "cites": "E4"},
+      {"by": "noor", "text": "On the hardware side, only the west and loading-bay cameras died, because they share one circuit. The passage from the sculpture room also reaches an unmonitored stairwell, so the bay isn’t the only way out.", "cites": "E3"},
+      {"by": "sam", "text": "Someone has to push back, Maya. The drawer is a theory and the stairwell is a theory; S-04 at the bay is a record. Where did your first vote land, and which exhibit carried it?", "reply": 1}
+    ],
+    "points": {
+      "responsible": [
+        {"text": "S-04 opened the loading bay at 21:47, six minutes into the blackout, and S-04 was assigned to Alex. Any other theory has to beat that first.", "cites": "E1", "keys": ["21:47", "loading bay", "s-04", "assigned", "blackout"]},
+        {"text": "The key didn’t only open the bay. It went into the west service corridor at 21:39, two minutes before the west-wing cameras failed.", "cites": "E1", "keys": ["21:39", "west service corridor", "corridor", "two minutes"]},
+        {"text": "Mara had seen Alex earlier that evening, so the dark green coat wasn’t a random match. She had a real reason to connect that coat to Alex.", "cites": "E2", "keys": ["green coat", "seen earlier", "mara", "recognised"]},
+        {"text": "Someone came out carrying an object under a cloth in the exact window the sculpture vanished. However shaky the identity, that sighting is real.", "cites": "E2", "keys": ["cloth", "covered", "carrying", "sighting"]},
+        {"text": "The voice note says ‘the old one’, never ‘the projector’. An unnamed object is a very convenient thing to announce before carrying something out.", "cites": "E4", "keys": ["old one", "not named", "projector", "voice note"]},
+        {"text": "In the same message Alex asks when the invoice will be paid. A money dispute with the gallery is a motive, whatever else it is.", "cites": "E4", "keys": ["invoice", "paid", "motive", "money"]},
+        {"text": "The main entrance stayed on backup power and kept recording. That leaves the bay, which Alex’s key opened, and a stairwell nobody is shown using.", "cites": "E3", "keys": ["main entrance", "backup", "front door", "circuit"]},
+        {"text": "The unlocked drawer is a possibility nobody has filled in. No other person is named, seen or logged anywhere near S-04 that night.", "cites": "E1", "keys": ["drawer", "someone else", "no one else", "shared keys"]},
+        {"text": "Alex told facilities they were going out through the bay, and that is exactly where the key log and the witness put them. Their own message places them at the door.", "cites": "E4", "keys": ["through the bay", "own message", "places them", "bay"]}
+      ],
+      "notResponsible": [
+        {"text": "The log records a key identifier, not the person holding it. With keys left in an unlocked drawer, S-04 at the bay is not the same as Alex at the bay.", "cites": "E1", "keys": ["identifier", "drawer", "not the person", "unlocked"]},
+        {"text": "Mara couldn’t see a face. She saw a dark green coat in hard rain from about 24 metres away and supplied the name herself.", "cites": "E2", "keys": ["face", "rain", "24 metres", "coat"]},
+        {"text": "She also says she couldn’t tell what was under the cloth. An old projector fits under a cloth as easily as a glass sculpture does.", "cites": "E2", "keys": ["under the cloth", "underneath", "projector", "could not tell"]},
+        {"text": "The voice note was recorded before the outage. Alex announced the trip through the bay before anyone could have known the lights would fail.", "cites": "E4", "keys": ["before the outage", "21:36", "metadata", "voice note"]},
+        {"text": "Thieves don’t usually tell facilities their exit route and then ask about getting paid. That message reads like someone wrapping up a job.", "cites": "E4", "keys": ["exit route", "message", "invoice", "wrapping up"]},
+        {"text": "The passage from the sculpture room reaches the staff stairwell too, and that stairwell isn’t monitored. Still Water didn’t have to leave by the bay.", "cites": "E3", "keys": ["stairwell", "passage", "not monitored", "another route"]},
+        {"text": "Nothing in the file says what caused the power fault. If it was chance, the ‘planned theft’ story loses its centre.", "cites": "E3", "keys": ["power fault", "outage", "planned", "chance"]},
+        {"text": "No exhibit shows Still Water in anyone’s hands. Every link in the Guilty story is an inference from a key, a coat or a cloth.", "keys": ["still water", "nobody saw", "inference", "sculpture"]},
+        {"text": "Alex signed in at 21:32 to replace a faulty projector. Using the bay to take the old one out is part of that job, not a detour.", "cites": "E1", "keys": ["projector", "repair", "job", "21:32"]}
+      ]
+    },
+    "questions": [
+      {"text": "If S-04 really was sitting in that drawer, who else could have reached it, and does anything in the file point to them?", "cites": "E1"},
+      {"text": "How much weight can a dark green coat carry at 24 metres in hard rain?", "cites": "E2"},
+      {"text": "What would we expect the file to show if the sculpture had gone down the staff stairwell instead of out through the bay?", "cites": "E3"},
+      {"text": "Does the voice note make the projector account likely, or only possible?", "cites": "E4"},
+      {"text": "The witness is placed at 21:46 and the bay door logs at 21:47. Does that one-minute gap matter to anyone?", "cites": "E1"}
+    ],
+    "turns": {
+      "maya": "Okay, the corridor at 21:39 and the bay at 21:47 on Alex’s own key, plus Alex announcing the bay, is more than a drawer theory can answer. I’m moving to guilty.",
+      "theo": "That stairwell changes my timeline. If the passage reaches an unwatched exit, the 21:47 bay swipe doesn’t have to be the sculpture leaving, so I’m moving to not guilty.",
+      "imani": "The invoice keeps nagging at me. A grievance, the key and the coat all pointing the same way is hard to wave off, so I’m moving to guilty.",
+      "sam": "Fine, I’ve pushed it as far as it goes. Nobody saw a face or what was under the cloth, so I’m moving to not guilty.",
+      "noor": "The front camera stayed on backup, so the dark exits were the bay and the stairwell, and only the bay has Alex’s key on it. I’m moving to guilty."
+    }
+  },
+  "holdout": {
+    "responsible": [
+      {"by": "imani", "claim": "I can’t see why Alex would risk a career over one sculpture. A technician on a routine repair has nothing to gain from stealing it.", "answer": "E4", "quote": "Can you confirm when the invoice will be paid?", "won": "That’s fair. Alex was chasing money from the gallery that same night, so I can’t say they had nothing to gain.", "why": "Alex asks when the invoice will be paid. An unpaid bill from the gallery is a possible grievance, so ‘nothing to gain’ goes too far."},
+      {"by": "maya", "claim": "No exhibit puts Still Water in Alex’s hands. Mara couldn’t see under the cloth, and nothing else shows the sculpture leaving with them.", "answer": null, "quote": null, "won": "Thank you for not stretching it. You can still vote Guilty on the circumstances, but admitting nobody saw the sculpture tells me you’re weighing evidence, not defending a hunch.", "why": "True: no exhibit shows the sculpture itself with Alex. The Guilty case is circumstantial, and saying so is the honest move."},
+      {"by": "sam", "claim": "Devil’s advocate: the cameras were dead for eleven minutes, so the sculpture could have walked out the front door. Why is everyone fixed on the bay?", "answer": "E3", "quote": "The main entrance stays on a separate backup circuit.", "won": "Ha, fair. The front kept recording, so the only quiet ways out were the bay and the stairwell. I’ll stop pretending the front door was open season.", "why": "The main entrance camera ran on a separate backup circuit and kept recording, so the front door was the one exit nobody could use unseen."},
+      {"by": "theo", "claim": "Alex’s voice note is timed at 21:36, before the outage. They told facilities in advance that the faulty projector was going out by the bay.", "answer": "E4", "quote": "“The old one” is not named.", "won": "You’re right, I filled in ‘projector’ myself. The note only says ‘the old one’, so it can’t tell us what was under that cloth.", "why": "The note never says ‘projector’. ‘The old one’ is unnamed, so the message cannot confirm what Alex actually carried out."},
+      {"by": "noor", "claim": "Alex was there to swap a projector, not to visit the sculpture. Nothing shows their key heading towards the wing that went dark before the lights failed.", "answer": "E1", "quote": "21:39 — S-04 opens the west service corridor.", "won": "Okay, I missed that. Alex’s key opened the west service corridor two minutes before the fault, so it was heading exactly where the cameras went dark.", "why": "At 21:39, two minutes before the 21:41 failure, Alex’s key opened the west service corridor, towards the wing whose cameras went dark."}
+    ],
+    "notResponsible": [
+      {"by": "imani", "claim": "Mara knew Alex by sight; she had seen them earlier that evening. Picking out someone you met an hour before is a recognition, not a guess.", "answer": "E2", "quote": "I could not see their face.", "won": "That matters. Without a face, Mara recognised a coat, not a person, and a coat can be worn by anyone.", "why": "Mara says she could not see the face. Her ‘Alex’ rests on a coat and an earlier glimpse, which is an inference, not a recognition."},
+      {"by": "theo", "claim": "The log is precise to the minute: S-04 at the loading bay at 21:47, right in the blackout. That’s Alex walking out with something.", "answer": "E1", "quote": "The log records a key identifier, not the person holding it.", "won": "Fair point. The timestamp is solid, but it timestamps a key, not a hand. I was reading S-04 as Alex.", "why": "The log records which key opened the bay, not who held it. With keys left in an unlocked drawer, S-04 at 21:47 is not automatically Alex."},
+      {"by": "noor", "claim": "Nothing in this file shows an old projector actually leaving through the bay. The innocent story rests on Alex’s own message, which nobody has verified.", "answer": null, "quote": null, "won": "Appreciated. Admitting the projector story is unverified, and still finding real doubt elsewhere, is exactly how a Not guilty should be argued.", "why": "Nothing in the file verifies what Alex removed. The voice note is Alex’s own account, so admitting it is unproven is accurate."},
+      {"by": "maya", "claim": "What does the file actually show? A covered bundle leaving by the back during a blackout. Until someone offers an innocent reason for that, it looks like theft.", "answer": "E4", "quote": "I’m taking the old one out through the bay.", "won": "Fair. Alex gave that reason to facilities before the lights even failed. I can’t call the trip unexplained.", "why": "At 21:36 Alex told facilities they were taking the old one out through the bay. That is an innocent reason, given before anything went wrong."},
+      {"by": "sam", "claim": "Here’s the uncomfortable bit: with the main entrance still recording, the bay was the only exit left unwatched. And Alex’s key opened it at 21:47.", "answer": "E3", "quote": "The stairwell is not monitored.", "won": "Okay, that’s a second unwatched route, and the same passage reaches it from the sculpture room. The bay isn’t the only way out after all.", "why": "The staff stairwell is not monitored, and the service passage links it to the sculpture room. The bay was not the only unwatched exit."}
+    ]
+  }
+}

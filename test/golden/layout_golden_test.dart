@@ -1,6 +1,8 @@
 @Tags(['golden'])
 library;
 
+import 'dart:math';
+
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -49,7 +51,7 @@ enum Seed { signedOut, lobby, seated, reviewed, finished, admin }
 
 /// Stands in for a signed-in cloud account so the admin area can be rendered.
 class _CloudLikeRepository extends DemoRepository {
-  _CloudLikeRepository() : super(latency: Duration.zero);
+  _CloudLikeRepository() : super(latency: Duration.zero, random: Random(6));
   @override
   bool get isDemo => false;
 }
@@ -117,7 +119,7 @@ Future<JuryController> _seed(Seed stage) async {
   // jurors to advance, so they stay in demo mode.
   final repo = {Seed.admin, Seed.lobby, Seed.seated}.contains(stage)
       ? _CloudLikeRepository()
-      : DemoRepository(latency: Duration.zero);
+      : DemoRepository(latency: Duration.zero, random: Random(6));
   final state = JuryController(
     demoRepository: repo,
     adminRepository: stage == Seed.admin ? _FakeAdminRepository() : null,
@@ -206,6 +208,14 @@ void main() {
           );
       await tester.pumpAndSettle();
     }
+
+    // Asset photos decode on real I/O, which the fake clock never waits for.
+    // Load every image on screen first so a capture never shows a fallback.
+    for (final element in find.byType(Image).evaluate().toList()) {
+      final image = (element.widget as Image).image;
+      await tester.runAsync(() => precacheImage(image, element));
+    }
+    await tester.pumpAndSettle();
 
     await expectLater(
       find.byType(JuryApp),

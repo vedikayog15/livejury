@@ -95,7 +95,12 @@ class OnboardingScreen extends StatelessWidget {
 
   Widget _art({required double height}) => Stack(
     children: [
-      ChamberArt(height: height, seated: 5, framed: true),
+      ScenePhoto(
+        'scene-deliberation',
+        height: height,
+        framed: true,
+        creditAlignment: Alignment.bottomLeft,
+      ),
       const Positioned(
         left: 0,
         top: 12,

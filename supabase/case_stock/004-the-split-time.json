@@ -1,0 +1,126 @@
+{
+  "id": "the-split-time",
+  "number": "004",
+  "title": "The Split Time",
+  "subtitle": "Four mats heard her. One did not.",
+  "category": "Criminal",
+  "minutes": 16,
+  "difficulty": "Trust the data?",
+  "summary": "The Velamere Lakes Half Marathon had never seen a finish like it. Ishani Rao, a 34-year-old physiotherapist, won the amateur women’s race in 1:36:05, six minutes faster than she had ever run. The prize was 50,000 and a qualifying place for the national amateur championship.\n\nThen the timing team looked closer. Her chip had registered at the start, at 5 km, at 10 km and at the finish, but not at the 15 km mat on the lake loop. Between km 11 and km 16, a gravel park path cuts about 1.4 km off that loop, and at her pace 1.4 km is worth roughly six and a half minutes.\n\nThe prosecution says the blank is where she left the course. The defence says seven other runners went unread at the same mat in the same four minutes, and nobody accuses them. The volunteer at the km 13 water table cannot say either way.",
+  "question": "Has the case proved that Ishani Rao cut the course to win?",
+  "parties": "The fictional state v. Ishani Rao · Alleged prize fraud",
+  "timeline": [
+    {"time": "06:31", "title": "Over the start mat", "body": "Ishani crosses the start mat in the amateur women’s field."},
+    {"time": "07:17", "title": "A clean 10 km read", "body": "Her chip reads at 10 km, on a pace well inside her old best."},
+    {"time": "07:40", "title": "Silence at 15 km", "body": "Her estimated crossing at the lake-loop mat leaves no read."},
+    {"time": "08:07", "title": "A winner’s finish", "body": "She finishes in 1:36:05, six minutes inside her best, and wins."}
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "title": "The chip record",
+      "kind": "document",
+      "source": "Velamere Timing Services · results export, race day",
+      "summary": "Four reads, one blank, and seven strangers.",
+      "content": "Bib 2147 · Ishani Rao · amateur women\nChip start 06:31:12 · elapsed 5 km 23:10 · 10 km 46:05 · 15 km no read · finish 1:36:05\nHer first 10 km, read cleanly at both mats, averaged 4:36 per km, against 4:51 per km in her previous best half marathon.\nFrom 10 km to the finish she averaged 4:30 per km over the official 11.1 km, which puts her estimated 15 km crossing at 07:40.\nAll morning, 23 of 2,940 runners had no 15 km read, and eight of them, including bib 2147, fall between 07:38 and 07:42.\nIn the same four minutes, the mat recorded 212 other runners, with no gap longer than nine seconds.\nNone of the other seven finished in the prizes, and none has been asked to explain.\nVendor note: a chip can go unread if the bib is folded or covered, or when runners cross in a tight bunch.",
+      "caution": "A missing read shows the mat heard nothing; it does not show where she was."
+    },
+    {
+      "id": "E2",
+      "title": "The km 13 water table",
+      "kind": "witness",
+      "source": "Statement of Farah Siddiqui, volunteer · two days later",
+      "summary": "She watched for the leading woman. Then the crowd came.",
+      "content": "“At about 7:25 a marshal radioed that the leading amateur woman was a few minutes away, so I started watching the women.\nI remember a tall woman in a green vest and two friends running hand in hand, but I don’t remember orange shoes.\nHalf the field wore the yellow cap from the race pack, so caps told me nothing.\nBy 7:30 the runners were four and five deep, and I was pouring cups as fast as I could, looking at hands, not feet.\nTwo days later the referee showed me her finish photo, orange shoes and all, before asking me anything.\nPart of me wanted to say yes, I saw her.\nI honestly can’t tell whether that is a memory or the photo talking.”\nFarah had never met Ishani Rao before race day.",
+      "caution": "Not noticing a runner in a crowd is different from seeing that she was absent."
+    },
+    {
+      "id": "E3",
+      "title": "The referee’s interview",
+      "kind": "audio",
+      "source": "Race referee Lionel D’Souza · recorded the next day",
+      "summary": "“Every metre of it.”",
+      "content": "Referee: “Your 15 km read is missing. Did you run the whole lake loop?”\nIshani: “Every metre of it. The drummers by the boathouse were so loud I could feel them in my chest.”\nReferee: “You beat your best by six minutes.”\nIshani: “I trained sixteen weeks for this. Five weeks ago I ran 43:50 for 10 km in a club time trial. My coach timed it on his phone.”\nReferee: “How did you feel at 10 km?”\nIshani: “At 10 km I was frightened I’d gone out too fast. The plan was to hang on to the lake and then push.”\nReferee: “Why no GPS watch?”\nIshani: “I’ve raced with the same plain stopwatch for four years.”\nReferee: “Can anyone confirm you were on the loop?”\nIshani: “I passed dozens of people out there. I couldn’t give you a single name.”\nNo original audio is available in this fictional file.",
+      "caution": "Her account fits a clean run, but almost none of it can be checked independently."
+    },
+    {
+      "id": "E4",
+      "title": "The lake loop",
+      "kind": "document",
+      "source": "Race referee’s course report · three days after",
+      "summary": "A shorter path, an unwatched entrance, one photo.",
+      "content": "The lake loop runs 5 km from km 11 to km 16, and a gravel park path joins the same points about 1.4 km shorter.\nAt the pace of her first 10 km, 1.4 km takes about six and a half minutes. Had she taken the path, her true pace after 10 km slowed to about 5:09 per km.\nBoth path entrances were taped but unstaffed. The nearest marshal stood 40 metres away with her back to the km 11 entrance, and noticed nobody leave the course.\nThat entrance’s tape was found torn after the race. Spectators walked the path all morning to reach the lake.\nThe water table, the km 14 drummers and the 15 km mat sit on the loop. The boathouse drummers can be heard along the path, which passes within 250 metres.\nRace photos exist only at km 3, km 19 and the finish. Bib 2147 appears in the km 19 photos at 07:58, pinned flat on the front of her vest, with nothing over it.",
+      "caution": "The report shows a real opportunity, but nobody saw her take it."
+    }
+  ],
+  "debrief": "This file turns on one distinction: a missing record is not a record of absence. The 15 km mat did not show Ishani was somewhere else; it failed to show she was there. So the question becomes which story fits the whole file better: a brief equipment or bunching failure shared with seven other runners, or a runner fading after a reckless start who took an unwatched path worth almost exactly her improvement.\n\nBoth sides lean on gaps. Nobody saw her on the path, and nobody can place her on the loop. Her first 10 km is the one stretch nobody disputes. Decide whether the blank, the pacing and the opportunity together remove reasonable doubt, or only raise it.",
+  "art_brief": "A blue timing mat stretched across an empty lakeside road at dawn, with a gravel park path curving away between trees.",
+  "art_queries": ["race timing mat", "empty road dawn", "park gravel path"],
+  "script": {
+    "leans": {"maya": "notResponsible", "theo": "responsible", "imani": "notResponsible", "sam": "responsible", "noor": "notResponsible"},
+    "favors": {"E1": "notResponsible", "E2": "responsible", "E3": "notResponsible", "E4": "responsible"},
+    "openers": [
+      {"by": "theo", "text": "The path is worth about six and a half minutes at her pace, and she beat her best by six. The one blank on her record sits on the stretch that path skips. That is a lot of fit for an accident.", "cites": "E4"},
+      {"by": "maya", "text": "A blank records nothing, Theo, and this one is shared. Eight runners went unread at that mat between 07:38 and 07:42, and nobody is asking the other seven where they were.", "cites": "E1", "reply": 0},
+      {"by": "noor", "text": "The vendor’s own note says tight bunches block chips. Eight misses in one four-minute window is what a bunching problem looks like, even with 212 good reads around it.", "cites": "E1"},
+      {"by": "imani", "text": "She answered everything the referee asked, including the awkward bit about being frightened at 10 km. People hiding a shortcut usually tidy their story, not volunteer the weak spot."},
+      {"by": "sam", "text": "Someone has to push back: nothing in this file puts her on the lake loop, and Farah was watching for her. Where did your first vote land, and which exhibit put it there?"}
+    ],
+    "points": {
+      "responsible": [
+        {"text": "The path saves about six and a half minutes at her pace, and she found six minutes out of nowhere. That is a very neat fit for a coincidence.", "cites": "E4", "keys": ["six minutes", "path", "shortcut", "1.4"]},
+        {"text": "The 15 km mat read 212 other runners in those four minutes with no gap over nine seconds. It was working when she should have crossed it.", "cites": "E1", "keys": ["212", "mat working", "nine seconds", "gap"]},
+        {"text": "Her bib is flat on the front of her vest at km 19 with nothing over it. The folded-bib theory gets no help from the photos.", "cites": "E4", "keys": ["bib", "flat", "photo", "km 19"]},
+        {"text": "Farah was told the leading woman was minutes away and started watching the women. She remembers a green vest and two friends holding hands, but no orange shoes.", "cites": "E2", "keys": ["volunteer", "orange shoes", "watching", "green vest"]},
+        {"text": "By her own account she was frightened at 10 km that she had gone out too fast. That is exactly the moment an open path starts to look tempting.", "cites": "E3", "keys": ["frightened", "too fast", "10 km", "tempting"]},
+        {"text": "If she took the path, her real pace after 10 km was about 5:09 per km. That is an ordinary fade after a reckless start, dressed up as a negative split.", "cites": "E4", "keys": ["5:09", "fade", "negative split", "pace"]},
+        {"text": "The entrance was taped but unstaffed, and the marshal had her back to it. The opportunity was real and nobody was watching it.", "cites": "E4", "keys": ["marshal", "tape", "unstaffed", "entrance"]},
+        {"text": "The time trial that supposedly predicts 1:36 was timed by her own coach on his phone. That is not independent evidence of anything.", "cites": "E3", "keys": ["time trial", "coach", "phone", "43:50"]},
+        {"text": "The drummers can be heard from the path, which passes within 250 metres. Knowing they were loud does not put her on the loop.", "cites": "E4", "keys": ["drummers", "boathouse", "heard", "250"]},
+        {"text": "She cannot name a single runner from five kilometres of road. Dozens of people passed, and not one can say she was among them.", "cites": "E3", "keys": ["single name", "nobody", "confirm", "dozens"]}
+      ],
+      "notResponsible": [
+        {"text": "Eight runners went unread at that mat between 07:38 and 07:42. Whatever happened there happened to people nobody suspects.", "cites": "E1", "keys": ["eight", "cluster", "other runners", "07:38"]},
+        {"text": "Her first 10 km, read at both mats, was 4:36 per km against 4:51 in her old best. She was already running a different race before the lake.", "cites": "E1", "keys": ["first 10 km", "4:36", "4:51", "capable"]},
+        {"text": "The vendor says a chip can go unread when runners cross in a tight bunch. Eight misses in four minutes looks like a bunch, not a detour.", "cites": "E1", "keys": ["bunch", "pack", "vendor", "unread"]},
+        {"text": "Farah says that by 7:30 the runners were four and five deep and she was watching hands, not feet. Missing a pair of shoes in that crush proves very little.", "cites": "E2", "keys": ["four and five deep", "hands", "crowd", "feet"]},
+        {"text": "On the full-course pace she reaches km 13 at about 07:31, right when Farah says the crowd thickened. Her watch ended just as Ishani would have arrived.", "cites": "E2", "keys": ["07:31", "km 13", "timing", "crowd"]},
+        {"text": "The marshal near the path entrance noticed nobody leave the course. An open path is an opportunity, not a sighting.", "cites": "E4", "keys": ["marshal", "nobody", "sighting", "opportunity"]},
+        {"text": "Torn tape means little when spectators walked that path all morning to reach the lake.", "cites": "E4", "keys": ["tape", "torn", "spectators"]},
+        {"text": "She has raced with the same plain stopwatch for four years. No GPS is a habit, not a plan.", "cites": "E3", "keys": ["gps", "stopwatch", "watch", "four years"]},
+        {"text": "A 4:30 finish after a 4:36 start is a small negative split. That is disciplined pacing, and her coach’s plan was to push after the lake.", "cites": "E3", "keys": ["negative split", "4:30", "pacing", "plan"]},
+        {"text": "She says she could feel the drums in her chest. You feel drums like that close up, not from 250 metres across a park.", "cites": "E3", "keys": ["drums", "chest", "boathouse", "close"]}
+      ]
+    },
+    "questions": [
+      {"text": "What does a missing read actually record: that she was somewhere else, or only that the mat heard nothing?", "cites": "E1"},
+      {"text": "If eight runners went unread in the same four minutes, what would we want to know about the other seven?", "cites": "E1"},
+      {"text": "How much weight can Farah’s memory carry, given she saw the winner’s photo before anyone asked her a question?", "cites": "E2"},
+      {"text": "Is a fast first 10 km a sign she could hold the pace, or a warning that a fade was coming?", "cites": "E3"},
+      {"text": "Does anyone, on either side, place her anywhere between km 11 and km 16?", "cites": "E4"}
+    ],
+    "turns": {
+      "maya": "The 212 reads move me: the mat was working and her bib was flat at km 19. With nobody placing her on the loop, I’m moving to guilty.",
+      "theo": "The clean first 10 km changes my timeline: she was already 15 seconds a kilometre inside her old best, so 4:30 at the end is a hold, not a miracle. I’m moving to not guilty.",
+      "imani": "Her own words get me: frightened at 10 km, with an unwatched path right there. I’m now at guilty.",
+      "sam": "Eight silent chips in four minutes is a mat problem until someone shows otherwise. Fine, I’m switching to not guilty.",
+      "noor": "Run the numbers both ways and the path version is just a tired runner at 5:09 a kilometre, which is ordinary. I’m moving to guilty."
+    }
+  },
+  "holdout": {
+    "responsible": [
+      {"by": "noor", "claim": "Timing mats fail. If the 15 km mat cut out for a minute or two, it would miss everyone crossing, and her blank would mean nothing at all.", "answer": "E1", "quote": "In the same four minutes, the mat recorded 212 other runners, with no gap longer than nine seconds", "won": "Fair. A mat that logs 212 runners with no gap over nine seconds was not dead, so whatever happened to her read, it was not a blackout.", "why": "The mat kept reading other runners every few seconds through that window, so it was not down when she should have crossed."},
+      {"by": "sam", "claim": "My bet is a blocked chip. The vendor admits a folded or covered bib can go unread, and a runner chasing a best is not checking her bib.", "answer": "E4", "quote": "Bib 2147 appears in the km 19 photos at 07:58, pinned flat on the front of her vest, with nothing over it", "won": "Annoying, but fair. Flat and uncovered at km 19 makes a folded bib a stretch, so I’ll drop that theory.", "why": "The only photo of her bib after 15 km shows it flat and uncovered, which undercuts the folded or covered bib theory."},
+      {"by": "imani", "claim": "Nobody saw her on that path. Not the marshal, not a spectator, not a photographer. Every step of the guilty case is inferred from a gap.", "answer": null, "quote": null, "won": "Thank you for saying it plainly. Admitting there’s no sighting makes me trust the rest of your reasoning more.", "why": "True: no exhibit has anyone see her leave the course or use the path. The guilty case rests on inference, and admitting that is honest."},
+      {"by": "theo", "claim": "Her first 10 km, on clean reads, was already far quicker than her old best pace. She was heading for a big personal best before she ever reached the lake.", "answer": "E3", "quote": "At 10 km I was frightened I’d gone out too fast", "won": "Hm. If she herself thought the start was too fast, those first 10 km are a gamble, not a guarantee. I’ll stop treating them as proof she could hold on.", "why": "By her own account she feared at 10 km that her pace would not last, so a fast start does not show she could hold it after the lake."},
+      {"by": "maya", "claim": "Farah’s first instinct, two days later, was that she had seen the winner go past. A shaky sighting on the loop still beats a blank on a mat.", "answer": "E2", "quote": "I honestly can’t tell whether that is a memory or the photo talking", "won": "That’s the right catch. A memory she can’t separate from the photo isn’t a sighting, so I’ll leave it out.", "why": "Farah cannot tell whether she remembers the winner or the photo she was shown, so her half-memory cannot place Ishani on the loop."}
+    ],
+    "notResponsible": [
+      {"by": "theo", "claim": "Almost three thousand runners, and the 15 km mat happens to miss the woman who won, on the one stretch a path skips. That is a lot of coincidence.", "answer": "E1", "quote": "eight of them, including bib 2147, fall between 07:38 and 07:42", "won": "Fine, she wasn’t singled out. Eight misses in four minutes is a pattern at the mat, not a spotlight on her.", "why": "Her missed read is one of eight in the same four-minute window, so the mat was missing several runners then, not just her."},
+      {"by": "sam", "claim": "The tape across that path entrance was found torn after the race. Someone went through it, and the runner with six minutes to gain is the obvious candidate.", "answer": "E4", "quote": "Spectators walked the path all morning to reach the lake", "won": "Okay, a path full of spectators tears tape all by itself. I’ll stop counting that against her.", "why": "Spectators used the path all morning, so torn tape has plenty of innocent explanations and does not point to a runner."},
+      {"by": "maya", "claim": "Nothing in this file places her on the lake loop. Not a mat, not a photo, not a confident witness. Her being there rests on her own word.", "answer": null, "quote": null, "won": "Good, that’s honest. You can doubt the case and still admit the loop is unproven, and I trust your verdict more for it.", "why": "True: the 15 km mat is blank, no photo or marshal covers the loop, and Farah is unsure. Only Ishani’s own account puts her there."},
+      {"by": "imani", "claim": "Farah was told the leading woman was coming and watched the women go by. She remembers others clearly, and no orange shoes. That is a witness, not a data gap.", "answer": "E2", "quote": "By 7:30 the runners were four and five deep, and I was pouring cups as fast as I could, looking at hands, not feet", "won": "That’s fair to both of them. A volunteer pouring cups in a crush isn’t checking footwear, so I’ll weigh her silence lightly.", "why": "Farah’s watch was brief: once the crowd thickened she was looking at hands, not shoes, so not recalling orange shoes proves little."},
+      {"by": "noor", "claim": "Sixteen weeks of training for this race, and no GPS watch, the one device that would have settled it. That choice is hard to read innocently.", "answer": "E3", "quote": "I’ve raced with the same plain stopwatch for four years", "won": "A habit that old isn’t a plan. I don’t love that we can’t check it, but I’ll stop treating the missing GPS as a tell.", "why": "A four-year habit of racing without GPS predates this race, so the missing watch data was not a choice made for it."}
+    ]
+  }
+}

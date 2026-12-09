@@ -1,0 +1,124 @@
+{
+  "id": "the-green-room",
+  "number": "006",
+  "title": "The Green Room",
+  "subtitle": "A priceless guitar. A perfect copy. Two windows.",
+  "category": "Criminal",
+  "minutes": 18,
+  "difficulty": "When did it happen?",
+  "summary": "At 21:12, in the interval of a sold-out show at Marlowe Hall, guitar tech Kabir Sethi carried Rafael Dias’s 1962 sunburst guitar into the green room to restring it, as he did every night. He signed out the only key. The next morning, at a scheduled insurance valuation, the guitar insured at 1,800,000 turned out to be a skilled replica.\n\nKabir had charge of that room for most of the interval. The day after the concert he paid off a loan of 650,000 in cash. He says the money came from selling an amplifier.\n\nBut three weeks earlier the guitar spent four days at a repair workshop for a refret, and at rehearsal Rafael complained that the neck felt wrong. Two experts examined the replica and cannot agree how new it is. The prosecution says the swap happened in the green room. The defence says it may have happened long before Kabir opened that door.",
+  "question": "Has the case proved that Kabir Sethi swapped Rafael Dias’s guitar for a replica?",
+  "parties": "The fictional state v. Kabir Sethi · Alleged theft by swapping",
+  "timeline": [
+    {"time": "06 OCT", "title": "Back from the refret", "body": "Rafael collects the guitar after four days at Lindqvist Fret Works."},
+    {"time": "26 OCT", "title": "A stranger’s neck", "body": "At rehearsal, Rafael tells Kabir the neck feels wrong."},
+    {"time": "21:12", "title": "The interval", "body": "On concert night, Kabir takes the guitar to the green room alone."},
+    {"time": "28 OCT", "title": "A copy in the case", "body": "The insurer’s valuer finds a replica. Kabir repays his loan in cash."}
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "title": "The green room log",
+      "kind": "document",
+      "source": "Stage manager Priya Nair · Marlowe Hall · 27 OCT",
+      "summary": "One key, twenty-six minutes, three cases.",
+      "content": "Green room log, Marlowe Hall, kept by stage manager Priya Nair.\n18:40 — Three cases into the green room: two for R Dias, one spares case for K Sethi.\n21:12 — Interval. K Sethi takes the 62 to the green room to restring it, as at every show, and signs out the only key.\n21:26 — K Sethi to side stage for a capo, back at 21:30, door left unlocked.\n21:38 — Key returned. The 62 goes back to the stage rack for the encore.\n23:40 — Load-out. Three cases out, matching the 18:40 entries.\n\nThe second door, to the catering corridor, stayed bolted from the inside all evening. The corridor steward says nobody else entered the green room during the interval. She also spent part of the interval helping the support act carry drums to the loading door. Ms Nair did not open, weigh or inspect any case.",
+      "caution": "The log shows who held the key and when, not what was inside any case or who handled the guitar."
+    },
+    {
+      "id": "E2",
+      "title": "A stranger’s neck",
+      "kind": "witness",
+      "source": "Statement of Rafael Dias · 29 OCT",
+      "summary": "The guitar felt wrong. But when?",
+      "content": "“I have owned the 62 for nineteen years. Three weeks before the show it spent four days at Lindqvist Fret Works for a refret. I collected it myself, and the apprentice handed it back to me in my own case. Mr Lindqvist told me later that he was away at a trade fair for two of those days, and the apprentice ran the shop alone.\n\nAt rehearsal the day before the show, I told Kabir the neck felt like a stranger’s. In the first half of the concert it felt like my guitar again. In the encore, two songs, it felt colder, and it sat differently against my ribs.\n\nKabir has looked after my guitars for six years. He is the only person I let near the 62 at shows, and I trusted him completely.”",
+      "caution": "A player’s feel for his instrument is real information, but this account was given after the replica was found."
+    },
+    {
+      "id": "E3",
+      "title": "Where the money came from",
+      "kind": "audio",
+      "source": "Police interview of Kabir Sethi · 29 OCT",
+      "summary": "650,000 in cash, and a forum name.",
+      "content": "Officer: “The day after the concert you repaid a loan of 650,000 in cash. Where did that come from?”\nKabir Sethi: “I sold my old valve amplifier to a collector for 600,000, and the rest was savings.”\nOfficer: “Who is the collector?”\nKabir Sethi: “I only know his forum name. He came to my flat, paid in cash and took the amplifier away.”\nOfficer: “Amplifiers like that usually sell for far less.”\nKabir Sethi: “It was a rare one, and he wanted it. I would never touch Rafael’s guitar.”\n\nThe forum messages show the sale agreed 31 days before the concert, at 600,000. A search of Kabir’s flat and van found no vintage guitar and no amplifier. No original audio is available in this fictional file.",
+      "caution": "The messages show a sale was agreed. They do not show who paid the cash, or for what."
+    },
+    {
+      "id": "E4",
+      "title": "Two readings of one replica",
+      "kind": "document",
+      "source": "Expert reports · Dr Rao and Mr Adeyemi · 28 OCT",
+      "summary": "Soft lacquer, worn frets, no agreement.",
+      "content": "Both experts examined the replica the day after the concert.\n\nDr Anjali Rao, conservator, for the prosecution: “The lacquer inside the serial stamp is still soft and has lifted at the edges. In my opinion the stamp was struck within the past fourteen days. The glue at the neck joint is a modern type, still faintly tacky where it squeezed out. The fret tops carry fine parallel scratches under magnification, the mark of abrasive ageing rather than playing.”\n\nMr Hugo Adeyemi, luthier, for the defence: “Lacquer kept in a closed case in cold weather can stay soft for two months, so I would not date the stamp to within weeks. Squeezed-out glue stays tacky far longer than the joint itself. The fret wear sits exactly where Mr Dias bends his strings, and it reflects several hours of real playing.”",
+      "caution": "Each expert’s reading rests on assumptions the other disputes. Neither fixes the date of the copy beyond argument."
+    }
+  ],
+  "debrief": "This file turns on timing. Everyone agrees a swap happened; the question is when. The green room log gives Kabir a clear window and the cash gives him a motive, but a window and a motive are not the same as proof, and the workshop offered a second, longer window with its own unsupervised days.\n\nThe experts do not settle it. Dr Rao’s soft lacquer and abrasive scratches point after the refret; Mr Adeyemi’s cold-case lacquer and real playing wear point before it. Rafael’s own hands felt something wrong at rehearsal and again in the encore. Strong reasoning admits which window the evidence cannot close, and asks whether the doubt left over is reasonable.",
+  "art_brief": "An open, empty guitar case with worn plush lining on a battered backstage sofa, lit by a row of dressing-table bulbs.",
+  "art_queries": ["empty guitar case", "backstage dressing room", "vintage electric guitar"],
+  "script": {
+    "leans": {"maya": "notResponsible", "theo": "responsible", "imani": "responsible", "sam": "notResponsible", "noor": "responsible"},
+    "favors": {"E1": "responsible", "E2": "notResponsible", "E3": "responsible", "E4": "notResponsible"},
+    "openers": [
+      {"by": "theo", "text": "The log gives Kabir the only key from 21:12 to 21:38, with the guitar on his bench. That is the clearest window in this file, and he was in it alone.", "cites": "E1"},
+      {"by": "maya", "text": "The log records who held a key, not when a copy went into a case. The guitar also sat four days at a workshop where an apprentice ran things alone.", "reply": 0, "cites": "E2"},
+      {"by": "imani", "text": "650,000 in cash the morning after the show, from a buyer he knows only by a forum name. Debt pushes people hard, and nobody knew that guitar better than Kabir.", "cites": "E3"},
+      {"by": "noor", "text": "Dr Rao found the lacquer in the serial stamp still soft and dates it within fourteen days. The refret was three weeks earlier, so the copy came after the workshop.", "cites": "E4"},
+      {"by": "sam", "text": "Then explain Adeyemi’s two months of soft lacquer, and Rafael calling the neck a stranger’s at rehearsal. Where did your first vote land, and which exhibit carried it?"}
+    ],
+    "points": {
+      "responsible": [
+        {"text": "Kabir signed out the only key at 21:12 and had the guitar for most of the interval. That is the one window we can actually see in the file.", "cites": "E1", "keys": ["key", "interval", "alone", "21:12"]},
+        {"text": "Rafael says the first half felt like his own guitar again and the encore felt colder. The change he felt lines up with the interval, not the workshop.", "cites": "E2", "keys": ["first half", "encore", "felt", "colder"]},
+        {"text": "Dr Rao dates the stamp to the last fourteen days. The workshop had the guitar three weeks before, which puts the copy after the refret.", "cites": "E4", "keys": ["stamp", "fourteen", "lacquer", "rao"]},
+        {"text": "Under magnification the fret tops show abrasive scratches, not playing marks. Hours of wear can be faked in an afternoon.", "cites": "E4", "keys": ["scratches", "abrasive", "fret wear", "faked"]},
+        {"text": "He repaid 650,000 in cash the day after the show, to settle a sale with a man he can only name by a forum handle. That is a lot to take on trust.", "cites": "E3", "keys": ["cash", "loan", "650,000", "buyer", "forum"]},
+        {"text": "The steward saw nobody else go into the green room during the interval. The unlocked door only matters if someone actually used it.", "cites": "E1", "keys": ["steward", "nobody", "door", "unlocked"]},
+        {"text": "Kabir brought his own spares case in at 18:40 and took it out at 23:40, and nobody looked inside. That is exactly the container a swap needs.", "cites": "E1", "keys": ["spares case", "case", "load-out", "18:40"]},
+        {"text": "The officer says amplifiers like his usually sell for far less than 600,000. The sale story needs a price nobody can check.", "cites": "E3", "keys": ["amplifier", "price", "sale", "valve"]},
+        {"text": "Rafael lets nobody but Kabir near the 62 at shows. A copy that good needs someone who knows the instrument intimately, wear and all.", "cites": "E2", "keys": ["knows", "six years", "copy", "trusted"]}
+      ],
+      "notResponsible": [
+        {"text": "The guitar spent four days at the workshop, two of them with the apprentice alone. That is a far longer window than twenty-six minutes in a green room.", "cites": "E2", "keys": ["workshop", "apprentice", "refret", "four days"]},
+        {"text": "At rehearsal, before any interval, Rafael said the neck felt like a stranger’s. Maybe it already was one.", "cites": "E2", "keys": ["rehearsal", "stranger", "neck", "day before"]},
+        {"text": "Adeyemi says lacquer in a closed case in cold weather can stay soft for two months. That undoes the fourteen-day dating.", "cites": "E4", "keys": ["lacquer", "two months", "cold", "adeyemi"]},
+        {"text": "The fret wear sits exactly where Rafael bends his strings. Two encore songs do not wear frets like that.", "cites": "E4", "keys": ["wear", "bends", "several hours", "playing"]},
+        {"text": "The amplifier sale was agreed 31 days before the concert, at 600,000. The cash has a source that was arranged before the night in question.", "cites": "E3", "keys": ["forum", "31 days", "amplifier", "agreed"]},
+        {"text": "The search found no vintage guitar in his flat or his van. If he swapped it at the interval, where did the original go?", "cites": "E3", "keys": ["search", "flat", "van", "original"]},
+        {"text": "Kabir left the door unlocked from 21:26 to 21:30, and the steward was carrying drums for part of the interval. Sole access was not quite sole.", "cites": "E1", "keys": ["unlocked", "capo", "steward", "drums"]},
+        {"text": "Nobody opened or weighed a case at load-out. Three cases in and three out tells us the count, not what was inside them.", "cites": "E1", "keys": ["cases", "weigh", "load-out", "count"]},
+        {"text": "Rafael described the encore after the replica was found. A feeling remembered with hindsight is not a measurement.", "cites": "E2", "keys": ["hindsight", "encore", "feeling", "memory"]}
+      ]
+    },
+    "questions": [
+      {"text": "If the swap happened at the workshop, what should Rafael have felt at rehearsal and in the first half? Does his statement fit that?", "cites": "E2"},
+      {"text": "Which expert’s reading of the lacquer do you trust more, and what would make you change your mind?", "cites": "E4"},
+      {"text": "Does an amplifier sale agreed a month earlier make the cash innocent, or only explainable?", "cites": "E3"},
+      {"text": "How much do the four unlocked minutes matter if the steward saw nobody go in but was also carrying drums?", "cites": "E1"},
+      {"text": "What single piece of evidence would place the swap firmly in one window rather than the other?"}
+    ],
+    "turns": {
+      "maya": "The abrasive scratches and the first-half feel both point at the interval, and the cash came the next morning. I’m moving to guilty.",
+      "theo": "The workshop days plus four unlocked minutes are too many windows. I can’t pin it to the interval any more, so I’m moving to not guilty.",
+      "imani": "Without the original or a buyer, motive is all I really had against a man Rafael trusted for six years. I’m moving to not guilty.",
+      "sam": "I pushed the doubt hard, but a nameless cash buyer the morning after is one coincidence too many. I’m moving to guilty.",
+      "noor": "Adeyemi’s point about lacquer in a cold case undoes the fourteen-day dating. If the stamp can’t be dated, I’m moving to not guilty."
+    }
+  },
+  "holdout": {
+    "responsible": [
+      {"by": "theo", "claim": "Kabir stepped out mid-interval and left the room open behind him. Any passer-by could have slipped in and made the swap in seconds.", "answer": "E1", "quote": "The corridor steward says nobody else entered the green room during the interval", "won": "Fair. Someone watching that door saw no one else go in, so my passer-by is a guess, not evidence.", "why": "The steward outside the room saw nobody else enter, so the four-minute gap is a possibility, not proof of an intruder."},
+      {"by": "imani", "claim": "Rafael felt something wrong with the neck at rehearsal, the day before the show. That tells me the copy was already in his hands.", "answer": "E2", "quote": "In the first half of the concert it felt like my guitar again", "won": "You’re right. If the rehearsal guitar was the copy, the first half should have felt wrong too, and he says it didn’t.", "why": "Rafael says the first half felt like his own guitar again, which fits the original being on stage until the interval."},
+      {"by": "sam", "claim": "No original guitar, no forger, no buyer for a stolen 62 anywhere in this file. Strip it back and the case against Kabir is a window and a motive.", "answer": null, "quote": null, "won": "Respect for admitting it. Owning the gap in your own case makes your guilty vote worth listening to.", "why": "The search found no vintage guitar and nothing links Kabir to a forger. Opportunity and motive are real, but they are not proof on their own."},
+      {"by": "maya", "claim": "The defence luthier reads the copy’s frets as hours of genuine use. The encore was two songs, so that copy was being played long before the interval.", "answer": "E4", "quote": "The fret tops carry fine parallel scratches under magnification, the mark of abrasive ageing rather than playing", "won": "Good catch. If that wear was put there with an abrasive, it tells us nothing about how long the copy was on stage.", "why": "Dr Rao found abrasive scratches on the fret tops, so the wear may be applied ageing rather than hours of real playing."},
+      {"by": "noor", "claim": "No test in this file pins down when the copy was made. It could have come back from the refret in Rafael’s own case weeks ago.", "answer": "E4", "quote": "In my opinion the stamp was struck within the past fourteen days", "won": "Fine, there is a dating, and fourteen days lands after the workshop. I’d still question her method, but my claim that nothing dates it was wrong.", "why": "Dr Rao dates the serial stamp to the last fourteen days, which is after the guitar left the workshop three weeks earlier."}
+    ],
+    "notResponsible": [
+      {"by": "imani", "claim": "Rafael has played that guitar for nineteen years. When he says it felt different in the encore, I trust his hands over any lab report.", "answer": "E2", "quote": "At rehearsal the day before the show, I told Kabir the neck felt like a stranger’s", "won": "That’s fair. His hands felt something wrong before the interval ever happened, so they can’t point only at the green room.", "why": "Rafael felt the neck was wrong at rehearsal, before the interval, so his sense of change does not single out the green room."},
+      {"by": "theo", "claim": "The day after the concert, Kabir walks into a bank with a fortune in cash. That timing points straight at a buyer for the stolen guitar.", "answer": "E3", "quote": "The forum messages show the sale agreed 31 days before the concert, at 600,000", "won": "Okay, that deal was struck a month before the show. The cash has an earlier explanation than I allowed for.", "why": "The amplifier sale was agreed 31 days before the concert, so cash arriving afterwards need not come from the guitar."},
+      {"by": "sam", "claim": "Kabir can’t give a real name for the man who paid him 600,000 in cash. If the sale was honest, that buyer is the one witness he needs, and the file has nothing from him.", "answer": null, "quote": null, "won": "Thank you for not dodging that. Admitting the weak spot makes me take the rest of your not guilty vote seriously.", "why": "Nothing in the file identifies the buyer or confirms the cash came from him. Conceding a real gap beats pretending it isn’t there."},
+      {"by": "maya", "claim": "Kabir signed for the only key and kept that room to himself the whole interval. One keyholder in a room he controlled leaves nobody else in the frame.", "answer": "E1", "quote": "K Sethi to side stage for a capo, back at 21:30, door left unlocked", "won": "Fair point. For four minutes the room wasn’t his alone, so sole access overstates what the log shows.", "why": "The log shows Kabir left for a capo with the door unlocked, so he did not hold the room alone for the whole interval."},
+      {"by": "noor", "claim": "The prosecution conservator dates the copy’s serial marking to the last fortnight. The workshop had it three weeks ago, so the workshop is ruled out.", "answer": "E4", "quote": "Lacquer kept in a closed case in cold weather can stay soft for two months", "won": "Right. If soft lacquer can last two months, the fortnight dating loses its edge and the workshop is back in play.", "why": "Mr Adeyemi says lacquer in a closed, cold case can stay soft for two months, so the stamp cannot be dated to a fortnight."}
+    ]
+  }
+}

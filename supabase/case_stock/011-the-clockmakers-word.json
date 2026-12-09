@@ -1,0 +1,124 @@
+{
+  "id": "the-clockmakers-word",
+  "number": "011",
+  "title": "The Clockmaker’s Word",
+  "subtitle": "A Victorian case. A heart sixty years too young.",
+  "category": "Civil",
+  "minutes": 16,
+  "difficulty": "Opinion or fact?",
+  "summary": "In March, collector Rustom Bharucha paid 240,000 for a mahogany bracket clock at Conrad Ashby’s antiques shop in Kingsmere. The ticket read: “circa 1890, original movement, to the best of our knowledge.” Rustom spent over an hour with the clock, torch and loupe in hand, before he bought it.\n\nFive months later, a restorer lifted the movement out and found filled screw holes beneath it. The case is Victorian. The movement inside was made in the 1960s. Without its original works, she says, the clock is worth about 90,000.\n\nThen came the awkward discovery. Ashby’s own file on the clock held a 1998 auction catalogue describing the movement as “possibly later”. Ashby says he filed the catalogue and never read the page. Rustom says a dealer’s word is what he paid for. Ashby says his word was an opinion, offered to an expert who looked for himself.",
+  "question": "Is Conrad Ashby liable for misdescribing the clock he sold to Rustom Bharucha?",
+  "parties": "Rustom Bharucha v. Conrad Ashby · Antique sale dispute",
+  "timeline": [
+    {"time": "14 JUN", "title": "An estate box arrives", "body": "Ashby buys the clock with a private estate, along with a box of old papers."},
+    {"time": "14:10", "title": "An hour with the clock", "body": "On 3 March, Rustom inspects it with torch and loupe, the back door open."},
+    {"time": "15:22", "title": "A voice note", "body": "Rustom tells a fellow collector he is trusting the dealer’s word."},
+    {"time": "19 AUG", "title": "The movement comes out", "body": "A restorer finds filled holes and a 1960s movement inside a Victorian case."}
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "title": "The ticket and the invoice",
+      "kind": "document",
+      "source": "Ashby Antiques, Kingsmere · invoice 4471, 3 March",
+      "summary": "“To the best of our knowledge.”",
+      "content": "Shop ticket: “Mahogany bracket clock, circa 1890, original movement, to the best of our knowledge.”\nInvoice 4471: sold to Rustom Bharucha for 240,000, paid in full on 3 March.\nPrinted terms on the reverse: “Descriptions are given in good faith and represent the dealer’s opinion. Buyers are invited to inspect any item fully before purchase.”\nThe same terms add: “Our descriptions are researched from the dealer’s own records.”\nThe shop’s visit book records Mr Bharucha with the clock from 14:10 to 15:15.\nThe assistant’s note beside the entry reads: “Back door open, torch and loupe, did not ask to lift the movement out.”\nA ticket for another bracket clock in the same window reads “movement later, sold as such” and is priced at 88,000.",
+      "caution": "The ticket mixes a factual phrase with a hedge; the terms frame it as opinion but promise research."
+    },
+    {
+      "id": "E2",
+      "title": "The restorer’s bench",
+      "kind": "document",
+      "source": "Report of Ines Varga, clock restorer · 19 August",
+      "summary": "A Victorian case around a 1960s movement.",
+      "content": "The case, dial and hands are consistent with a date around 1890.\nThe movement is a well-made replacement from the 1960s, finished to resemble the period.\nFour filled screw holes in the seatboard show that an earlier movement was once mounted there.\nThose holes are hidden beneath the movement and can be seen only once it is lifted out.\nWith the back door open, the pillars and plate finish might make a specialist suspicious, but many experienced buyers would not notice.\nAuction cataloguers of the 1990s often wrote “possibly later” whenever they had not lifted a movement out, so the phrase was a caution rather than a finding.\nA comparable clock with its original movement sells for about 240,000 today, and with a later movement for about 90,000.\nThe clock runs well and keeps good time.",
+      "caution": "The report proves the movement is later; it does not say what Ashby knew or should have known."
+    },
+    {
+      "id": "E3",
+      "title": "The dealer’s account",
+      "kind": "witness",
+      "source": "Statement of Conrad Ashby, dealer · 2 September",
+      "summary": "A catalogue filed, a page unread.",
+      "content": "“I bought the clock in 2021 with the rest of a private estate. A box of papers came with it, including a 1998 Pellham Rooms catalogue.\nI kept the catalogue as provenance and filed it, but I never read the page on this clock.\nLot 212 on page 47 describes the clock with a ‘movement possibly later’. I saw that line for the first time when Ms Varga’s report arrived.\nThe yellow note on the catalogue cover reading ‘lot 212’ is mine, copied from the estate inventory.\nI looked at the movement myself with the back open, and it looked right to me.\nI write ‘to the best of our knowledge’ on every ticket, because nobody can be certain about a clock this age.\nMr Bharucha has bought from me before and knows more about bracket clocks than most dealers.”",
+      "caution": "Ashby’s account of what he never read cannot be checked; neither can it be disproved."
+    },
+    {
+      "id": "E4",
+      "title": "From the shop doorway",
+      "kind": "audio",
+      "source": "Voice note from Rustom Bharucha to Mei Lin Tan · 15:22, 3 March",
+      "summary": "“I am trusting that.”",
+      "content": "Voice note from Rustom Bharucha to fellow collector Mei Lin Tan, sent seven minutes after he left the shop.\n“Mei, I have just had an hour with the Ashby bracket clock. The case is lovely and the dial is right.\nI did not have the movement out, but the plates look honest enough to me.\nAshby says original movement, and he has been at this for thirty years, so I am trusting that.\nIt is a stretch at 240,000, but with the original movement it is worth every bit.\nIf it turns out to be a marriage, I will be furious with myself, not just with him.”\nNo original audio is available in this fictional file.",
+      "caution": "The note shows what Rustom relied on that afternoon, including his own eyes, not what Ashby knew."
+    }
+  ],
+  "debrief": "This file separates an honest opinion from a statement of fact, and both from what a seller knew. “Original movement” sounds like a fact; “to the best of our knowledge” and the printed terms frame it as opinion. Yet an opinion from a dealer who promises research can imply that it rests on reasonable grounds, which is why the unread catalogue matters, and why its own cautious wording matters too. Then there is the buyer: an expert who looked hard for an hour but stopped short of the one check that would have settled it, while telling a friend he was trusting the dealer. Strong reasoning weighs Rustom’s reliance and Ashby’s care by the same standard. There is no hidden correct verdict.",
+  "art_brief": "An antique mahogany bracket clock with its back door open on a workshop bench, brass movement glowing under a lamp.",
+  "art_queries": ["antique bracket clock", "brass clock movement", "clock workshop bench"],
+  "script": {
+    "leans": {"maya": "responsible", "theo": "responsible", "imani": "responsible", "sam": "notResponsible", "noor": "notResponsible"},
+    "favors": {"E1": "responsible", "E2": "notResponsible", "E3": "notResponsible", "E4": "responsible"},
+    "openers": [
+      {"by": "maya", "text": "Strip the hedge off the ticket in E1 and what is left is “original movement”. That is a claim about a physical object, and it was false.", "cites": "E1"},
+      {"by": "noor", "text": "Maya, E2 says the giveaway holes only show once the movement is lifted out. Ashby looked with the back open, same as the buyer. Neither could see it.", "reply": 0, "cites": "E2"},
+      {"by": "imani", "text": "Rustom’s voice note gets me. Seven minutes after leaving, he tells a friend he is trusting Ashby’s thirty years. That trust was what he paid for.", "cites": "E4"},
+      {"by": "theo", "text": "The catalogue sat in Ashby’s file from 2021 to the day of sale, with his own note on the cover. That is a long time to never turn one page."},
+      {"by": "sam", "text": "And yet the buyer is the expert who chose not to lift the movement out. So where did your first vote land, and which exhibit carried it?"}
+    ],
+    "points": {
+      "responsible": [
+        {"text": "“Original movement” is a statement about what is inside the case. Adding “to the best of our knowledge” does not turn a false fact into an opinion.", "cites": "E1", "keys": ["original movement", "statement of fact", "hedge", "false"]},
+        {"text": "The printed terms say descriptions are researched from the dealer’s own records. His own records said “possibly later”.", "cites": "E1", "keys": ["researched", "own records", "terms", "possibly later"]},
+        {"text": "Ashby wrote “lot 212” on the catalogue cover himself. He was one page away from the warning.", "cites": "E3", "keys": ["yellow note", "lot 212", "cover", "one page"]},
+        {"text": "Rustom told Mei he was trusting Ashby’s word on the movement. That is reliance in his own voice, recorded the same afternoon.", "cites": "E4", "keys": ["trusting", "voice note", "relied", "thirty years"]},
+        {"text": "The shop knows how to write “movement later, sold as such”, and prices that clock at 88,000. Ashby chose the other ticket.", "cites": "E1", "keys": ["sold as such", "88,000", "other ticket", "window"]},
+        {"text": "240,000 paid for a clock worth about 90,000. The difference is exactly the thing the ticket got wrong.", "cites": "E2", "keys": ["90,000", "value", "difference", "price"]},
+        {"text": "Varga says many experienced buyers would not notice from the back. An inspection a seasoned buyer would likely fail cannot shift the blame onto him.", "cites": "E2", "keys": ["would not notice", "experienced buyers", "inspection"]},
+        {"text": "A dealer with thirty years in the trade who files a catalogue as provenance and never reads it has not done the research his terms promise.", "cites": "E3", "keys": ["provenance", "never read", "filed", "careless"]},
+        {"text": "The filled holes sit under the movement, where only the shop could easily look before sale. Ashby had the clock for years; Rustom had an hour.", "cites": "E2", "keys": ["filled holes", "seatboard", "years", "an hour"]}
+      ],
+      "notResponsible": [
+        {"text": "The terms say every description is the dealer’s opinion given in good faith. Nothing suggests Ashby’s opinion was not honestly held.", "cites": "E1", "keys": ["opinion", "good faith", "terms", "honest"]},
+        {"text": "The assistant noted that Rustom did not ask to lift the movement out. The one check that would have shown the holes was his to request.", "cites": "E1", "keys": ["did not ask", "lift", "assistant", "visit book"]},
+        {"text": "Varga says “possibly later” was a routine caution from cataloguers who had not taken the movement out. Even read, it proved nothing.", "cites": "E2", "keys": ["possibly later", "caution", "cataloguers", "routine"]},
+        {"text": "Rustom told Mei he would be furious with himself if it was a marriage. He knew the risk was partly his to judge.", "cites": "E4", "keys": ["furious with myself", "marriage", "risk", "own judgment"]},
+        {"text": "Ashby says the movement looked right to him with the back open, and Varga agrees most experienced eyes would miss it. That is an honest mistake.", "cites": "E3", "keys": ["looked right", "honest mistake", "back open"]},
+        {"text": "Rustom spent over an hour with torch and loupe, and he knows more about bracket clocks than most dealers. He bought on his own judgment too.", "cites": "E1", "keys": ["an hour", "loupe", "expert", "torch"]},
+        {"text": "The note on the cover was copied from the estate inventory. Writing a lot number is not the same as reading the lot.", "cites": "E3", "keys": ["inventory", "copied", "yellow note", "lot number"]},
+        {"text": "The plates looked honest enough to Rustom himself. If a seasoned collector saw nothing wrong, why expect the dealer to?", "cites": "E4", "keys": ["plates", "honest enough", "looked right", "collector"]},
+        {"text": "The clock is a well-made piece that runs and keeps good time. The movement is later, not fake, and nobody claims Ashby made the swap.", "cites": "E2", "keys": ["well-made", "keeps good time", "swap", "1960s"]}
+      ]
+    },
+    "questions": [
+      {"text": "Does “to the best of our knowledge” turn “original movement” into an opinion, or just soften a fact?", "cites": "E1"},
+      {"text": "Should a dealer be judged by what he read or by what sat in his own file?", "cites": "E3"},
+      {"text": "How much should an expert buyer’s own hour of inspection count against him?", "cites": "E4"},
+      {"text": "If Ashby had read “possibly later”, what would an honest ticket have said?", "cites": "E2"},
+      {"text": "Rustom says he trusted Ashby and also blames himself. Which half of that voice note matters more?", "cites": "E4"}
+    ],
+    "turns": {
+      "maya": "Fine, the terms call it opinion and the catalogue line was only a caution. An honest opinion that proved wrong is where I land now: not liable.",
+      "theo": "The note on the cover came from the inventory, and nothing dates any reading of that page. I can’t build knowledge out of a filing habit, so I’m moving to not liable.",
+      "imani": "Rustom said he would blame himself too, and he never asked to lift the movement. He shared the risk knowingly, so I’m moving to not liable.",
+      "sam": "The terms promise research from his own records, and his records held the warning. I argued the dealer’s side as far as it goes; I’m switching to liable.",
+      "noor": "If the shop knows how to write “movement later, sold as such”, it knew the difference was worth 150,000. I’m moving to liable."
+    }
+  },
+  "holdout": {
+    "responsible": [
+      {"by": "imani", "claim": "Rustom is an expert who spent over an hour with torch and loupe. He bought on his own judgment, not on anything Ashby told him.", "answer": "E4", "quote": "Ashby says original movement, and he has been at this for thirty years, so I am trusting that.", "won": "In his own words, the same afternoon, he leaned on Ashby’s word. I was crediting his eyes with more than he did.", "why": "Rustom’s voice note, sent minutes after the sale, says he was trusting Ashby’s statement about the movement."},
+      {"by": "sam", "claim": "The ticket hedges with “to the best of our knowledge” and the terms call every description an opinion. An honest opinion that turns out wrong is no misdescription.", "answer": "E1", "quote": "Our descriptions are researched from the dealer’s own records", "won": "An opinion that promises research invites the buyer to assume it was done. That hedge is thinner than I made it.", "why": "The shop’s own terms present its opinions as researched from its records, and those records held the catalogue."},
+      {"by": "noor", "claim": "Rustom, the expert, never asked to lift the movement out: the one check that shows the filled holes. The terms invited a full inspection and he stopped short.", "answer": null, "quote": null, "won": "You admitted the gap in his inspection instead of explaining it away. That makes your liable vote one I can respect.", "why": "The visit book, Rustom’s note and Varga’s report all agree he never had the movement lifted out. Admitting it is accurate."},
+      {"by": "theo", "claim": "Ashby inherited a box of papers. Nothing suggests he even knew one of those catalogues described this particular clock.", "answer": "E3", "quote": "The yellow note on the catalogue cover reading ‘lot 212’ is mine", "won": "His own handwriting ties the catalogue to the clock. He knew which lot to look for.", "why": "Ashby admits writing the clock’s lot number on the catalogue cover, so he knew it described this clock."},
+      {"by": "maya", "claim": "Varga says many experienced buyers would not notice the swap from the back. If experts miss it, an honest dealer can miss it too.", "answer": "E3", "quote": "Lot 212 on page 47 describes the clock with a ‘movement possibly later’.", "won": "The warning did not need sharp eyes, only reading. That separates Ashby from a buyer squinting through a back door.", "why": "Ashby did not need to spot the swap by eye: a written warning about the movement sat in his own file."}
+    ],
+    "notResponsible": [
+      {"by": "theo", "claim": "“To the best of our knowledge” is a reflex phrase dealers stick on every ticket. “Original movement” was a statement of fact, and it was false.", "answer": "E1", "quote": "Descriptions are given in good faith and represent the dealer’s opinion", "won": "The terms on his own invoice frame every description as opinion. I was reading the ticket without its reverse side.", "why": "The printed terms on the invoice expressly present descriptions as the dealer’s good-faith opinion."},
+      {"by": "imani", "claim": "Ashby wrote the lot number on that catalogue in his own hand. A man who marks the lot has turned to the page.", "answer": "E3", "quote": "copied from the estate inventory", "won": "Copying a number off a list does not require opening the book. I took a filing note for a reading.", "why": "Ashby says he copied the lot number from the estate inventory, which needs no reading of the catalogue page."},
+      {"by": "maya", "claim": "Whatever Ashby read or did not read, “original movement” on his ticket was untrue, and Rustom paid 240,000 for a clock worth about 90,000.", "answer": null, "quote": null, "won": "You did not pretend the ticket was right. A not liable vote that owns the loss is one worth arguing with.", "why": "The movement is from the 1960s and the value gap is in Varga’s report. Nothing in the file disputes either, so conceding is right."},
+      {"by": "noor", "claim": "Nothing visible from the back door could tip off a buyer. Rustom had no way to judge the movement except Ashby’s word.", "answer": "E2", "quote": "With the back door open, the pillars and plate finish might make a specialist suspicious", "won": "So there were visible signs for a specialist, and Rustom is one. His own eyes had something to work with.", "why": "Varga says the pillars and plate finish, seen through the open back, could make a specialist suspicious."},
+      {"by": "sam", "claim": "Read or unread, Ashby’s own file held a catalogue calling the movement “possibly later”. That was a red flag waving in his drawer.", "answer": "E2", "quote": "so the phrase was a caution rather than a finding", "won": "If cataloguers wrote it whenever they skipped a look inside, the flag was smaller than I claimed.", "why": "Varga explains that “possibly later” was a routine caution from cataloguers who had not removed the movement."}
+    ]
+  }
+}

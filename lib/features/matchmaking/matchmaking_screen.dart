@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import '../../core/models/models.dart';
 import '../../core/state/jury_controller.dart';
 import '../../design/tokens.dart';
+import '../../design/widgets/chamber_art.dart';
 import '../../design/widgets/jury_widgets.dart';
 
 class MatchmakingScreen extends StatefulWidget {
@@ -88,6 +89,13 @@ class _MatchmakingScreenState extends State<MatchmakingScreen> {
   }
 
   List<Widget> _intro() => [
+    // Joining walks you into a courtroom; hosting sets the deliberation table.
+    ScenePhoto(
+      widget.join ? 'scene-courtroom' : 'scene-deliberation',
+      height: 180,
+      framed: true,
+    ),
+    const SizedBox(height: 24),
     Eyebrow(
       widget.join
           ? 'An invitation, accepted'
@@ -154,7 +162,7 @@ class _MatchmakingScreenState extends State<MatchmakingScreen> {
             onTap: () => setState(() => _caseId = c.id),
             borderRadius: BorderRadius.circular(18),
             child: Container(
-              padding: const EdgeInsets.all(18),
+              padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
                 color: (_caseId ?? s.cases.first.id) == c.id
                     ? JColors.secondary
@@ -168,6 +176,15 @@ class _MatchmakingScreenState extends State<MatchmakingScreen> {
               ),
               child: Row(
                 children: [
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(12),
+                    child: SizedBox(
+                      width: 84,
+                      height: 64,
+                      child: CaseArtwork(file: c, height: 64),
+                    ),
+                  ),
+                  const SizedBox(width: 16),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,

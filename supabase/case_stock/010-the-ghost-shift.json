@@ -1,0 +1,124 @@
+{
+  "id": "the-ghost-shift",
+  "number": "010",
+  "title": "The Ghost Shift",
+  "subtitle": "Eight hours on the clock. Five hours on the road.",
+  "category": "Criminal",
+  "minutes": 17,
+  "difficulty": "Record or reality?",
+  "summary": "Through September, night supervisor Dev Arora covered nine extra shifts at the Kestrel Logistics depot in Harbourgate while a colleague was on leave. On every one of those nights, the fingerprint reader at the main door logged him in at about 22:00 and out at about 06:00. Payroll paid him overtime for all nine.\n\nThen security pulled the vehicle-gate footage. On three of the nine nights, Dev’s motorbike rolls out a little after 23:00 and does not come back until about 04:30. A full-face helmet hides the rider. A loader says Dev sometimes rode out for food or medicine for the crew, but nobody remembers a five-hour errand.\n\nThe company calls it a ghost shift: a man present on the payroll and absent from the floor. Dev points out that the same fingerprint system places him at the cold-store door at 02:41 on one of those nights. The jury must decide what a record of presence is worth.",
+  "question": "Has the case proved that Dev Arora claimed overtime for hours he did not work?",
+  "parties": "The fictional state v. Dev Arora · Alleged overtime fraud",
+  "timeline": [
+    {"time": "01 SEP", "title": "Nine extra nights", "body": "Dev agrees to cover a colleague’s night shifts while she is on leave."},
+    {"time": "23:10", "title": "The bike leaves", "body": "On 8, 17 and 23 September, his motorbike passes out through the vehicle gate."},
+    {"time": "02:41", "title": "A finger at the cold store", "body": "On 17 September, the inner reader matches Dev’s profile while the bike is out."},
+    {"time": "04:30", "title": "The bike returns", "body": "Each time, the bike is back in its bay well before the 06:00 punch-out."}
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "title": "Nine perfect nights",
+      "kind": "document",
+      "source": "Kestrel Logistics HR · reader export, 6 October",
+      "summary": "Two readers, one profile, one copied template.",
+      "content": "Reader export for profile 0417, Dev Arora, September overtime nights.\nMain door, all nine nights: IN between 21:56 and 22:03, OUT between 05:58 and 06:07.\nCold-store door, 17 September: profile 0417 matched at 02:41.\nThe cold store is the only inner door with a reader, so no other mid-shift entry could exist.\nThe vendor’s data sheet quotes a false-match rate of 1 in 50,000 attempts.\nEvery worker was enrolled with two fingers, so each profile holds two templates.\nDuring the October audit, HR found one template saved under two different profiles and deleted the copy without recording which profiles they were.\nPayroll pays overtime automatically on any shift with eight punched hours.",
+      "caution": "A match records a finger at a door at one moment; it says nothing about the hours in between."
+    },
+    {
+      "id": "E2",
+      "title": "The bike at the gate",
+      "kind": "document",
+      "source": "Gate camera 2 · clip notes by security officer Lina Okafor",
+      "summary": "Three nights out. Six nights parked.",
+      "content": "8 September: motorbike, plate ending 47, leaves at 23:08 and returns at 04:26.\n17 September: the same bike leaves at 23:12 and returns at 04:31.\n23 September: the same bike leaves at 23:10 and returns at 04:34.\nOn the other six overtime nights, the bike stays in bay 3 from before 22:00 until after 06:00.\nThe bike is registered to Dev Arora.\nOn every clip the rider wears a full-face helmet, and the build is similar to Dev’s and to at least four other night staff.\nNo other staff vehicle leaves the yard between 23:00 and 04:00 on any of the three nights.\nThe camera covers the vehicle gate only, not the warehouse floor.\nIts clock was checked on 30 September and found to be two minutes slow.",
+      "caution": "The camera records a bike and a helmeted rider, not the identity of the person riding."
+    },
+    {
+      "id": "E3",
+      "title": "The loader’s errands",
+      "kind": "witness",
+      "source": "Statement of Joseph Mathew, night loader · 9 October",
+      "summary": "Food, medicine, and a key on a hook.",
+      "content": "“Dev looked after the night crew. Sometimes he rode out to fetch food or medicine for us, and he never took money for petrol.\nOne night in September he brought back pain relief spray for my shoulder from the all-night chemist near the toll road. I cannot tell you which night it was.\nA run to the toll-road dhaba takes forty minutes, maybe fifty if there is a queue. I never saw him gone for five hours, but I work the far aisles and would not always notice.\nHis bike key hangs on the hook in the supervisors’ office, and Rohan borrowed the bike once in August to fetch his phone charger from home.\nOn quiet nights nobody radios anybody, so you could be away a long time without being missed.”",
+      "caution": "Joseph shows that errands happened, not which nights they happened on or how long they took."
+    },
+    {
+      "id": "E4",
+      "title": "The disciplinary interview",
+      "kind": "audio",
+      "source": "HR interview with Dev Arora · 12 October",
+      "summary": "“I cannot name anyone, no.”",
+      "content": "HR officer Grace Oyelaran: “Your bike was out for over five hours on three nights. Where were you?”\nDev Arora: “On the floor, most of that time. Food runs, and once the chemist. I do not remember every night.”\nOyelaran: “From just after eleven until half past four?”\nDev: “Then someone else had the bike, I do not know who.”\nOyelaran: “Did you give anyone permission on those nights?”\nDev: “I cannot name anyone, no.”\nOyelaran: “You signed each weekly sheet as hours worked.”\nDev: “Payroll fills those sheets in, and I sign forty of them a week for my team.”\nDev: “On the 17th your own reader puts me at the cold store at 02:41.”\nOyelaran: “HR is reviewing that entry.”\nNo original audio is available in this fictional file.",
+      "caution": "A shifting answer can reflect guilt or a poor memory of routine nights; the transcript cannot say which."
+    }
+  ],
+  "debrief": "This file turns on the difference between a record of presence and presence itself. A fingerprint match records that a finger matched a template at a door at one moment. A gate clip records that a bike passed with a helmeted rider. Neither records where Dev Arora spent the hours in between, and each side leans on one record while doubting the other. The second question is what three nights out of nine can carry. Strong reasoning asks whether a pattern on three nights proves the claim on those nights, what the six clean nights mean, and whether the 02:41 match, the copied template and the open key hook were weighed by the same standard. A majority is a shared judgment, not a new fact.",
+  "art_brief": "A lone motorbike parked under a sodium lamp beside a closed warehouse gate at night.",
+  "art_queries": ["warehouse gate night", "motorbike parked night", "industrial yard lamp"],
+  "script": {
+    "leans": {"maya": "notResponsible", "theo": "responsible", "imani": "responsible", "sam": "notResponsible", "noor": "notResponsible"},
+    "favors": {"E1": "notResponsible", "E2": "responsible", "E3": "notResponsible", "E4": "responsible"},
+    "openers": [
+      {"by": "theo", "text": "Three nights, three near-identical gaps: out around 23:10, back around 04:30, per the gate clips in E2. That is over five hours each time, and no errand Joseph describes comes close.", "cites": "E2"},
+      {"by": "maya", "text": "Theo, E2 records a bike and a helmet. It never records Dev. Before we fill five hours with him, show me where the file actually puts him outside the fence.", "reply": 0},
+      {"by": "imani", "text": "What stays with me is the interview. Asked who had the bike, Dev names nobody, and his story drifts from food runs to someone else entirely.", "cites": "E4"},
+      {"by": "noor", "text": "The reader the company trusts at 22:00 and 06:00 matched Dev at the cold store at 02:41 on the 17th, while his bike was out. Both cannot be Dev.", "cites": "E1"},
+      {"by": "sam", "text": "So we have a bike without a face and a finger without a witness. Where did your first vote land, and which exhibit carried it?"}
+    ],
+    "points": {
+      "responsible": [
+        {"text": "Over five hours, three times, with near-identical departure and return times. Errands do not keep a timetable like that.", "cites": "E2", "keys": ["five hours", "23:10", "04:30", "pattern"]},
+        {"text": "Joseph says a dhaba run takes forty or fifty minutes. The bike was gone more than five hours, so the errand story covers a fraction of the gap.", "cites": "E3", "keys": ["forty minutes", "dhaba", "errand", "food run"]},
+        {"text": "Asked straight out who had his bike, Dev could not name a single person. If a colleague had borrowed it three times, he would know who.", "cites": "E4", "keys": ["name anyone", "permission", "borrowed", "who had"]},
+        {"text": "Dev’s account moves during the interview: first food runs, then someone else had the bike. Two explanations for one gap is one too many.", "cites": "E4", "keys": ["story", "changed", "food runs", "someone else"]},
+        {"text": "A copied template sat somewhere in this system in September, and nobody recorded whose. That 02:41 match cannot carry the defence on its own.", "cites": "E1", "keys": ["template", "copied", "duplicate", "02:41"]},
+        {"text": "He signed each weekly sheet as hours worked. Payroll may total the punches, but his signature is the claim.", "cites": "E4", "keys": ["signed", "sheet", "signature", "claim"]},
+        {"text": "No other staff vehicle left the yard on those nights. If someone else took Dev’s bike, they left no other trace at all.", "cites": "E2", "keys": ["no other vehicle", "yard", "rider", "trace"]},
+        {"text": "Joseph works the far aisles and admits he would not always notice. On quiet nights nobody radios, so a supervisor could vanish unmissed.", "cites": "E3", "keys": ["radio", "quiet nights", "far aisles", "notice"]},
+        {"text": "The cold-store match covers the 17th only. On the 8th and the 23rd nothing at all puts Dev inside during the gap.", "cites": "E1", "keys": ["8th", "23rd", "one night", "cold store"]}
+      ],
+      "notResponsible": [
+        {"text": "The same reader that proves the shift times matched Dev at the cold store at 02:41 on the 17th, while the bike was out. The rider that night was not him.", "cites": "E1", "keys": ["02:41", "cold store", "17th", "reader"]},
+        {"text": "E2 never shows a face. A full-face helmet and a common build fit Dev and at least four others on nights.", "cites": "E2", "keys": ["helmet", "face", "build", "four others"]},
+        {"text": "His key hangs on an open hook, and Rohan has borrowed the bike before. The bike leaving is not Dev leaving.", "cites": "E3", "keys": ["key", "hook", "rohan", "borrowed"]},
+        {"text": "Six of the nine nights the bike never moved. A man milking overtime does not stop at a third of his chances.", "cites": "E2", "keys": ["six nights", "bay 3", "nine nights", "parked"]},
+        {"text": "1 in 50,000 is the vendor’s own figure. If we trust it at 22:00 and 06:00, the 02:41 match deserves the same respect.", "cites": "E1", "keys": ["50,000", "false match", "vendor", "reliable"]},
+        {"text": "Joseph saw Dev come back with spray for his shoulder from the all-night chemist. Some of that time outside was spent on the crew.", "cites": "E3", "keys": ["chemist", "spray", "medicine", "shoulder"]},
+        {"text": "Overtime was paid automatically on eight punched hours. Signing forty sheets a week is a supervisor’s routine, not a confession.", "cites": "E4", "keys": ["automatic", "payroll", "forty sheets", "punches"]},
+        {"text": "Joseph never saw Dev gone for five hours. The only record placing him anywhere mid-shift is the company’s own reader, and it says inside.", "cites": "E3", "keys": ["never saw", "five hours", "joseph"]},
+        {"text": "Dev did not hide the food runs. He volunteered them in the interview, which is an odd thing to offer if you are faking shifts.", "cites": "E4", "keys": ["admitted", "food runs", "interview", "volunteered"]}
+      ]
+    },
+    "questions": [
+      {"text": "If the 02:41 match on the 17th is genuine, who was riding Dev’s bike that night?", "cites": "E1"},
+      {"text": "Who does the copied template help more: it could explain the 02:41 match, but it could touch the main-door punches too?", "cites": "E1"},
+      {"text": "How much of a five-hour gap would errands need to fill before you called it work?", "cites": "E3"},
+      {"text": "Is signing a sheet that payroll filled in the same as claiming the hours on it?", "cites": "E4"},
+      {"text": "What do three nights out of nine tell you about the other six, if anything?", "cites": "E2"}
+    ],
+    "turns": {
+      "maya": "The 8th and the 23rd are the problem: nothing puts Dev inside, and he named no borrower. I’m moving to guilty.",
+      "theo": "The 02:41 match breaks my clean pattern. If the reader is right on the 17th, the bike and the man came apart at least once, so I’m moving to not guilty.",
+      "imani": "Joseph’s spray run and that open key hook make the bike feel shared, not owned. I can’t be sure the man was the rider, so I’m moving to not guilty.",
+      "sam": "Forty-minute errands against five-hour gaps, three times over. I pushed the other side as hard as I could, and I’m switching to guilty.",
+      "noor": "A copied template nobody can trace means the 02:41 match cannot bear the weight I put on it. I’m moving to guilty."
+    }
+  },
+  "holdout": {
+    "responsible": [
+      {"by": "theo", "claim": "Joseph told us Dev rode out for food and medicine for the crew. Those absences were errands for his team, not a man skipping his shift.", "answer": "E3", "quote": "A run to the toll-road dhaba takes forty minutes, maybe fifty if there is a queue.", "won": "Forty minutes against more than five hours. Fair, the errands explain a slice of each gap, not the gap.", "why": "Joseph’s own timing makes a food run under an hour, while each absence in E2 lasted over five hours."},
+      {"by": "maya", "claim": "The company’s reader matched Dev at the cold store at 02:41 on the 17th. You cannot trust that machine at 22:00 and 06:00 and then ignore it at 02:41.", "answer": "E1", "quote": "During the October audit, HR found one template saved under two different profiles and deleted the copy without recording which profiles they were.", "won": "A copy nobody can trace was live in September. So a match on that profile is not automatically Dev’s finger. Point taken.", "why": "A template saved under two profiles, untraced, means a match on profile 0417 could have been another worker’s finger."},
+      {"by": "sam", "claim": "However you read three nights, the other six are clean: the bike stayed in its bay and no record puts Dev anywhere but inside. Nine nights of fraud is three at most.", "answer": null, "quote": null, "won": "You gave me the six nights without a fight. A guilty vote that admits its limits is one I can take seriously.", "why": "Nothing in the file suggests Dev left on the other six nights. Conceding it is accurate, and three proven nights would still be enough."},
+      {"by": "noor", "claim": "Payroll pays overtime automatically from the punches. Dev never filled in a claim; a machine did. You cannot defraud with a form you never touched.", "answer": "E4", "quote": "You signed each weekly sheet as hours worked", "won": "His signature turns the machine’s total into his statement. I was treating the payroll engine as the claimant.", "why": "Payroll may calculate the overtime, but Dev signed each weekly sheet as hours worked, which makes the claim his."},
+      {"by": "imani", "claim": "Rohan has borrowed that bike before. On any of those nights a colleague could have taken it with Dev’s blessing while Dev stayed on the floor.", "answer": "E4", "quote": "I cannot name anyone, no.", "won": "If Dev had lent it, he would know to whom. His own answer closes the door I was holding open.", "why": "Asked directly whether he gave anyone permission on those nights, Dev could not name a single person."}
+    ],
+    "notResponsible": [
+      {"by": "sam", "claim": "Out just after 23:00, back by 04:35, three times over. That is a routine, and a man with that routine is not on the warehouse floor.", "answer": "E1", "quote": "Cold-store door, 17 September: profile 0417 matched at 02:41.", "won": "On the 17th the routine has a hole right in the middle of it. My neat pattern just lost a third of its weight.", "why": "On one of the three nights, the reader matched Dev’s profile inside the depot while the bike was out."},
+      {"by": "theo", "claim": "Dev’s bike, Dev’s plate, out through the gate on three nights. We can see exactly who left the depot.", "answer": "E2", "quote": "On every clip the rider wears a full-face helmet, and the build is similar to Dev’s and to at least four other night staff.", "won": "Right, we can see a bike and a helmet. I was reading a face into footage that never shows one.", "why": "The clips never show a face, and the rider’s build matches at least four other night staff as well as Dev."},
+      {"by": "maya", "claim": "Take the 02:41 match at face value and it still covers one night. On 8 and 23 September nothing in this file puts Dev inside between 23:10 and 04:30.", "answer": null, "quote": null, "won": "Thank you for not stretching the cold-store match across all three nights. That makes your not guilty vote easier to trust.", "why": "The only mid-shift record is from the 17th. Nothing places Dev inside on 8 or 23 September, so conceding is accurate."},
+      {"by": "imani", "claim": "Nine extra nights on top of his own rota. He was worn out, so he took the pay without the hours. That is what a tired man does with an unwatched night.", "answer": "E2", "quote": "On the other six overtime nights, the bike stays in bay 3 from before 22:00 until after 06:00.", "won": "A tired man cutting corners would cut them more than three times in nine. The motive fits the gaps less well than I said.", "why": "On six of the nine overtime nights the bike never left, which sits awkwardly with a man routinely skipping shifts."},
+      {"by": "noor", "claim": "That bike only moves when its owner moves it. No one else on nights has ever ridden it, so the rider on all three clips was Dev.", "answer": "E3", "quote": "His bike key hangs on the hook in the supervisors’ office, and Rohan borrowed the bike once in August to fetch his phone charger from home.", "won": "An open hook and a known borrower. The bike is not as private as I assumed, so the rider is not a given.", "why": "Joseph says the key hangs on an open hook and another worker has borrowed the bike, so others could ride it."}
+    ]
+  }
+}

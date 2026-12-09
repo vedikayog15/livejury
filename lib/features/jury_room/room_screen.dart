@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../core/models/models.dart';
+import '../../core/models/play.dart';
 import '../../core/state/jury_controller.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets/chamber_art.dart';
+import '../../design/widgets/emblem.dart';
 import '../../design/widgets/jury_widgets.dart';
 
 class RoomScreen extends StatelessWidget {
@@ -192,7 +194,11 @@ class RoomScreen extends StatelessWidget {
               child: Column(
                 children: [
                   if (i < r.jurors.length)
-                    Avatar(r.jurors[i].name, index: i)
+                    JurorEmblem(
+                      id: r.jurors[i].id,
+                      name: r.jurors[i].name,
+                      size: 42,
+                    )
                   else
                     const SizedBox(
                       width: 42,
@@ -220,7 +226,8 @@ class RoomScreen extends StatelessWidget {
                   Text(
                     i < r.jurors.length
                         ? (r.jurors[i].isDemo
-                              ? 'Simulated'
+                              ? (personaForJuror(r.jurors[i].id)?.role ??
+                                    'Simulated')
                               : r.jurors[i].id == r.hostId
                               ? 'Host'
                               : 'Juror')

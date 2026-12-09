@@ -1,0 +1,124 @@
+{
+  "id": "the-empty-leash",
+  "number": "013",
+  "title": "The Empty Leash",
+  "subtitle": "A buckled collar. No dog inside it.",
+  "category": "Civil",
+  "minutes": 16,
+  "difficulty": "Who owns the risk?",
+  "summary": "Kavya Rao has walked Pepper, a four-year-old beagle, three afternoons a week since January. On 10 March she came back from Larkfield Common holding Pepper’s lead with the collar still clipped to it, buckled and empty. Pepper turned up two days later near the allotments with a cut paw.\n\nA week earlier Kavya had texted that the collar looked a bit loose. Daniel Okafor, Pepper’s owner, replied “will do”. Kavya’s own terms make the walker responsible for a dog’s safety on a walk, but they also say owners must provide a well-fitted collar. Her tracker shows an eleven-minute stop at a pond bench, which she says she spent untangling two other dogs.\n\nDaniel wants 27,900 for the vet and the search. Kavya says the collar was his, and she warned him. The question is who carries the risk once a warning has been given.",
+  "question": "Is Kavya Rao liable for the costs of Pepper’s escape?",
+  "parties": "Daniel Okafor v. Kavya Rao · Dog-walking dispute",
+  "timeline": [
+    {"time": "3 MAR", "title": "A loose collar?", "body": "Kavya texts that Pepper’s collar looks loose. Daniel replies “will do”."},
+    {"time": "15:12", "title": "A stop by the pond", "body": "Kavya’s tracker goes still beside the pond benches. She has four dogs."},
+    {"time": "15:23", "title": "The empty collar", "body": "A cyclist’s bell, a backward jerk, and Pepper slips her collar and runs."},
+    {"time": "12 MAR", "title": "Found, but hurt", "body": "Pepper is found near the allotments, two kilometres away, with a cut paw."}
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "title": "Two promises on paper",
+      "kind": "document",
+      "source": "Pawpath Walks terms · Sign-up form, January",
+      "summary": "Her duty of care. His duty to supply the collar.",
+      "content": "Pawpath Walks terms of service, clause 3: “While a dog is in our care, the walker is responsible for its safety and supervision.”\nClause 6: “Owners must provide a well-fitted collar or harness. The walker will check equipment at collection and may decline a walk if it seems unsafe.”\nClause 11: “Group walks have a maximum of four dogs.”\n\nSign-up form, completed by Daniel Okafor in January: “Equipment: own collar, flat buckle. Lead kept on the hook by the door.”\nThe box marked “Escape history” is left blank.\nUnder “Anything we should know?” he wrote: “Nose on legs. Will follow a smell anywhere.”",
+      "caution": "Both documents assign duties to both people. Neither says who pays when an owner’s equipment fails during a walk."
+    },
+    {
+      "id": "E2",
+      "title": "Will do",
+      "kind": "document",
+      "source": "Text messages between Kavya and Daniel · 3 and 10 March",
+      "summary": "A warning, a reply, then a week of silence.",
+      "content": "3 March, 18:42 — Kavya: “Pepper’s collar looks a bit loose, might want to check it.”\n3 March, 19:15 — Daniel: “Will do, thanks!”\n10 March, 08:05 — Daniel: “Key under the planter. Collar and lead on the hook as usual.”\n10 March, 15:27 — Kavya: “Pepper has slipped her collar by the pond, I am searching now, please call me.”\n10 March, 15:44 — Kavya: “I checked it at pickup like always, it still came over her head.”\n10 March, 16:02 — Daniel: “How does a collar just come off a dog?”\n10 March, 16:05 — Kavya: “She pulled back hard when a bike came past. I am so sorry.”\n\nNo message between 3 March and 10 March mentions the collar.",
+      "caution": "The thread proves a warning was sent and acknowledged. It does not show what either of them did about the collar that week."
+    },
+    {
+      "id": "E3",
+      "title": "The bench by the pond",
+      "kind": "witness",
+      "source": "Statement of Harriet Lobo, park visitor · 11 March",
+      "summary": "A knot, a bell and an empty collar.",
+      "content": "“I was on the next bench feeding the ducks. The walker had four dogs, and two of them had wound their leads round the leg of the bench beside mine. She knelt facing the bench and worked at the knot for a long while, ten minutes or so.\n\nThe beagle sat behind her on the path side, on a long lead looped over her wrist, quite calm. Then a delivery cyclist came past fast and rang his bell right beside them. The beagle jerked backwards and the collar slid straight over her ears.\n\nThe walker spun round and grabbed within a second, but she was left holding the lead. I could not say whether anyone would have held on.”",
+      "caution": "An independent account of a fast moment. It describes the escape but cannot say whether a tighter collar or a closer eye would have held."
+    },
+    {
+      "id": "E4",
+      "title": "Eleven minutes, still",
+      "kind": "document",
+      "source": "Pawpath tracker export · vet and search invoices",
+      "summary": "A stop, a call, a sprint and a bill.",
+      "content": "Pawpath tracker export, walk of 10 March. The tracker records the walker’s phone, not the dogs.\n15:02 — Enters Larkfield Common by the north gate.\n15:12 — Stationary beside the pond benches.\n15:15 — Incoming call answered from a client number, ended 15:18.\n15:23 — Moves 160 metres east along the pond path at running pace.\n15:27 — Message sent to Daniel Okafor.\n\nCosts claimed by Daniel: a vet invoice of 18,500 for a cut paw pad, cleaned and stitched, and search costs of 9,400 for posters and a hired search-dog team. Pepper was found on 12 March near the allotments, two kilometres from the pond. The vet notes no other injury.",
+      "caution": "The tracker follows the walker’s phone, not the dogs, so it shows where she stood and when, not what she was watching."
+    }
+  ],
+  "debrief": "This file turns on shared fault and how paperwork allocates it. Kavya’s own terms put a dog’s safety on the walker, yet the same terms put a well-fitted collar on the owner (E1), and Daniel answered her warning with “will do” (E2). One question is whether a warning hands the risk back to the owner, or whether a walker who has spotted a problem must also refuse the walk. Another is whether the bench stop was a lapse: the tracker places a client call inside it (E4), while the bystander describes a sudden scare and an instant grab (E3). Strong verdicts say which duty came first, and why.",
+  "art_brief": "An empty red dog collar, still buckled and clipped to a coiled lead, lying on a damp park path beside the leg of a wooden bench, soft overcast light.",
+  "art_queries": ["empty dog collar leash", "dog leash park bench", "park path bench"],
+  "script": {
+    "leans": {"maya": "responsible", "theo": "responsible", "imani": "notResponsible", "sam": "notResponsible", "noor": "notResponsible"},
+    "favors": {"E1": "responsible", "E2": "notResponsible", "E3": "notResponsible", "E4": "responsible"},
+    "openers": [
+      {"by": "theo", "text": "The tracker has her standing still at the pond from 15:12 to 15:23, with a client call landing at 15:15. Eleven minutes beside a busy path with four dogs is where this went wrong.", "cites": "E4"},
+      {"by": "noor", "text": "Stationary is not idle, Theo. Two leads were wound round a bench leg, and the lead never failed: the collar slid straight over Pepper’s ears. That is the owner’s equipment failing.", "cites": "E3", "reply": 0},
+      {"by": "maya", "text": "Start with the terms she wrote herself. Clause 3 puts safety on the walker, and clause 6 says she checks the kit and may decline a walk. She had every tool she needed.", "cites": "E1"},
+      {"by": "imani", "text": "She told him the collar was loose and he said “will do”. Then a week of nothing. It feels unfair to make her pay for a fix he promised and never confirmed."},
+      {"by": "sam", "text": "So we split on whether a warning hands the risk back to the owner. Where did your first vote land, and which exhibit carried it?"}
+    ],
+    "points": {
+      "responsible": [
+        {"text": "Clause 3 is her own wording: while a dog is in her care, its safety is her job. She cannot write that and then hand the risk back when it bites.", "cites": "E1", "keys": ["clause 3", "safety", "in our care", "terms"]},
+        {"text": "Clause 6 lets her decline a walk if the kit seems unsafe. She thought the collar was loose and walked Pepper anyway.", "cites": "E1", "keys": ["decline", "refuse", "unsafe", "clause 6"]},
+        {"text": "Her 3 March text proves she saw this risk coming. Foreseeing it and walking on makes the slip her problem as much as his.", "cites": "E2", "keys": ["warned", "loose", "3 march", "foresaw"]},
+        {"text": "Nobody followed up for a week. A walker who was really worried would have asked whether the collar got fixed before taking Pepper out again.", "cites": "E2", "keys": ["follow up", "week", "never asked", "fixed"]},
+        {"text": "There was a client call at 15:15, in the middle of the stop. Not all eleven minutes were spent on the knot.", "cites": "E4", "keys": ["call", "phone", "client", "15:15"]},
+        {"text": "The bystander says she knelt facing the bench with Pepper behind her. A dog behind your back is not being supervised.", "cites": "E3", "keys": ["behind", "back", "facing", "knelt"]},
+        {"text": "A long lead looped over a wrist, right on a path with fast cyclists. That was a choice about where to park a beagle in a doubtful collar.", "cites": "E3", "keys": ["long lead", "path", "cyclist", "wrist"]},
+        {"text": "Four dogs is the maximum her own terms allow. Running at the limit with one dog in doubtful kit leaves no slack for a knot.", "cites": "E1", "keys": ["four dogs", "maximum", "group", "limit"]},
+        {"text": "Daniel’s form says Pepper will follow a smell anywhere. She was told in writing that this dog would run if it could.", "cites": "E1", "keys": ["smell", "nose", "form", "run"]}
+      ],
+      "notResponsible": [
+        {"text": "Clause 6 says owners must provide a well-fitted collar. The thing that failed was the one thing Daniel had to supply.", "cites": "E1", "keys": ["well-fitted", "owner", "collar", "clause 6"]},
+        {"text": "She warned him in writing and he answered “will do”. Once he took that on, the fit was his to fix.", "cites": "E2", "keys": ["will do", "warned", "text", "promised"]},
+        {"text": "The lead clip held, and she was still holding the lead. Nothing she controlled broke.", "cites": "E3", "keys": ["clip", "lead", "held", "holding"]},
+        {"text": "The collar slid straight over Pepper’s ears when she jerked back. That is a fit problem, not a walking problem.", "cites": "E3", "keys": ["ears", "slid", "fit", "jerked"]},
+        {"text": "The call ended at 15:18 and she did not move until 15:23. Whatever happened at the moment of the escape, it was not a phone call.", "cites": "E4", "keys": ["ended", "15:18", "call", "timing"]},
+        {"text": "By 15:23 she was running east along the pond path. Chasing first and texting at 15:27 is exactly the right order.", "cites": "E4", "keys": ["running", "chase", "15:27", "search"]},
+        {"text": "A cyclist rang his bell right beside a calm dog. A sudden scare like that tests any collar, and Daniel’s failed.", "cites": "E3", "keys": ["cyclist", "bell", "scare", "sudden"]},
+        {"text": "On the morning of the walk he wrote “collar and lead on the hook as usual”. He presented that kit as ready to go.", "cites": "E2", "keys": ["hook", "as usual", "morning", "ready"]},
+        {"text": "The tracker follows her phone, not the dogs. It shows she stood still, not that she stopped watching.", "cites": "E4", "keys": ["tracker", "phone", "stationary", "gps"]}
+      ]
+    },
+    "questions": [
+      {"text": "If a walker warns an owner about the kit and the owner says “will do”, who should carry the risk after that?", "cites": "E2"},
+      {"text": "Does clause 6 mean she had to decline the walk, or only that she could?", "cites": "E1"},
+      {"text": "How long should untangling two leads take, and what should a careful walker do with the other dogs meanwhile?", "cites": "E3"},
+      {"text": "Should the search costs be treated differently from the vet bill?", "cites": "E4"},
+      {"text": "What would you want to know about that collar that the file does not tell us?"}
+    ],
+    "turns": {
+      "maya": "Clause 6 cuts both ways and I was reading only half of it. The collar was Daniel’s to fit, and he said he would. I’m moving to not liable.",
+      "theo": "The call ended at 15:18 and she was running by 15:23, so the timeline never shows her distracted at the moment that mattered. I’m moving to not liable.",
+      "imani": "She never once asked whether the collar was fixed, and her own terms let her say no at the door. I’m moving to liable.",
+      "sam": "Fine, I’ll argue the other side for real: she foresaw this exact slip in writing and walked on anyway. I’m moving to liable.",
+      "noor": "The lead held, but she chose where to put a loose-collared beagle: behind her, beside a cycle path. That choice was hers. I’m moving to liable."
+    }
+  },
+  "holdout": {
+    "responsible": [
+      {"by": "sam", "claim": "She flagged the collar a week before, and Daniel said he would sort it. After that, what more could a hired walker possibly have done?", "answer": "E1", "quote": "may decline a walk if it seems unsafe", "won": "Okay, that’s her own clause. She could have turned the walk down at the door, so the warning was not the end of her options.", "why": "Her own terms let her refuse a walk on unsafe kit. Texting a warning was not the only thing she could do."},
+      {"by": "imani", "claim": "Daniel knew Pepper would chase any smell. A dog like that is the owner’s risk to manage, whoever happens to be walking her that day.", "answer": "E1", "quote": "the walker is responsible for its safety and supervision", "won": "You’re right that her terms answer that directly. While Pepper was with her, the risk was meant to be hers.", "why": "Clause 3, written by Kavya’s own business, puts a dog’s safety on the walker for as long as it is in her care."},
+      {"by": "noor", "claim": "The lead and its clip held perfectly. The only thing that failed was the collar, and that was Daniel’s to supply.", "answer": null, "quote": null, "won": "Thanks for not wriggling. If she is liable, it is for her choices that day, not the hardware, and you just made that case sharper.", "why": "Nothing in the file disputes that the collar was Daniel’s or that it, not the lead, failed. Admitting it focuses the case on her decisions."},
+      {"by": "theo", "claim": "Those eleven minutes at the bench were honest work. Two leads wound round a bench leg take time, and nobody can untangle and stroll at once.", "answer": "E4", "quote": "Incoming call answered from a client number, ended 15:18", "won": "Fair, there is a client call sitting inside that stop. Not every one of those eleven minutes went on the knot.", "why": "The tracker logs a client call during the stop, so the eleven minutes were not all spent untangling leads."},
+      {"by": "maya", "claim": "A collar slipping off a calm dog is a freak event. Nothing in this file suggests anyone saw it coming.", "answer": "E2", "quote": "Pepper’s collar looks a bit loose, might want to check it", "won": "That’s her own text, a week before. She did see it coming, which makes the slip foreseeable to her.", "why": "Kavya herself flagged the loose collar on 3 March, so the risk of it slipping was foreseen, not a freak."}
+    ],
+    "notResponsible": [
+      {"by": "sam", "claim": "A text saying a collar ‘might’ need checking is so easy to miss. If she was worried, she should have made sure Daniel actually took it in.", "answer": "E2", "quote": "Daniel: “Will do, thanks!”", "won": "Ha, fine. He answered within the hour and promised to deal with it. Whatever else happened, he did not miss it.", "why": "Daniel replied to the warning and took the job on, so the message was received and accepted."},
+      {"by": "maya", "claim": "Her own terms make the walker responsible for a dog’s safety on a walk. The paperwork could hardly be clearer about whose risk this was.", "answer": "E1", "quote": "Owners must provide a well-fitted collar or harness", "won": "Right, the same terms put the collar on the owner. The paperwork splits the risk; it does not hand all of it to her.", "why": "Clause 6 puts the collar’s fit on the owner, so the terms divide responsibility rather than placing all of it on the walker."},
+      {"by": "imani", "claim": "She spotted the loose collar herself, and her own terms let her refuse a walk on doubtful kit. She never once asked Daniel whether it had been fixed.", "answer": null, "quote": null, "won": "Thank you for owning that. It is the hardest fact for your side, and facing it makes me take the rest of your argument seriously.", "why": "The file confirms the warning, the option to decline and no follow-up message. Conceding is honest; the case turns on how much that weighs."},
+      {"by": "noor", "claim": "She was on the phone to another customer during that stop. Nobody can watch four dogs while talking business, so the phone is why Pepper got away.", "answer": "E4", "quote": "Incoming call answered from a client number, ended 15:18", "won": "The numbers settle it. The call was over at 15:18 and she only started running at 15:23, so the phone was not in play when Pepper went.", "why": "The call ended at 15:18, five minutes before the tracker shows her running at 15:23, so it was over when Pepper escaped."},
+      {"by": "theo", "claim": "Pepper bolted around 15:23, but Daniel heard nothing until 15:27. Four lost minutes at the start of a search is how a dog ends up two kilometres away.", "answer": "E4", "quote": "Moves 160 metres east along the pond path at running pace", "won": "Fair. Those four minutes were not lost: she spent them sprinting after Pepper. Chasing first and calling second is the right order.", "why": "The tracker shows her moving fast along the pond path straight after the escape, so the gap before her message was spent chasing."}
+    ]
+  }
+}

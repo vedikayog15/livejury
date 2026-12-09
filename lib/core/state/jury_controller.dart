@@ -1,7 +1,9 @@
 import 'dart:async';
+import 'dart:math';
 import 'package:flutter/widgets.dart';
 import 'package:flutter/services.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import '../conversation/room_talk.dart';
 import '../data/admin_repository.dart';
 import '../data/demo_repository.dart';
 import '../data/jury_repository.dart';
@@ -9,6 +11,7 @@ import '../data/demo_cases.dart';
 import '../data/mini_cases.dart';
 import '../models/progress.dart';
 import '../models/models.dart';
+import '../models/play.dart';
 
 class JuryController extends ChangeNotifier {
   JuryController({
@@ -17,7 +20,9 @@ class JuryController extends ChangeNotifier {
     this.adminRepository,
     this.configurationError,
     this.simulationInterval = const Duration(milliseconds: 850),
-  }) {
+    this.talkPace = const Duration(seconds: 1),
+    Random? random,
+  }) : _random = random ?? Random() {
     _recoverySubscription = cloudRepository?.passwordRecoveryEvents.listen(
       (_) {
         recoveryRequired = true;
@@ -63,7 +68,7 @@ class JuryController extends ChangeNotifier {
     player = null;
     _repository = null;
     _simulation?.cancel();
-    _reply?.cancel();
+    _stopTalk();
     _poll?.cancel();
     await _roomSubscription?.cancel();
   });
@@ -72,6 +77,11 @@ class JuryController extends ChangeNotifier {
   final AdminRepository? adminRepository;
   final String? configurationError;
   final Duration simulationInterval;
+
+  /// How fast simulated jurors talk: one second is natural speed. Zero posts
+  /// their messages at once, with no typing and no prompts when quiet.
+  final Duration talkPace;
+  final Random _random;
   JuryRepository? _repository;
   PlayerData? player;
   List<CaseFile> cases = demoCases;
@@ -83,6 +93,16 @@ class JuryController extends ChangeNotifier {
 
   /// Results of solo verdicts given this session, for the reveal screen.
   final Map<String, SoloResult> soloResults = {};
+
+  /// Holdouts played this session, for the reveal screen.
+  final Map<String, HoldoutScore> holdoutScores = {};
+
+  /// Jurors typing right now: simulated ones in a demo room, real ones as
+  /// their devices announce it.
+  final Set<String> typing = {};
+
+  /// The message the player is answering, quoted above their next message.
+  String? replyingTo;
 
   /// The latest weekly case. (Stored with a release date, as `daily_release_date`.)
   CaseFile? get dailyCase {
@@ -111,7 +131,7 @@ class JuryController extends ChangeNotifier {
   bool _disposed = false;
   bool _refreshing = false;
   bool _refreshingCases = false;
-  Timer? _simulation, _reply, _poll;
+  Timer? _simulation, _poll;
   StreamSubscription<void>? _roomSubscription;
   final Set<String> mutedJurors = {};
   String chatDraft = '', reasonDraft = '';
@@ -242,12 +262,15 @@ class JuryController extends ChangeNotifier {
     }
   }
 
-  /// Gives a solo verdict on a case, today's case or today's mini.
+  /// Gives a solo verdict on a case, today's case or today's mini, with an
+  /// optional guess at how many agree and the score of a Holdout.
   Future<SoloResult?> giveSoloVerdict(
     String caseKey,
     Decision decision, {
     String reason = '',
     int reviewed = 0,
+    int? guess,
+    HoldoutScore? game,
   }) async {
     SoloResult? result;
     final ok = await perform(() async {
@@ -256,8 +279,11 @@ class JuryController extends ChangeNotifier {
         decision,
         reason: reason,
         reviewed: reviewed,
+        guess: guess,
+        game: game?.toJson(),
       );
       soloResults[caseKey] = r;
+      if (game != null) holdoutScores[caseKey] = game;
       result = r;
       // The server owns history and points; refresh so streaks and tiers move.
       if (!_repository!.isDemo) player = await _repository!.loadPlayer();
@@ -412,6 +438,7 @@ class JuryController extends ChangeNotifier {
     chatDraft = '';
     reasonDraft = '';
     attachedExhibit = null;
+    replyingTo = null;
     mutedJurors.clear();
     _watch();
   });
@@ -449,6 +476,7 @@ class JuryController extends ChangeNotifier {
         (_) => refreshQuietly(),
       );
     }
+    unawaited(_syncTalk());
   }
 
   Future<void> refreshQuietly() async {
@@ -458,7 +486,13 @@ class JuryController extends ChangeNotifier {
     try {
       final updated = await _repository!.refreshRoom(id);
       if (!_disposed && room?.id == id) {
+        final seen = room!.messages.length;
         player!.round = updated;
+        // Whoever just posted has stopped typing.
+        for (final m in updated.messages.skip(seen)) {
+          typing.remove(m.senderId);
+        }
+        unawaited(_syncTalk());
         if (updated.stage == RoundStage.complete) {
           player = await _repository!.loadPlayer();
         }
@@ -500,6 +534,7 @@ class JuryController extends ChangeNotifier {
       reason: reason,
     );
     await _refreshRound();
+    await _syncTalk();
     if (player!.haptics) {
       unawaited(HapticFeedback.selectionClick().catchError((Object _) {}));
     }
@@ -511,25 +546,167 @@ class JuryController extends ChangeNotifier {
   Future<bool> beginFinal() => perform(() async {
     await _repository!.beginFinalVote(room!.id);
     await _refreshRound();
+    _stopTalk();
   });
   Future<bool> sendMessage() => perform(() async {
     final id = room!.id;
-    await _repository!.sendMessage(id, chatDraft, attachedExhibit);
+    await _repository!.sendMessage(
+      id,
+      chatDraft,
+      attachedExhibit,
+      replyTo: replyingTo,
+    );
     chatDraft = '';
     attachedExhibit = null;
+    replyingTo = null;
     await _refreshRound();
-    if (isDemo) {
-      _reply?.cancel();
-      _reply = Timer(const Duration(seconds: 2), () async {
-        if (!_disposed &&
-            room?.id == id &&
-            room?.stage == RoundStage.deliberation) {
-          await demoRepository.addReply(id);
-          _emit();
-        }
-      });
+    final r = room;
+    if (isDemo && r?.id == id && r!.stage == RoundStage.deliberation) {
+      final mine = r.messages.lastWhere((m) => m.senderId == player!.id);
+      // The room answers the newest message; older plans are dropped.
+      _beats.clear();
+      await _queue(_talk(r).respond(mine, r.initial));
     }
   });
+
+  /// Sets or clears this juror's reaction to a message.
+  Future<bool> react(String messageId, Reaction? reaction) => perform(() async {
+    await _repository!.react(room!.id, messageId, reaction);
+    await _refreshRound();
+  });
+  void replyTo(String? messageId) {
+    replyingTo = messageId;
+    _emit();
+  }
+
+  /// Called as the player types, so other jurors in a real room see it.
+  void noteTyping() {
+    final r = room;
+    if (r == null || isDemo || r.stage != RoundStage.deliberation) return;
+    final now = DateTime.now();
+    if (_typedAt != null &&
+        now.difference(_typedAt!) < const Duration(seconds: 2)) {
+      return;
+    }
+    _typedAt = now;
+    unawaited(_repository!.announceTyping(r.id).catchError((Object _) {}));
+  }
+
+  // ---------------------------------------------------------------------
+  // The room's conversation.
+
+  final List<Beat> _beats = [];
+  Timer? _beatTimer, _idleTimer;
+  bool _talking = false;
+  StreamSubscription<String>? _typingSubscription;
+  String? _typingRoom;
+  final Map<String, Timer> _typingExpiry = {};
+  DateTime? _typedAt;
+
+  RoomTalk _talk(JuryRound r) => RoomTalk(
+    currentCase,
+    r,
+    playerName: player!.name.split(' ').first,
+    random: _random,
+  );
+  Duration _paced(Duration d) => d * (talkPace.inMilliseconds / 1000);
+
+  /// Starts or stops the conversation to match the room's stage.
+  Future<void> _syncTalk() async {
+    final r = room;
+    if (_disposed || r == null || r.stage != RoundStage.deliberation) {
+      _stopTalk();
+      return;
+    }
+    if (isDemo) {
+      // A fresh discussion opens with the jurors' own exchange.
+      if (r.sim['leans'] == null && _beats.isEmpty && !_talking) {
+        await _queue(_talk(r).opening());
+      }
+    } else if (_typingRoom != r.id) {
+      await _typingSubscription?.cancel();
+      _typingRoom = r.id;
+      _typingSubscription = _repository!.typingIn(r.id).listen((id) {
+        if (id == player?.id) return;
+        typing.add(id);
+        _typingExpiry[id]?.cancel();
+        _typingExpiry[id] = Timer(const Duration(seconds: 4), () {
+          typing.remove(id);
+          _emit();
+        });
+        _emit();
+      }, onError: (Object _) {});
+    }
+  }
+
+  Future<void> _queue(List<Beat> beats) async {
+    _beats.addAll(beats);
+    _idleTimer?.cancel();
+    if (talkPace == Duration.zero) {
+      // Immediate: post everything now, in order.
+      final r = room;
+      while (_beats.isNotEmpty && r != null) {
+        await demoRepository.postSimMessage(r.id, _beats.removeAt(0));
+      }
+      _emit();
+      return;
+    }
+    if (!_talking) _next();
+  }
+
+  void _next() {
+    final r = room;
+    if (_disposed ||
+        r == null ||
+        !isDemo ||
+        r.stage != RoundStage.deliberation ||
+        _beats.isEmpty) {
+      _talking = false;
+      if (!_disposed && r?.stage == RoundStage.deliberation && isDemo) {
+        _idleTimer?.cancel();
+        _idleTimer = Timer(_paced(const Duration(seconds: 30)), () {
+          final room = this.room;
+          if (room == null || room.stage != RoundStage.deliberation) return;
+          final beat = _talk(room).nudge();
+          if (beat != null) _queue([beat]);
+        });
+      }
+      return;
+    }
+    _talking = true;
+    final beat = _beats.removeAt(0);
+    typing.add(beat.jurorId);
+    _emit();
+    _beatTimer = Timer(_paced(beat.typing), () async {
+      typing.remove(beat.jurorId);
+      if (_disposed || room?.id != r.id) return;
+      await demoRepository.postSimMessage(r.id, beat);
+      if (player?.haptics ?? false) {
+        unawaited(HapticFeedback.lightImpact().catchError((Object _) {}));
+      }
+      _emit();
+      _beatTimer = Timer(
+        _paced(Duration(milliseconds: 500 + _random.nextInt(600))),
+        _next,
+      );
+    });
+  }
+
+  void _stopTalk() {
+    _beatTimer?.cancel();
+    _idleTimer?.cancel();
+    _beats.clear();
+    _talking = false;
+    typing.clear();
+    _typingSubscription?.cancel();
+    _typingSubscription = null;
+    _typingRoom = null;
+    for (final t in _typingExpiry.values) {
+      t.cancel();
+    }
+    _typingExpiry.clear();
+  }
+
   void attach(String? id) {
     attachedExhibit = id;
     _emit();
@@ -547,7 +724,7 @@ class JuryController extends ChangeNotifier {
     await _repository!.leaveRoom(room!.id);
     player!.round = null;
     _simulation?.cancel();
-    _reply?.cancel();
+    _stopTalk();
     _poll?.cancel();
     await _roomSubscription?.cancel();
   });
@@ -591,7 +768,7 @@ class JuryController extends ChangeNotifier {
   Future<bool> _endSession(Future<void> Function(JuryRepository) end) =>
       perform(() async {
         _simulation?.cancel();
-        _reply?.cancel();
+        _stopTalk();
         _poll?.cancel();
         await _roomSubscription?.cancel();
         await end(_repository!);
@@ -606,7 +783,7 @@ class JuryController extends ChangeNotifier {
     _recoverySubscription?.cancel();
     _signedInSubscription?.cancel();
     _simulation?.cancel();
-    _reply?.cancel();
+    _stopTalk();
     _poll?.cancel();
     _roomSubscription?.cancel();
     demoRepository.dispose();

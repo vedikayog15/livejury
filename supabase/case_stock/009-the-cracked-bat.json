@@ -1,0 +1,124 @@
+{
+  "id": "the-cracked-bat",
+  "number": "009",
+  "title": "The Cracked Bat",
+  "subtitle": "A 38,000 bat. Two matches. One crack, two causes.",
+  "category": "Civil",
+  "minutes": 15,
+  "difficulty": "Weigh the likelier cause",
+  "summary": "Farhan Qureshi has played club cricket for eleven years. On 2 MAR he paid 38,000 for a Grade 1 English-willow bat from Ashgrove Willow Works. In its second match, two overs after he dug out a yorker, a hairline crack appeared above the toe.\n\nAshgrove refused to replace it. Its warranty excludes damage caused by insufficient knocking-in and recommends six hours with a mallet; Farhan admits he did four, plus one nets session. It also excludes damage from synthetic or practice balls, and a teammate recalls Farhan facing the club’s bowling machine with a new-looking bat.\n\nTwo experts examined the bat. An independent bat-maker says the crack follows a knot in the grain near the toe, a flaw in the wood. The maker’s inspector says the toe shows impact damage from a full-pitched ball on a bat that was not ready for it. The question is which cause is more likely.",
+  "question": "Is Ashgrove Willow Works liable to replace Farhan Qureshi’s bat?",
+  "parties": "Farhan Qureshi v. Ashgrove Willow Works · Warranty dispute",
+  "timeline": [
+    {"time": "02 MAR", "title": "A new bat", "body": "Farhan pays 38,000 for a Grade 1 English-willow bat."},
+    {"time": "14 MAR", "title": "One nets session", "body": "After four hours of knocking-in, Farhan has his only net with the bat."},
+    {"time": "30 MAR", "title": "The second match", "body": "Two overs after he digs out a yorker, a hairline crack appears."},
+    {"time": "08 APR", "title": "Claim refused", "body": "Ashgrove’s inspector blames the toe; an independent maker blames a knot."}
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "title": "The small print",
+      "kind": "document",
+      "source": "Ashgrove warranty card and shop receipt · 2 MAR",
+      "summary": "Two exclusions, and a word about knots.",
+      "content": "Ashgrove Willow Works warranty card, supplied with bat AW-2271.\nThis bat is covered against defects in materials and workmanship for six months from purchase.\nIt is not covered for damage caused by insufficient knocking-in.\nKnock in for at least six hours with a bat mallet, paying special attention to the edges and toe.\nIt is not covered for damage from synthetic, plastic or practice balls, including bowling-machine balls.\nGrade 1 English willow. Small pin knots may appear and are a natural feature of the wood.\n\nReceipt: bat AW-2271, 38,000, bought 2 MAR at Long Room Sports. Handwritten by the shop assistant on the receipt: “Six hours, then a gentle net with old balls.”",
+      "caution": "The card sets out what is excluded. Whether an exclusion applies depends on what actually caused the crack."
+    },
+    {
+      "id": "E2",
+      "title": "Four hours and a net",
+      "kind": "witness",
+      "source": "Statement of Farhan Qureshi · 3 APR",
+      "summary": "Timed on his phone. Two hours short.",
+      "content": "“I bought the bat on 2 MAR and knocked it in for four hours across twelve evenings, timed on my phone. I know the card says six, but most players I know do less, and their bats are fine. I finished with one nets session on the 14th, facing old leather balls thrown by teammates.\n\nAfter the first match I noticed a fine dark line beside the knot near the toe, which I took for the grain. In the sixth over of the second match I dug out a yorker right at the toe. It felt solid. At drinks, two overs later, I saw a hairline crack running up from the toe.\n\nI have played club cricket for eleven years and never broken a bat.”",
+      "caution": "This is the claimant’s own account. It is detailed and candid in places, but nobody else saw the knocking-in."
+    },
+    {
+      "id": "E3",
+      "title": "Two readings of one crack",
+      "kind": "document",
+      "source": "Inspection reports · Ms Sen 5 APR, Mr Pryce 8 APR",
+      "summary": "A knot in the grain, or a crushed toe?",
+      "content": "Ms Rukmini Sen, independent bat-maker, asked in by the club: “The crack begins near a pin knot 6 cm above the toe and follows the grain upward for 9 cm. The crack is widest at the knot and narrows towards the toe, which tells me it started at the knot. A knot that close to the toe is a known weak point, and many makers would grade such a blade down. The toe and lower edges show clear mallet compression, consistent with a reasonable knock-in.”\n\nMr Owen Pryce, inspector, for Ashgrove: “The front edge of the toe is crushed flat, consistent with a full-pitched ball striking it at speed. The face is well compressed, but the toe and lower edges are noticeably softer, suggesting less mallet work than the card asks for. In my opinion the crack began at the crushed toe and travelled up the grain, passing through the knot on the way.”",
+      "caution": "Ms Sen was asked in by the club; Mr Pryce works for Ashgrove. Each reads the direction of the crack, which neither can measure directly."
+    },
+    {
+      "id": "E4",
+      "title": "A voice note from the nets",
+      "kind": "audio",
+      "source": "Liam Okoro to the club captain · 2 APR",
+      "summary": "“A bat that looked brand new.”",
+      "content": "Voice note from teammate Liam Okoro to the club captain.\n“Hi skip, about Farhan’s bat. The only nets I saw him at was the Thursday before our first match. The machine was on that night, yellow synthetic balls, and I remember him facing it for a bit with a bat that looked brand new. Maybe fifteen minutes. Could’ve been his old one, honestly, I was padding up at the time. He’s careful with his kit, always has been, so I’d be surprised. Anyway, hope that helps.”\n\nThe club’s bowling machine takes only synthetic balls. Farhan’s old bat is also pale willow and was bought last season. No original audio is available in this fictional file.",
+      "caution": "Liam places Farhan at the machine. He is not sure which bat he was holding."
+    }
+  ],
+  "debrief": "This file asks you to separate a warranty exclusion from a manufacturing defect, and to decide on the more likely cause rather than a certain one. The card does not void the warranty for every short knock-in; it excludes damage caused by poor preparation or practice balls. So the question is not only what Farhan did, but what cracked the bat.\n\nMs Sen reads the crack as starting at a knot, a flaw in the willow. Mr Pryce reads it as starting at a crushed toe on an under-prepared bat. Liam’s note raises synthetic balls but cannot say which bat. Strong reasoning weighs each cause against the physical evidence, and notices who is independent and who is not.",
+  "art_brief": "A pale willow cricket bat leaning against a wooden pavilion bench, a thin crack running up from its toe, in low afternoon light.",
+  "art_queries": ["cracked cricket bat", "cricket bat closeup", "cricket pavilion bench"],
+  "script": {
+    "leans": {"maya": "notResponsible", "theo": "notResponsible", "imani": "responsible", "sam": "responsible", "noor": "responsible"},
+    "favors": {"E1": "notResponsible", "E2": "responsible", "E3": "responsible", "E4": "notResponsible"},
+    "openers": [
+      {"by": "noor", "text": "Ms Sen says the crack is widest at the knot and narrows towards the toe. Cracks open widest where they start, so this began in the wood, not at the impact.", "cites": "E3"},
+      {"by": "theo", "text": "Run the order: four hours of knocking-in, one net, then a yorker dug out at the toe in the sixth over and a crack by drinks. That sequence points at the exclusions.", "reply": 0, "cites": "E2"},
+      {"by": "imani", "text": "He timed every knock-in session on his phone and spotted a dark line by the knot after the first match. That’s a careful player, not one cutting corners.", "cites": "E2"},
+      {"by": "maya", "text": "Liam saw him facing the machine’s synthetic balls with a bat that looked new. That is the card’s second exclusion, from a witness on Farhan’s own team.", "cites": "E4"},
+      {"by": "sam", "text": "Then remember Liam admits it could have been the old bat, and he was padding up. Where did your first vote land, and which exhibit carried it?", "reply": 3}
+    ],
+    "points": {
+      "responsible": [
+        {"text": "Ms Sen says the crack is widest at the knot and narrows towards the toe. That is a crack starting in the wood.", "cites": "E3", "keys": ["knot", "widest", "started", "sen"]},
+        {"text": "Many makers would grade a blade down with a knot that close to the toe. Ashgrove sold it as Grade 1 for 38,000 anyway.", "cites": "E3", "keys": ["grade", "knot", "weak point", "38,000"]},
+        {"text": "Ms Sen found clear mallet compression on the toe and lower edges. That is a reasonable knock-in, whatever the hour count.", "cites": "E3", "keys": ["compression", "mallet", "edges", "reasonable"]},
+        {"text": "The card excludes damage caused by poor knocking-in, not every bat whose owner did four hours. Ashgrove still has to show the shortfall caused this crack.", "cites": "E1", "keys": ["caused by", "exclusion", "four hours", "warranty"]},
+        {"text": "Liam can’t say which bat it was and was padding up at the time. That is a guess, not a sighting of this bat.", "cites": "E4", "keys": ["padding up", "old bat", "not sure", "guess"]},
+        {"text": "Farhan saw a dark line by the knot after the first match, before any yorker in the second. Something was there already.", "cites": "E2", "keys": ["dark line", "first match", "before", "knot"]},
+        {"text": "Digging out a yorker is something every bat has to survive. If the toe can’t take one full ball, the willow was the problem.", "cites": "E2", "keys": ["yorker", "dig out", "normal", "full ball"]},
+        {"text": "Mr Pryce works for Ashgrove. The only independent expert in the file puts the cause at the knot.", "cites": "E3", "keys": ["independent", "inspector", "pryce", "biased"]},
+        {"text": "Even Liam says Farhan is careful with his kit and he’d be surprised. The synthetic-ball story is thin.", "cites": "E4", "keys": ["careful", "kit", "surprised", "liam"]}
+      ],
+      "notResponsible": [
+        {"text": "Farhan did four hours against a six-hour recommendation. He admits it, and his answer is that other players do less.", "cites": "E2", "keys": ["four hours", "six hours", "admits", "knock-in"]},
+        {"text": "Mr Pryce found the front of the toe crushed flat by a full-pitched ball. That is impact damage, not a flaw in the willow.", "cites": "E3", "keys": ["crushed", "toe", "impact", "pryce"]},
+        {"text": "The inspector found the toe and lower edges softer than the face. That is exactly the area the card says needs extra mallet work.", "cites": "E3", "keys": ["softer", "edges", "toe", "less mallet"]},
+        {"text": "Liam remembers Farhan facing yellow synthetic balls from the machine with a bat that looked brand new. That is the second exclusion.", "cites": "E4", "keys": ["machine", "synthetic", "yellow", "brand new"]},
+        {"text": "The card says small pin knots are a natural feature of the wood. A knot on its own is not a defect.", "cites": "E1", "keys": ["pin knot", "natural", "grade 1", "card"]},
+        {"text": "The crack appeared two overs after he dug out a yorker at the toe. That is the most obvious cause in the file.", "cites": "E2", "keys": ["yorker", "drinks", "two overs", "sixth over"]},
+        {"text": "Mr Pryce says the crack began at the toe and ran up through the knot. Cracks follow the grain, so passing a knot proves nothing.", "cites": "E3", "keys": ["grain", "passing", "through the knot", "began"]},
+        {"text": "The shop wrote “six hours, then a gentle net with old balls” on the receipt. Farhan was told twice and still stopped at four.", "cites": "E1", "keys": ["receipt", "shop", "gentle net", "told"]},
+        {"text": "Farhan saw a dark line after the first match and kept playing. If he thought it was a fault, he didn’t act like it.", "cites": "E2", "keys": ["dark line", "kept playing", "grain", "noticed"]}
+      ]
+    },
+    "questions": [
+      {"text": "Does a crack run from an impact up the grain, or out from a weak point? Whose reading of this one convinces you?", "cites": "E3"},
+      {"text": "Does the card exclude any bat knocked in for under six hours, or only damage that shortfall actually caused?", "cites": "E1"},
+      {"text": "How much weight can Liam’s memory bear, given he was padding up and isn’t sure which bat it was?", "cites": "E4"},
+      {"text": "What, if anything, does the dark line Farhan saw after the first match tell us?", "cites": "E2"},
+      {"text": "If both experts are partly right, which cause is more likely to have done the real damage?"}
+    ],
+    "turns": {
+      "maya": "Liam’s note is a guess about which bat, and the only independent expert points at the knot. I’m moving to liable.",
+      "theo": "The dark line after the first match comes before the yorker, and that changes my sequence. I’m moving to liable.",
+      "imani": "Pryce’s softer toe and Farhan’s own four hours line up too well to wave away. I’m moving to not liable.",
+      "sam": "I argued the knot hard, but a crushed toe two overs before the crack is the simpler story. I’m moving to not liable.",
+      "noor": "If the toe edges really are softer, a crack could start there and run through the knot. I can’t rule that out, so I’m moving to not liable."
+    }
+  },
+  "holdout": {
+    "responsible": [
+      {"by": "imani", "claim": "Farhan says his net was all leather balls, but his teammate saw him at the machine with a fresh-looking bat. I believe the friend with nothing at stake.", "answer": "E4", "quote": "Could’ve been his old one, honestly, I was padding up at the time", "won": "Fair. The friend I trusted isn’t sure which bat it was, and he wasn’t really watching. That’s not enough to apply the exclusion.", "why": "Liam admits it could have been Farhan’s old bat and that he was padding up, so he cannot place this bat at the machine."},
+      {"by": "theo", "claim": "The crack showed up two overs after he jammed a yorker out at the toe. Cause and effect don’t come much closer in time than that.", "answer": "E2", "quote": "After the first match I noticed a fine dark line beside the knot near the toe, which I took for the grain", "won": "Okay, if a line by the knot was already there after the first match, the yorker may have finished something it didn’t start.", "why": "Farhan saw a dark line by the knot after the first match, before the yorker, so the timing does not point only at the impact."},
+      {"by": "sam", "claim": "By his own account Farhan stopped two hours short of the card’s six, then dug out a yorker right at the toe. Both of Ashgrove’s stories start from his own statement.", "answer": null, "quote": null, "won": "Respect for that. Admitting what Farhan himself said makes your liable vote about cause, which is where it should be.", "why": "Farhan admits four hours and a yorker at the toe. Nothing in the file undoes those facts; the honest argument is about what caused the crack."},
+      {"by": "maya", "claim": "The card asks for six hours and he did four. Once you break the card’s conditions, the warranty is gone, whatever actually split the bat.", "answer": "E1", "quote": "It is not covered for damage caused by insufficient knocking-in", "won": "Good correction. The card excludes damage that a short knock-in causes, not the whole bat, so cause still matters.", "why": "The exclusion covers damage caused by insufficient knocking-in. A shortfall alone does not void the warranty if the knot caused the crack."},
+      {"by": "noor", "claim": "The maker’s inspector found the front of the toe flattened by a full-pitched ball. That impact is plainly where this failure began.", "answer": "E3", "quote": "The crack is widest at the knot and narrows towards the toe, which tells me it started at the knot", "won": "Fair. A crack that is widest at the knot and narrows towards the toe at least suggests it started in the wood, not at the impact.", "why": "Ms Sen reads the crack as widest at the knot and narrowing towards the toe, which points to the knot as the starting point."}
+    ],
+    "notResponsible": [
+      {"by": "theo", "claim": "Two matches is all this 38,000 bat lasted, and Farhan describes nothing out of the ordinary in either. A well-made bat doesn’t crack in its second game.", "answer": "E2", "quote": "In the sixth over of the second match I dug out a yorker right at the toe", "won": "Fair, I skipped that. A full ball jammed out at the toe is exactly the kind of moment that can crack a bat.", "why": "Farhan describes digging out a yorker right at the toe in the second match, a hard impact just before the crack appeared."},
+      {"by": "imani", "claim": "Farhan timed every knock-in session on his phone. A player that careful doesn’t risk a new bat against practice balls.", "answer": "E4", "quote": "The machine was on that night, yellow synthetic balls, and I remember him facing it for a bit with a bat that looked brand new", "won": "Okay, his own teammate puts him at the machine with a new-looking bat. Careful people slip too.", "why": "Liam remembers Farhan facing synthetic balls from the machine with a bat that looked brand new, so care alone does not rule it out."},
+      {"by": "sam", "claim": "The inspector works for Ashgrove, and the only independent expert in this file puts the crack at a knot the card itself admits can appear. The neutral evidence leans one way.", "answer": null, "quote": null, "won": "Thank you for not dodging it. Admitting the expert imbalance makes me trust the rest of your not liable vote.", "why": "Mr Pryce is Ashgrove’s inspector and Ms Sen is the only independent expert. Nothing in the file rebuts that, so conceding is honest."},
+      {"by": "maya", "claim": "The card only lets the maker off for poor preparation or the wrong balls. Digging out a yorker is ordinary cricket, and ordinary cricket should be covered.", "answer": "E3", "quote": "The face is well compressed, but the toe and lower edges are noticeably softer, suggesting less mallet work than the card asks for", "won": "Fair point. If the toe itself was under-prepared, the yorker hit the exact spot the knocking-in was meant to protect.", "why": "Mr Pryce found the toe and lower edges softer than the face, linking the toe damage to poor preparation, which the card excludes."},
+      {"by": "noor", "claim": "The independent bat-maker traces this failure to the knot. If that’s its source, the ball had nothing to do with it.", "answer": "E3", "quote": "In my opinion the crack began at the crushed toe and travelled up the grain, passing through the knot on the way", "won": "Right, a crack can pass through a knot without starting there. The direction is exactly what the experts dispute.", "why": "Mr Pryce says the crack began at the crushed toe and only passed through the knot, so the knot need not be its source."}
+    ]
+  }
+}

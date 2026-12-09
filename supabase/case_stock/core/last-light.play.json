@@ -1,0 +1,68 @@
+{
+  "id": "last-light",
+  "script": {
+    "leans": {"maya": "responsible", "theo": "responsible", "imani": "notResponsible", "sam": "notResponsible", "noor": "responsible"},
+    "favors": {"E1": "notResponsible", "E2": "responsible", "E3": "responsible", "E4": "notResponsible"},
+    "openers": [
+      {"by": "theo", "text": "The contract promised a weather-ready display from 19:00 to 23:00. It went dark at 20:28, before the headline act. That’s more than half the promised hours gone.", "cites": "E1"},
+      {"by": "imani", "text": "But nobody wanted live electrics running with water in a housing, Theo. The crew chief rang Northline’s lead and the lead said shut it down. That’s a safety call, not a broken promise.", "reply": 0},
+      {"by": "noor", "text": "The safety call was right; the setup wasn’t. The final connector sat beyond the canopy, and the supplier’s guide recommends a sealed enclosure for exactly that. Tape isn’t an enclosure.", "cites": "E3"},
+      {"by": "maya", "text": "Separate the two questions. ‘Anything unsafe and we stop’ covers the decision, but ‘we’ll bring the outdoor kit’ was a promise too, and there was no replacement cover on site.", "cites": "E4", "reply": 1},
+      {"by": "sam", "text": "Someone has to defend Northline: Lumen signed with no rainfall threshold and was told on the call they’d stop if it got unsafe. So where did your first vote land, and which exhibit put it there?"}
+    ],
+    "points": {
+      "responsible": [
+        {"text": "The promise was weather-ready from 19:00 to 23:00. Lumen got under an hour and a half of it, and lost the headline performance.", "cites": "E1", "keys": ["19:00", "23:00", "hours", "headline", "weather-ready"]},
+        {"text": "The supplier’s own guide recommends a sealed enclosure for exposed outdoor connections. The final connector got tape.", "cites": "E3", "keys": ["sealed", "enclosure", "guide", "tape"]},
+        {"text": "The control housing got a canopy and the final connector at the roof edge got nothing like it. They knew where the weak point was.", "cites": "E3", "keys": ["canopy", "roof edge", "final connector", "exposed"]},
+        {"text": "No replacement cover on site meant no way back once water got in. That was a preparation choice made long before 20:15.", "cites": "E2", "keys": ["replacement cover", "spare", "no cover", "on site"]},
+        {"text": "On the call Northline said they’d bring the outdoor kit. If the kit was tape and no spare cover, Lumen was entitled to expect more.", "cites": "E4", "keys": ["outdoor kit", "kit", "planning call", "promise"]},
+        {"text": "Showers were forecast and Lumen asked straight out whether they were okay. Northline said yes, and that reassurance is what Lumen relied on.", "cites": "E4", "keys": ["forecast", "showers", "are we okay", "reassurance"]},
+        {"text": "The safety clause lets Northline stop. It doesn’t excuse creating the unsafe condition through the way the rig was protected.", "cites": "E1", "keys": ["safety clause", "exception", "caused", "unsafe"]},
+        {"text": "The 18:00 sign-off was a dry-weather check. Approving a rig in dry conditions tells us very little about whether it was weather-ready.", "keys": ["dry", "18:00", "check", "approved"]},
+        {"text": "‘Taped as instructed’ means someone chose tape. The crew did their part; the instruction was the weak link.", "cites": "E2", "keys": ["taped", "instructed", "tape", "instruction"]}
+      ],
+      "notResponsible": [
+        {"text": "The contract says operation is subject to an on-site electrical safety assessment. There was one, and it said stop.", "cites": "E1", "keys": ["safety assessment", "subject to", "contract", "exception"]},
+        {"text": "No rainfall threshold is defined, and Lumen signed without asking for one. You can’t enforce a standard nobody wrote down.", "cites": "E1", "keys": ["threshold", "rainfall", "standard", "signed"]},
+        {"text": "Northline told Lumen on the call: anything unsafe and we stop. Lumen heard that well before the night and went ahead.", "cites": "E4", "keys": ["unsafe", "we stop", "warned", "call"]},
+        {"text": "‘Normal showers’ was the deal. Rain heavy enough to get inside a taped housing may not be normal showers at all.", "cites": "E4", "keys": ["normal showers", "heavy rain", "intensified", "showers"]},
+        {"text": "The crew taped the connector as instructed, so protection was planned, not forgotten. Whether tape was enough depends on how hard it rained.", "cites": "E2", "keys": ["taped", "instructed", "planned", "protection"]},
+        {"text": "The main control housing was under a canopy. That’s a team thinking about rain, not ignoring it.", "cites": "E3", "keys": ["canopy", "control housing", "shelter", "covered"]},
+        {"text": "The supplier’s guide only recommends a sealed enclosure. A recommendation in a supplier’s guide isn’t a term of this contract.", "cites": "E3", "keys": ["recommends", "guide", "not a term", "supplier"]},
+        {"text": "Water inside a live connector housing is a real hazard. Northline’s lead made the call within minutes of the rain getting worse, which is the responsible thing.", "cites": "E2", "keys": ["water", "hazard", "shut down", "lead"]},
+        {"text": "Both teams signed off the installation at 18:00. Lumen approved the very setup it now calls unprepared.", "keys": ["18:00", "approved", "both teams", "signed off"]}
+      ]
+    },
+    "questions": [
+      {"text": "What should ‘weather-ready’ mean when the contract never defines a rainfall threshold?", "cites": "E1"},
+      {"text": "If Northline had brought a spare cover, could the display have come back on, or was the night over once water got in?", "cites": "E2"},
+      {"text": "Does a supplier’s recommendation become part of what Northline promised Lumen?", "cites": "E3"},
+      {"text": "When Lumen asked whether they were okay, what exactly were they being promised in reply?", "cites": "E4"},
+      {"text": "Can we accept that the shutdown was right and still ask whether the preparation met the promise?"}
+    ],
+    "turns": {
+      "maya": "Fair. No rainfall threshold, no weather standard requested, and a safety clause Lumen signed. I can’t find a measurable promise that was broken, so I’m moving to not liable.",
+      "theo": "The 20:28 shutdown followed an assessment the contract allows, and the forecast was only showers. I’m moving to not liable.",
+      "imani": "The missing spare cover is what turns me. Northline promised the outdoor kit and then had nothing to fix the one exposed connector, so I’m moving to liable.",
+      "sam": "I’ve defended Northline long enough. Tape on a connector beyond the canopy, against the supplier’s guide, is on them. I’m moving to liable.",
+      "noor": "Okay, a supplier recommendation isn’t a contract term, and the main housing was under cover. I’m moving to not liable."
+    }
+  },
+  "holdout": {
+    "responsible": [
+      {"by": "theo", "claim": "The display was running on time and stayed on until water got into the housing. Northline delivered the show; the rain just cut it short.", "answer": "E1", "quote": "weather-ready rooftop installation operating from 19:00 to 23:00", "won": "Fair. The promise was four hours of a display built for weather, and it stopped at 20:28. Being cut short by rain is the very thing it was meant to withstand.", "why": "The contract promised a weather-ready installation operating until 23:00. Going dark at 20:28 in the rain falls short of that."},
+      {"by": "sam", "claim": "Devil’s advocate: Northline never mentioned bringing extra gear for the rain. Lumen can’t invent an equipment promise after the fact.", "answer": "E4", "quote": "We’ll bring the outdoor kit.", "won": "Caught. That’s Northline’s own promise on the planning call, so whether the gear was good enough is fair game.", "why": "On the planning call Northline said it would bring the outdoor kit. Weather equipment was promised, so asking whether it was adequate is fair."},
+      {"by": "maya", "claim": "Lumen never asked for a weather standard, and the contract sets no rainfall limit. Nobody can say how much rain ‘weather-ready’ was meant to survive.", "answer": null, "quote": null, "won": "Thank you. Admitting the promise has no measurable edge, and arguing the preparation anyway, is the strongest version of a Liable vote.", "why": "True: no rainfall threshold was defined and Lumen requested no standard. ‘Weather-ready’ has no measurable limit anywhere in this file."},
+      {"by": "noor", "claim": "Water inside a live connector housing ends the night. Once that happened, no crew anywhere could have brought the display back on.", "answer": "E2", "quote": "We had no replacement cover on site.", "won": "Right. With a spare cover the crew at least had a route back; without one, the night ended by default. That’s preparation, not fate.", "why": "The crew had no replacement cover on site. A spare could have offered a way back, so the dead display was partly a preparation gap."},
+      {"by": "imani", "claim": "The crew protected that connector exactly the way they were told to. You can’t call instructions followed to the letter a failure.", "answer": "E3", "quote": "The supplier’s installation guide recommends a sealed enclosure for exposed outdoor connections.", "won": "That’s the distinction I missed. The crew followed instructions, but the instructions fell short of the supplier’s own guide.", "why": "The supplier’s guide recommends a sealed enclosure for exposed connections. Tape on instruction falls short of that, so the instruction was the weak point."}
+    ],
+    "notResponsible": [
+      {"by": "theo", "claim": "The contract said 19:00 to 23:00, and the lights were off at 20:28. A written promise of a weather-ready display was broken, simple as that.", "answer": "E1", "quote": "Operation remains subject to on-site electrical safety assessment.", "won": "Fair. The same section that promises the hours makes them subject to a safety assessment. ‘Simple as that’ was me reading half the clause.", "why": "The written promise carries a condition: operation is subject to an on-site electrical safety assessment. Stopping after one is something the contract allows for."},
+      {"by": "imani", "claim": "Everyone could see a downpour coming that evening, and Northline went ahead with a rooftop show anyway. That was reckless towards Lumen.", "answer": "E4", "quote": "The forecast says showers.", "won": "That’s fair. Lumen’s own words on the call were that showers were forecast. I was judging the setup by the storm that came, not the forecast they had.", "why": "On the planning call Lumen itself said the forecast was for showers, not a downpour. Nobody is shown expecting the heavy rain that came."},
+      {"by": "sam", "claim": "Let me be blunt: Northline rigged that roof as if rain didn’t exist. Not one piece of the core electrics was sheltered.", "answer": "E3", "quote": "The main control housing was under a canopy.", "won": "Okay, overstated. The control housing had cover; it was the one connector at the edge that didn’t. That’s narrower than ‘as if rain didn’t exist’.", "why": "The main control housing sat under a canopy, so Northline did plan shelter for the core electrics. The exposed part was one connector."},
+      {"by": "noor", "claim": "The supplier’s guide recommends a sealed enclosure for exposed connections, and the connector beyond the canopy only had tape. That preparation gap is real.", "answer": null, "quote": null, "won": "Respect. You can hold Not liable on the safety clause and still admit the tape fell short of the guide. That honesty makes the rest of your case easier to trust.", "why": "Nothing in the file shows a sealed enclosure on the exposed connector, only tape. Admitting the gap is accurate; the dispute is what it means for the contract."},
+      {"by": "maya", "claim": "The contract needs an on-site safety assessment. All the file records is water in a housing and the power going off: a reaction, not an assessment.", "answer": "E2", "quote": "I called Northline’s lead, and they said shut everything down.", "won": "Fair. The crew chief escalated to Northline’s lead and the lead made the call. That is a decision by the responsible person, not a reflex.", "why": "The crew chief reported the water to Northline’s lead, who ordered the shutdown. That is an assessment and a decision, not just a reflex."}
+    ]
+  }
+}

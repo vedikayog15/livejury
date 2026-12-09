@@ -1,0 +1,124 @@
+{
+  "id": "the-wrong-doorstep",
+  "number": "012",
+  "title": "The Wrong Doorstep",
+  "subtitle": "One wrong digit. One dead battery.",
+  "category": "Criminal",
+  "minutes": 15,
+  "difficulty": "Mistake or intent?",
+  "summary": "On a Tuesday evening in Easthaven, a courier left a parcel holding a new phone worth 72,000 outside flat 12 at Marigold Court. It was addressed to flat 21, one floor up. At 19:42, a doorbell camera across the hall filmed Anika Sood, the resident of flat 12, pick up the box, turn it over, and carry it inside.\n\nAnika says she meant to take it upstairs and, the next morning before work, stood it against the door of flat 21. By then the camera’s battery had died, at 02:10. Oliver Grant in flat 21 says no parcel was there when he left. His message to the building group that night got no reply from her.\n\nTwo days later, the same model appeared for sale a few kilometres away, from an account nobody can trace. Was this an honest neighbour with bad luck, or a mistake that became a decision?",
+  "question": "Has the case proved that Anika Sood meant to keep the phone delivered to her door by mistake?",
+  "parties": "The fictional state v. Anika Sood · Alleged theft of a misdelivered parcel",
+  "timeline": [
+    {"time": "19:38", "title": "The wrong door", "body": "A courier leaves a parcel for flat 21 outside flat 12 and photographs it."},
+    {"time": "19:42", "title": "Carried inside", "body": "A doorbell camera across the hall films Anika taking the box in."},
+    {"time": "21:15", "title": "A message to the building", "body": "Oliver posts that his parcel is marked delivered but is not at his door."},
+    {"time": "02:10", "title": "The camera goes dark", "body": "The doorbell camera’s battery dies. There is no morning footage."}
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "title": "Across the hall",
+      "kind": "document",
+      "source": "Doorbell camera, flat 14 · clip log exported by police",
+      "summary": "Four seconds with the label. Then darkness.",
+      "content": "19:38 — A courier stands a box against the door of flat 12, photographs it and leaves.\n19:42 — Anika Sood opens her door, lifts the box, turns it over and looks at it for about four seconds, then carries it inside.\n21:30 — Anika opens her door to collect a food delivery and goes straight back in.\nNo other movement at flat 12 is recorded before 02:10, when the battery dies and recording stops.\nThe owner, Mr Haruki Sato of flat 14, says the battery had last been charged five days earlier and often fails overnight.\nThe camera records only motion within four metres of his door.\nIt cannot see the stairs to the second floor or anything outside flat 21.",
+      "caution": "The clip shows the box going in and knowledge of the label; it shows nothing of the morning."
+    },
+    {
+      "id": "E2",
+      "title": "Flat 12 explains",
+      "kind": "witness",
+      "source": "Statement of Anika Sood · given at the station two days later",
+      "summary": "“I am sorry I did not knock.”",
+      "content": "“I picked it up because parcels left in our corridor have gone missing before. I saw straight away that the label said flat 21.\nI meant to take it up after dinner, but by then it felt too late to knock on a stranger’s door. I do not know who lives in 21.\nAt about ten to eight the next morning I carried it up the stairs and stood it against the door of flat 21.\nI did not knock because it was early, and I had a train to catch.\nI did not post in the building group, and I did not see Mr Grant’s message.\nI have never sold anything online. I am sorry I did not knock.”",
+      "caution": "Her account fits every recorded fact, but the morning part rests on her word alone."
+    },
+    {
+      "id": "E3",
+      "title": "Flat 21 waits",
+      "kind": "witness",
+      "source": "Statement of Oliver Grant · the following evening",
+      "summary": "An inward door, and a busy corridor.",
+      "content": "“The tracking said delivered at 19:38, with a photo of a door that was not mine. I posted in the building group at 21:15 asking if anyone had seen it, and nobody replied that night.\nIn the morning I left for work around half past eight, I think. I was on a call and looking at my phone as I went out.\nMy door opens inward, so anything stood against it would have fallen into the flat when I opened it, and nothing did.\nPlenty of people pass my door in the morning: the cleaner starts at eight, and the newspaper man comes round about then.\nTwo days later a friend sent me a listing for the same phone in the same colour, sealed, a few kilometres away. When I messaged the seller, the account disappeared.\nI have never met Ms Sood.”",
+      "caution": "Oliver shows the box was not at his door when he left, not whether it was there earlier."
+    },
+    {
+      "id": "E4",
+      "title": "The officer’s notes",
+      "kind": "document",
+      "source": "Investigating officer Kofi Mensah · case notes",
+      "summary": "A muted group, a clean search, eleven listings.",
+      "content": "Building group: Mr Grant’s 21:15 message shows “seen by 28 of 40 members”, and the app does not say which members.\nAnika’s phone shows the group muted since June, and the app keeps no record of whether a muted group was opened.\nShe has posted in the group twice in two years, both times about the lift.\nA search of flat 12, made with her consent four days after the delivery, found no phone and no packaging.\nThe listing went up two days after the delivery, from an account created that morning with no phone number attached, and the platform cannot identify its owner.\nThe same model and colour was listed eleven times within ten kilometres that week.\nAnika’s office entry card was used at 08:46 the next morning, and her commute takes about forty minutes.",
+      "caution": "The notes rule little in or out: a muted group, an unlinked listing and a search days later."
+    }
+  ],
+  "debrief": "This file separates an honest mistake from an intention to keep, and asks what silence can show. The courier’s error was not Anika’s, but she knew within seconds that the box was not hers. Taking it in can be care or the first step of keeping, and no exhibit sees inside that decision. The dead battery and the unwatched second floor leave the morning to two accounts: hers, and Oliver’s inward-opening door, with a busy corridor in between. Her silence in the group may be habit or avoidance. Strong reasoning asks what each silence and each gap would look like under both stories, and holds both stories to the same standard. There is no hidden correct juror.",
+  "art_brief": "A cardboard parcel resting against a closed apartment door in a dim, empty corridor at night.",
+  "art_queries": ["parcel apartment door", "apartment corridor night", "cardboard box doorstep"],
+  "script": {
+    "leans": {"maya": "notResponsible", "theo": "responsible", "imani": "notResponsible", "sam": "responsible", "noor": "responsible"},
+    "favors": {"E1": "responsible", "E2": "notResponsible", "E3": "responsible", "E4": "notResponsible"},
+    "openers": [
+      {"by": "noor", "text": "Oliver’s door opens inward. Anything stood against it falls into the flat when he opens it, and nothing did. That is a physical test her story fails.", "cites": "E3"},
+      {"by": "imani", "text": "Noor, the same statement says the cleaner and the newspaper man pass his door around eight. A box left at ten to eight had half an hour of company.", "reply": 0, "cites": "E3"},
+      {"by": "theo", "text": "Four seconds turning the box over at 19:42, then nothing until morning. She knew it was for 21 from the first minute and still kept it overnight.", "cites": "E1"},
+      {"by": "maya", "text": "Silence in the group is being read as guilt. E4 says the group was muted since June and she has posted twice in two years. Quiet is her normal.", "cites": "E4"},
+      {"by": "sam", "text": "And yet the box vanished from a corridor she chose to leave it in. Where did your first vote land, and which exhibit carried it?"}
+    ],
+    "points": {
+      "responsible": [
+        {"text": "The clip shows four seconds of her reading the box at 19:42, and she still waited until morning. Knowing whose it was and keeping it is the charge.", "cites": "E1", "keys": ["four seconds", "label", "19:42", "knew"]},
+        {"text": "Oliver’s door opens inward and nothing fell in. If the box had been stood there, it would have landed in his hall.", "cites": "E3", "keys": ["opens inward", "fell", "door", "nothing"]},
+        {"text": "She took it in because corridor parcels go missing, then left it in a corridor without knocking. Her own reason argues against her morning.", "cites": "E2", "keys": ["corridor", "go missing", "without knocking", "safe"]},
+        {"text": "Oliver asked the whole building at 21:15 and 28 members saw it. A neighbour holding his parcel said nothing.", "cites": "E4", "keys": ["28", "seen by", "group", "silence"]},
+        {"text": "Muted is not unread. The app keeps no record of whether she opened the group, so her phone cannot clear her.", "cites": "E4", "keys": ["muted", "opened", "no record", "app"]},
+        {"text": "A sealed phone of the same model and colour turned up for sale two days later, and the seller vanished the moment Oliver made contact.", "cites": "E3", "keys": ["listing", "sealed", "account disappeared", "seller"]},
+        {"text": "Too late to knock in the evening, too early to knock in the morning. Twice she found a reason not to face the owner of a 72,000 phone.", "cites": "E2", "keys": ["too late", "too early", "knock", "excuse"]},
+        {"text": "The listing account was made the morning it went up, with no phone number. That is an account built not to be traced.", "cites": "E4", "keys": ["no phone number", "created that morning", "untraceable", "account"]},
+        {"text": "With the battery dead at 02:10, the only account of the morning is hers. Nothing independent shows the box ever left flat 12.", "cites": "E1", "keys": ["battery", "02:10", "no footage", "her word"]}
+      ],
+      "notResponsible": [
+        {"text": "Parcels in that corridor have gone missing before. Taking it in is what a careful neighbour does, not a thief.", "cites": "E2", "keys": ["gone missing", "careful", "took it in", "neighbour"]},
+        {"text": "Oliver says the cleaner and the newspaper man pass his door around eight. A box left at ten to eight was not waiting for him alone.", "cites": "E3", "keys": ["cleaner", "newspaper", "passers", "eight"]},
+        {"text": "Her card swipe at 08:46 and a forty-minute commute put her out of the building around eight, which fits her account of the morning.", "cites": "E4", "keys": ["08:46", "card", "commute", "forty minutes"]},
+        {"text": "The same model and colour was listed eleven times within ten kilometres that week. One untraceable listing does not point to her.", "cites": "E4", "keys": ["eleven", "listings", "same model", "ten kilometres"]},
+        {"text": "She agreed to a search of her flat, and it found no phone and no packaging. People hiding a stolen phone rarely open the door to that.", "cites": "E4", "keys": ["search", "consent", "no packaging", "no phone"]},
+        {"text": "Her phone shows the group muted since June, and she has posted twice in two years. Silence there is her habit, not a confession.", "cites": "E4", "keys": ["muted", "june", "posted twice", "habit"]},
+        {"text": "Oliver was on a call and looking at his phone as he left, and he only thinks it was half past eight. His morning is not a careful one.", "cites": "E3", "keys": ["on a call", "distracted", "half past eight", "i think"]},
+        {"text": "She told police herself that she read the label straight away. Someone planning to keep it would claim she never noticed.", "cites": "E2", "keys": ["admitted", "read the label", "volunteered", "honest"]},
+        {"text": "The camera cannot see the stairs or anything outside flat 21. The dead battery is a gap in the file, not evidence against her.", "cites": "E1", "keys": ["camera", "stairs", "battery", "gap"]}
+      ]
+    },
+    "questions": [
+      {"text": "If the box was stood against flat 21 at ten to eight, who had the chance to take it before half past?", "cites": "E3"},
+      {"text": "Does taking a parcel indoors make keeping it more likely, or less?", "cites": "E2"},
+      {"text": "How much weight can a muted group carry, in either direction?", "cites": "E4"},
+      {"text": "Would you expect a neighbour who meant to return it to knock or post first? What does it mean that she did neither?"},
+      {"text": "Does an untraceable listing add anything once you know eleven similar listings appeared that week?", "cites": "E4"}
+    ],
+    "turns": {
+      "maya": "The inward door is hard to get round, and muted is not unread. I’m moving to guilty.",
+      "theo": "A box left at ten to eight, a cleaner due at eight and Oliver gone near half past is a real window. I’m moving to not guilty.",
+      "imani": "She took it in to keep it safe, then left it alone in a corridor without a knock. That stopped making sense to me, so I’m moving to guilty.",
+      "sam": "I pressed the silence as hard as it goes, but a muted group and a dead battery are gaps, not proof. I’m switching to not guilty.",
+      "noor": "The inward door only tests what Oliver found, not who passed before he opened it. With eleven matching listings blunting the rest, I’m moving to not guilty."
+    }
+  },
+  "holdout": {
+    "responsible": [
+      {"by": "imani", "claim": "She held it overnight only because it was too late to knock on a stranger’s door. Waiting until morning was ordinary courtesy, not dishonesty.", "answer": "E2", "quote": "I did not knock because it was early, and I had a train to catch.", "won": "In the morning she did not knock either. If a knock was never needed, the overnight wait needs a better reason than courtesy.", "why": "She left the box at flat 21 without knocking, so a knock was never required; she could have done the same that evening."},
+      {"by": "maya", "claim": "She told police herself that she read the label straight away. Someone planning to keep it would have said she never noticed whose it was.", "answer": "E1", "quote": "turns it over and looks at it for about four seconds", "won": "The camera had already caught her reading it. Her admission cost her nothing, so it proves less than I said.", "why": "The doorbell clip shows her studying the box for four seconds, so denying she read the label was never open to her."},
+      {"by": "theo", "claim": "Her 08:46 card swipe fits leaving around eight. If she stood the box at 21 then, it sat in an unfilmed corridor until Oliver left near 08:30, and nothing rules out a passer-by.", "answer": null, "quote": null, "won": "You did not wave away the morning gap. That honesty makes your guilty vote one I can actually argue with.", "why": "Nothing in the file films or witnesses the corridor outside flat 21 that morning. Conceding the gap is accurate."},
+      {"by": "sam", "claim": "Her phone shows the building group muted since June. She never saw Oliver’s message, so her silence there means nothing at all.", "answer": "E4", "quote": "the app keeps no record of whether a muted group was opened", "won": "Muted is not unread. The phone shows a setting, not what she looked at. Fair hit.", "why": "The app does not log whether a muted group was opened, so muting cannot show she never saw the message."},
+      {"by": "noor", "claim": "Oliver admits he was on a call and staring at his phone as he left. A box on the mat is exactly what a distracted man misses.", "answer": "E3", "quote": "My door opens inward, so anything stood against it would have fallen into the flat when I opened it, and nothing did.", "won": "Distraction does not matter if the box would have fallen at his feet. The door does the noticing for him.", "why": "A box stood against an inward-opening door falls in when it opens, so Oliver could not have missed it however distracted."}
+    ],
+    "notResponsible": [
+      {"by": "sam", "claim": "Why carry in a parcel you know is not yours, unless you mean to keep it? An honest neighbour leaves it where the courier put it.", "answer": "E2", "quote": "I picked it up because parcels left in our corridor have gone missing before.", "won": "Fair, there is a protective reason on the record for taking it in. Carrying it inside is not the same as keeping it.", "why": "Anika gives a protective reason for taking the box in: parcels left in that corridor had gone missing before."},
+      {"by": "theo", "claim": "Oliver’s door opens inward and nothing fell in when he opened it. If she had stood the box there at ten to eight, it would still have been there.", "answer": "E3", "quote": "the cleaner starts at eight, and the newspaper man comes round about then", "won": "Half an hour, a cleaner and a newspaper round. The door proves what Oliver found, not what happened before he opened it.", "why": "Oliver himself says people pass his door around eight, so the box could have been taken before he left at half past."},
+      {"by": "imani", "claim": "She took the box in because corridor parcels go missing, then left it alone in a corridor without knocking. Her own reason undercuts her morning.", "answer": null, "quote": null, "won": "You let her own logic count against her. A not guilty vote that admits that is stronger, not weaker.", "why": "Her reason for taking the box in sits badly with leaving it unattended, and nothing in the file explains the contradiction."},
+      {"by": "maya", "claim": "She says she never saw Oliver’s message, but 28 members did. A neighbour holding his parcel stayed silent while he asked the whole building for it.", "answer": "E4", "quote": "Anika’s phone shows the group muted since June", "won": "A group muted for months is a real reason to miss one message. Her silence is weaker evidence than I made it.", "why": "Her phone had the group muted since June, which makes missing a single message ordinary rather than evasive."},
+      {"by": "noor", "claim": "Same phone, same colour, sealed, two days later, from an account built to vanish. That listing is where the box went.", "answer": "E4", "quote": "The same model and colour was listed eleven times within ten kilometres that week.", "won": "Eleven matches in one week makes this listing one of many. I was treating a common phone like a fingerprint.", "why": "With eleven listings of that model and colour nearby that week, one untraceable listing does not point to her parcel."}
+    ]
+  }
+}

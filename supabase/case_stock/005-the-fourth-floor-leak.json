@@ -1,0 +1,126 @@
+{
+  "id": "the-fourth-floor-leak",
+  "number": "005",
+  "title": "The Fourth-Floor Leak",
+  "subtitle": "Water through the ceiling. Two pipes in one wall.",
+  "category": "Civil",
+  "minutes": 15,
+  "difficulty": "Two causes, one ceiling",
+  "summary": "On a Saturday morning at Amberwood Residency, water came through the ceiling of flat 3B and ran down the wall onto Clara Mendes’s upright piano, the one she teaches on. Upstairs in 4B, Vikram Sethi was away at a family wedding. His washing machine had started on its timer at 8:00.\n\nWhen 4B was opened the next afternoon, the machine’s inlet hose was split and its tap was open. But the wall between the flats also carries the building’s shared riser pipe, and in March the society had found its joint corroded and weeping, then postponed the repair to fund the lift.\n\nClara is claiming 85,000 for the piano and 38,000 for her ceiling. Vikram says the society’s pipe did this, not his hose. The two plumbers who examined it disagree.",
+  "question": "Is Vikram Sethi liable for the water damage to flat 3B?",
+  "parties": "Clara Mendes v. Vikram Sethi · Water damage dispute",
+  "timeline": [
+    {"time": "14 MAR", "title": "The riser flagged", "body": "The society defers a 92,000 riser repair to fund the lift."},
+    {"time": "08:00", "title": "A timer starts", "body": "Vikram’s washing machine starts in the empty flat above Clara."},
+    {"time": "08:16", "title": "Water on the piano", "body": "Drips begin in 3B’s ceiling corner and run down onto the piano."},
+    {"time": "08:40", "title": "The supply is shut", "body": "The guard shuts the B-wing supply valve on the roof."}
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "title": "The March minutes",
+      "kind": "document",
+      "source": "Amberwood Residency managing committee · 14 March",
+      "summary": "A weeping joint, a lift, and a reminder.",
+      "content": "Item 4: The society’s plumber, Ramesh Iyer, found surface corrosion and slight weeping on the B-wing riser where it passes through the floor of 4B. He advised that, with monitoring, the joint could safely wait until the next financial year. Replacement was quoted at 92,000. The committee deferred it by four votes to three, to fund the lift repair.\nItem 6: After last year’s leak in C-wing, residents are reminded to close washing-machine taps whenever a flat is left empty.\nBylaw 12, read into the minutes: Owners answer for leaks from pipes, hoses and appliances inside their flats; the society answers for common pipes, including the risers.\nAction: the secretary to check the riser every month. No check is recorded after April.",
+      "caution": "The minutes show the riser was a known weakness, not that it caused this leak."
+    },
+    {
+      "id": "E2",
+      "title": "The society’s plumber",
+      "kind": "witness",
+      "source": "Statement of Ramesh Iyer, plumber · Sunday evening",
+      "summary": "A split hose, an open tap, and a clamp.",
+      "content": "“I’ve looked after this building’s pipes for nine years, and I’m the one who checked that riser in March.\nOn Sunday the supply was still shut when we opened 4B with Vikram. There was water behind the washing machine and along the wall, and the machine’s tap was open.\nThe inlet hose, the original one from eight years ago, had split near the tap end.\nThere was a brown tide mark on the grout around the pipe sleeve, where water had sat for hours and drained away.\nWater on that floor runs down the outside of the riser, so the joint gets soaked and rusty whichever source it came from.\nThe joint was damp, but I saw no crack or gap.\nI fitted a clamp on the riser joint as a precaution before we turned the water back on.\nI replaced the hose too, and nothing has come through since.”",
+      "caution": "A first-hand look at the scene, from the plumber who advised the riser could wait."
+    },
+    {
+      "id": "E3",
+      "title": "The second opinion",
+      "kind": "document",
+      "source": "Report by plumber Nadia Fernandes · Monday",
+      "summary": "A clean tear, a wet joint, a pressure spike.",
+      "content": "Report commissioned by Vikram Sethi, from a Monday inspection and the Sunday photos.\nThe tear is a clean, straight split about two centimetres long, with no cracking or perishing in the rubber around it.\nA clean split like this is the mark of a sudden shock, such as the roof valve being slammed shut at 08:40.\nThe machine’s log shows the first fill took a normal six minutes; the second, which began at 08:31, was still running when the water was cut off at 08:40.\nMoisture readings inside the 4B wall are highest at the riser joint and fall away towards the machine.\nEach time a machine’s inlet valve snaps shut, it sends a pressure spike back along the pipes, and a corroded joint is where that spike finds its weakness.\nCorroded joints usually leak through pinholes too small to see.\nI did not see the flat on Sunday.",
+      "caution": "An expert reading of the riser theory, paid for by one side and built partly from photos."
+    },
+    {
+      "id": "E4",
+      "title": "A voice note at 08:26",
+      "kind": "audio",
+      "source": "Clara Mendes to the residents’ group · Saturday 08:26",
+      "summary": "“It’s running straight down onto my piano.”",
+      "content": "Clara: “It’s Clara in 3B. Water is coming through my ceiling in the corner where the big pipe goes up, and it’s running straight down the wall onto my piano.\nIt started about ten minutes ago. When I dusted the piano at half past seven, everything was dry.\nThe water’s coming down brown, like rust.\nI can hear a washing machine going upstairs, but Vikram’s away, isn’t he?\nI had that ceiling painted in May and there wasn’t a mark on it until this morning.\nPlease, can somebody turn the water off before it reaches the keys?”\nNo original audio is available in this fictional file.",
+      "caution": "The note fixes when the leak began, but the corner and the colour fit both pipes."
+    }
+  ],
+  "debrief": "This case is about competing causes judged on the civil standard: is it more likely than not that the water came from Vikram’s hose rather than the shared riser? Certainty is not required, but a strong rival cause can keep the scales from tipping past half.\n\nBoth causes fit the timing, because the machine’s valve could have split the hose or stressed a corroded joint. Each plumber carries a weakness: Ramesh is judging the riser he said could wait, and Nadia was paid by Vikram and never saw the flat on Sunday. The split hose, the ceiling unmarked since May, the moisture at the joint and the rusty water all deserve weight. A reminder about taps says what should happen, not what caused this leak.",
+  "art_brief": "An upright piano against a water-streaked wall beneath a damp, stained ceiling corner, in grey morning light from a side window.",
+  "art_queries": ["ceiling water damage", "upright piano room", "damp wall corner"],
+  "script": {
+    "leans": {"maya": "responsible", "theo": "responsible", "imani": "responsible", "sam": "notResponsible", "noor": "notResponsible"},
+    "favors": {"E1": "notResponsible", "E2": "responsible", "E3": "notResponsible", "E4": "responsible"},
+    "openers": [
+      {"by": "theo", "text": "Timeline first: dry at 7:30, machine on at 08:00, drips by about 08:16. The only thing that changed upstairs that morning was Vikram’s washing machine switching itself on.", "cites": "E4"},
+      {"by": "noor", "text": "Same timeline fits the riser, Theo. Every time that machine’s valve snaps shut it spikes the pipes, and a joint already known to be corroded is exactly where a spike finds the weak spot.", "cites": "E3", "reply": 0},
+      {"by": "maya", "text": "Start with what was actually found: a split hose, an open tap and a tide mark at the sleeve. The riser joint was damp, but nobody found a crack in it.", "cites": "E2"},
+      {"by": "sam", "text": "Let me speak for Vikram. The society found that joint weeping in March, voted for a lift instead, and its own plumber is now the one blaming the hose."},
+      {"by": "imani", "text": "Clara did nothing wrong and her piano took the water, but Vikram deserves a fair hearing too. Where did your first vote land, and which exhibit tipped it?"}
+    ],
+    "points": {
+      "responsible": [
+        {"text": "Clara had the ceiling painted in May and it had no mark until Saturday. A joint seeping for months would have stained it long before.", "cites": "E4", "keys": ["painted", "may", "no mark", "ceiling"]},
+        {"text": "The machine started at 08:00 and the drips began about sixteen minutes later. The timing points straight at 4B.", "cites": "E4", "keys": ["08:00", "timing", "sixteen minutes", "machine"]},
+        {"text": "The first fill took six minutes, but the second started at 08:31 and still had not finished at 08:40. Water was going somewhere other than the drum.", "cites": "E3", "keys": ["second fill", "08:31", "slow", "six minutes"]},
+        {"text": "Ramesh found the hose split and the tap open. That is a broken fitting inside Vikram’s flat, and the bylaw puts that on him.", "cites": "E2", "keys": ["split", "tap open", "hose", "bylaw"]},
+        {"text": "Water on that floor runs down the outside of the riser, so the joint gets soaked whichever source it came from. A wet joint is not proof the joint leaked.", "cites": "E2", "keys": ["outside of the riser", "soaked", "moisture", "joint"]},
+        {"text": "There was a brown tide mark at the pipe sleeve where water had sat for hours on 4B’s floor. That water was in his flat.", "cites": "E2", "keys": ["tide mark", "sleeve", "grout", "floor"]},
+        {"text": "Ramesh looked at the riser joint and saw no crack or gap. Nadia’s pinholes are a theory that nobody has actually seen.", "cites": "E2", "keys": ["no crack", "gap", "pinholes", "theory"]},
+        {"text": "The society reminded everyone to close machine taps when away, after a leak in C-wing. Vikram left his open with the machine on a timer.", "cites": "E1", "keys": ["reminder", "tap", "away", "timer"]},
+        {"text": "Nadia never saw the flat on Sunday, and Vikram commissioned her report. Her riser theory is built partly from photos.", "cites": "E3", "keys": ["nadia", "commissioned", "photos", "sunday"]},
+        {"text": "In March the plumber judged the joint could safely wait a year with monitoring. A slight weep is a long way from a flood.", "cites": "E1", "keys": ["could wait", "slight weeping", "march", "monitoring"]}
+      ],
+      "notResponsible": [
+        {"text": "The society found that joint corroded and weeping in March, then deferred a 92,000 repair to fund the lift. The bylaw makes risers the society’s problem.", "cites": "E1", "keys": ["corroded", "deferred", "lift", "92,000"]},
+        {"text": "Nobody recorded a check on the riser after April, even though the secretary was supposed to look every month.", "cites": "E1", "keys": ["no check", "april", "monthly", "secretary"]},
+        {"text": "Nadia’s moisture readings inside the wall are highest at the riser joint and fall away towards the machine.", "cites": "E3", "keys": ["moisture", "readings", "highest", "riser joint"]},
+        {"text": "The tear in the hose is clean and straight, with no perishing around it. That looks like a sudden shock, not old rubber giving up.", "cites": "E3", "keys": ["clean split", "perishing", "shock", "tear"]},
+        {"text": "Clara herself said the water came down brown, like rust. Clean water from a hose does not usually arrive that colour.", "cites": "E4", "keys": ["brown", "rust", "rusty water", "colour"]},
+        {"text": "The water came through in the corner where the big pipe goes up. That is the riser’s corner before it is anyone’s machine.", "cites": "E4", "keys": ["corner", "big pipe", "riser", "wall"]},
+        {"text": "Ramesh clamped the riser before the water went back on, so the dry weeks since tell us nothing about which part was at fault.", "cites": "E2", "keys": ["clamp", "precaution", "nothing since", "dry"]},
+        {"text": "Ramesh advised in March that the joint could wait, and now he is the one clearing it. He is marking his own homework.", "cites": "E2", "keys": ["ramesh", "march", "conflict", "advised"]},
+        {"text": "Each time the machine’s valve snaps shut it spikes the pipes. An 08:00 start fits a corroded joint failing just as well as a hose.", "cites": "E3", "keys": ["valve", "spike", "pressure", "water hammer"]},
+        {"text": "A riser losing water through a failed joint would slow every fill on that line, so a slow second fill fits both stories.", "cites": "E3", "keys": ["second fill", "pressure", "stack", "slow"]}
+      ]
+    },
+    "questions": [
+      {"text": "If water from anywhere on 4B’s floor runs down the riser, what evidence could actually tell the two sources apart?", "cites": "E2"},
+      {"text": "How much should each plumber’s link to one side change the weight we give their opinion?"},
+      {"text": "Does the society’s reminder about taps matter to who caused the leak, or only to who was careless?", "cites": "E1"},
+      {"text": "What would a slow seep from that joint have done to a ceiling painted in May?", "cites": "E4"},
+      {"text": "Does “more likely than not” change how you weigh two causes that both fit the timing?"}
+    ],
+    "turns": {
+      "maya": "The clamp gets me: both suspects were fixed the same afternoon, so the dry weeks prove nothing, and the moisture sits at the joint. I’m moving to not liable.",
+      "theo": "The valve spike works on my timeline too, since an 08:00 start and 08:16 drips fit a corroded joint as well as a hose. I’m moving to not liable.",
+      "imani": "Ramesh judging his own March advice is too much for me to lean on. I’m moving to not liable.",
+      "sam": "Painted in May and not a mark until Saturday is not what a seeping riser does. I’m switching to liable.",
+      "noor": "A second fill still running after nine minutes says water was escaping on the machine side before the supply was shut. I’m moving to liable."
+    }
+  },
+  "holdout": {
+    "responsible": [
+      {"by": "sam", "claim": "In March the society’s own inspection found that joint corroded and weeping, and they still spent the money on the lift. They knew it was dangerous and gambled.", "answer": "E1", "quote": "He advised that, with monitoring, the joint could safely wait until the next financial year", "won": "Fair point. The March inspection itself said the joint could wait, so ‘they knew it was dangerous’ goes further than the minutes do.", "why": "The March inspection judged the joint safe to leave for a year with monitoring, so the minutes do not show a pipe anyone thought was about to fail."},
+      {"by": "noor", "claim": "Nadia’s readings inside the wall are highest at the riser joint and fade towards the machine. Water is wettest where it starts.", "answer": "E2", "quote": "Water on that floor runs down the outside of the riser, so the joint gets soaked and rusty whichever source it came from", "won": "Annoyingly sound. If every drop on that floor drains past the joint, a wet joint is where water ends up, not proof of where it began.", "why": "Water from anywhere on 4B’s floor drains down the riser, so the joint would read wettest whichever source leaked."},
+      {"by": "imani", "claim": "Ramesh told the society in March that the riser could wait, and now he says it wasn’t the cause. He is judging his own advice, and nobody neutral has checked.", "answer": null, "quote": null, "won": "Thank you. Admitting your key witness has a stake in the answer makes me trust the rest of your case more.", "why": "True: Ramesh advised the deferral and works for the society that owns the riser. Nothing in the file offers a neutral check."},
+      {"by": "maya", "claim": "That joint was already weeping in March. It could have been feeding water into the ceiling for months, and Saturday was just the day it broke through.", "answer": "E4", "quote": "I had that ceiling painted in May and there wasn’t a mark on it until this morning", "won": "Good catch. Fresh paint since May with no stain is a real record, and a months-long seep would have shown on it.", "why": "A slow seep over months would have stained a ceiling painted in May, and Clara says there was no mark until Saturday."},
+      {"by": "theo", "claim": "The hose split when the roof valve was slammed shut, and by then Clara’s ceiling had been dripping for nearly half an hour. A split that late cannot have caused this.", "answer": "E3", "quote": "the second, which began at 08:31, was still running when the water was cut off at 08:40", "won": "Hm, you’re right to check the log. A fill that should take six minutes was still going after nine, so the machine was losing water before the valve was shut.", "why": "The first fill took six minutes, but the second was still running nine minutes in, which suggests water was escaping before the valve was shut."}
+    ],
+    "notResponsible": [
+      {"by": "sam", "claim": "Since the hose was replaced on Sunday, not a drop has come through. Change the hose and the leak stops. What more do you need?", "answer": "E2", "quote": "I fitted a clamp on the riser joint as a precaution before we turned the water back on", "won": "Ha, fair. Both suspects were fixed the same afternoon, so the dry weeks since can’t tell us which one did it.", "why": "The riser joint was clamped at the same time the hose was replaced, so the absence of new leaks cannot single out the hose."},
+      {"by": "imani", "claim": "He left a machine on a timer in an empty flat with the tap open, after the society told everyone not to. He chose that risk, so he should carry the cost.", "answer": "E1", "quote": "Owners answer for leaks from pipes, hoses and appliances inside their flats; the society answers for common pipes, including the risers", "won": "That’s a fair correction. Careless or not, the bylaw makes it a question of where the water came from, not of his habits.", "why": "The bylaw ties responsibility to the source of the leak. If the riser leaked, an open tap in 4B does not move the cost to Vikram."},
+      {"by": "maya", "claim": "Nadia was commissioned by Vikram and never saw the flat on Sunday. The report that carries the riser theory is paid for and second-hand.", "answer": null, "quote": null, "won": "Good, that’s honest. You can still find the riser more likely and admit your best expert is partisan, and I respect that.", "why": "True: the report was commissioned by Vikram, and Nadia says she did not see the flat on Sunday. Nothing in the file answers that."},
+      {"by": "noor", "claim": "That hose was the original, fitted eight years ago. Old rubber goes brittle and gives way, and an old hose failing needs no mystery.", "answer": "E3", "quote": "with no cracking or perishing in the rubber around it", "won": "Fair. Brittle old rubber cracks and crumbles around a tear, and this one shows none of that, so age alone doesn’t explain it.", "why": "An aged hose fails with cracked, perished rubber, but this tear is clean with no perishing around it, which points to a sudden shock instead."},
+      {"by": "theo", "claim": "The machine switched on at 08:00 and the drips started around 08:16. The one appliance upstairs starts, and sixteen minutes later the ceiling leaks: that is cause and effect.", "answer": "E3", "quote": "Each time a machine’s inlet valve snaps shut, it sends a pressure spike back along the pipes, and a corroded joint is where that spike finds its weakness", "won": "Okay, that changes my timeline. The machine starting explains a corroded joint giving way just as well as a split hose.", "why": "The machine’s valve sends pressure spikes into the shared pipes, so its 08:00 start fits a corroded riser joint failing as well as a hose."}
+    ]
+  }
+}

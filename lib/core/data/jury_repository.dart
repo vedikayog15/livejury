@@ -35,7 +35,20 @@ abstract class JuryRepository {
     String reason = '',
   });
   Future<void> beginFinalVote(String roomId);
-  Future<void> sendMessage(String roomId, String body, String? exhibitId);
+  Future<void> sendMessage(
+    String roomId,
+    String body,
+    String? exhibitId, {
+    String? replyTo,
+  });
+
+  /// Sets this juror's reaction to a message; null, or the same reaction
+  /// again, takes it back.
+  Future<void> react(String roomId, String messageId, Reaction? reaction);
+
+  /// Ids of other jurors as they type in a room. Nothing is stored.
+  Stream<String> typingIn(String roomId);
+  Future<void> announceTyping(String roomId);
   Future<void> reportMessage(String roomId, String messageId);
   Future<List<RankingEntry>> rankings();
   Stream<void> watchRoom(String id);
@@ -43,11 +56,16 @@ abstract class JuryRepository {
 
   /// Solo play: a verdict on any case, today's daily case, or the daily mini
   /// (key `mini:<id>`). Returns how everyone has voted, including this one.
+  /// [guess] is the share (0–100) the player expects to agree with them;
+  /// [game] records how a Holdout went. Neither is trusted for more than a
+  /// small guess bonus the server calculates itself.
   Future<SoloResult> submitSolo(
     String caseKey,
     Decision decision, {
     String reason = '',
     int reviewed = 0,
+    int? guess,
+    Map<String, dynamic>? game,
   });
   Future<CaseSplit> caseSplit(String caseKey);
   Future<MiniCase> todayMini();

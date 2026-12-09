@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../core/data/case_plays.dart';
 import '../core/models/models.dart';
 import '../core/state/jury_controller.dart';
 import '../design/theme/jury_theme.dart';
@@ -22,6 +23,7 @@ import '../features/leaderboard/leaderboard_screen.dart';
 import '../features/admin/admin_screen.dart';
 import '../features/cases/cases_screen.dart';
 import '../features/progress/streak_screen.dart';
+import '../features/solo/holdout_screen.dart';
 import '../features/solo/solo_screens.dart';
 
 class JuryApp extends StatelessWidget {
@@ -88,10 +90,15 @@ class JuryApp extends StatelessWidget {
             '/notifications' => const NotificationsScreen(),
             '/leaderboard' => const LeaderboardScreen(),
             '/admin' => const AdminScreen(),
-            '/solo' =>
-              settings.arguments is CaseFile
-                  ? SoloCaseScreen(file: settings.arguments! as CaseFile)
-                  : const HomeScreen(),
+            // A case with a Holdout is played as the game; older cases keep
+            // the classic read-and-decide form.
+            '/solo' => switch (settings.arguments) {
+              final CaseFile file => switch (holdoutFor(file)) {
+                final holdout? => HoldoutScreen(file: file, holdout: holdout),
+                null => SoloCaseScreen(file: file),
+              },
+              _ => const HomeScreen(),
+            },
             '/mini' => const MiniCaseScreen(),
             '/solo-result' =>
               settings.arguments is SoloResultArgs

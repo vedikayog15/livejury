@@ -2,7 +2,9 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../conversation/room_talk.dart';
 import '../models/models.dart';
+import '../models/play.dart';
 import 'demo_cases.dart';
 import 'mini_cases.dart';
 import '../models/progress.dart';
@@ -12,9 +14,13 @@ class DemoRepository implements JuryRepository {
   DemoRepository({
     this.preferences,
     this.latency = const Duration(milliseconds: 350),
-  });
+    Random? random,
+  }) : _random = random ?? Random.secure();
   final SharedPreferences? preferences;
   final Duration latency;
+
+  /// Draws room codes. Tests pass a seeded one so screens repeat exactly.
+  final Random _random;
   PlayerData? _player;
   final _events = StreamController<void>.broadcast();
   static const storageKey = 'sixth_seat_demo_v1';
@@ -112,8 +118,7 @@ class DemoRepository implements JuryRepository {
 
   String _code() {
     const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-    final random = Random.secure();
-    return List.generate(6, (_) => chars[random.nextInt(chars.length)]).join();
+    return List.generate(6, (_) => chars[_random.nextInt(chars.length)]).join();
   }
 
   JuryRound _room(String id) {
@@ -129,15 +134,8 @@ class DemoRepository implements JuryRepository {
   Future<void> addSimulatedJuror(String id) async {
     final r = _room(id);
     if (r.stage != RoundStage.waiting || r.jurors.length >= 6) return;
-    const names = [
-      'Maya Reed',
-      'Theo Brooks',
-      'Imani Gray',
-      'Sam Rivera',
-      'Noor Patel',
-    ];
     final i = r.jurors.length - 1;
-    r.jurors.add(Juror('sim-$i', names[i], isDemo: true));
+    r.jurors.add(Juror('sim-$i', personas[i].name, isDemo: true));
     await _save();
   }
 
@@ -201,6 +199,8 @@ class DemoRepository implements JuryRepository {
       }
       r.initial = decision;
       r.stage = RoundStage.deliberation;
+      // The jurors' own opening exchange follows, posted one by one as they
+      // type it (see JuryController).
       r.messages = [
         RoomMessage(
           id: 'intro',
@@ -209,21 +209,6 @@ class DemoRepository implements JuryRepository {
           body:
               'Your first impressions are sealed. Discuss the evidence, not the person.',
           system: true,
-        ),
-        RoomMessage(
-          id: 'sim-message-1',
-          senderId: 'sim-0',
-          name: 'Maya Reed',
-          body:
-              'I keep coming back to the distinction between what this exhibit records and what we assume it means.',
-          exhibitId: 'E1',
-        ),
-        RoomMessage(
-          id: 'sim-message-2',
-          senderId: 'sim-1',
-          name: 'Theo Brooks',
-          body:
-              'Agreed. What is the strongest alternative explanation for the sequence of events?',
         ),
       ];
     } else {
@@ -237,8 +222,12 @@ class DemoRepository implements JuryRepository {
       }
       r.finalDecision = decision;
       r.reason = reason.trim();
-      r.finalCount = 6;
-      r.responsibleCount = 2 + (decision == Decision.responsible ? 1 : 0);
+      // The simulated jurors vote where the discussion left them.
+      final sims = RoomTalk(c, r).votes().values;
+      r.finalCount = sims.length + 1;
+      r.responsibleCount =
+          sims.where((d) => d == Decision.responsible).length +
+          (decision == Decision.responsible ? 1 : 0);
       r.stage = RoundStage.complete;
       if (!_player!.history.any((h) => h.roomId == r.id)) {
         final citations = r.messages
@@ -251,10 +240,10 @@ class DemoRepository implements JuryRepository {
             roomId: r.id,
             caseId: c.id,
             title: c.title,
-            outcome: r.responsibleCount == 3
+            outcome: r.responsibleCount! * 2 == r.finalCount
                 ? 'Hung jury'
                 : c.label(
-                    r.responsibleCount! > 3
+                    r.responsibleCount! * 2 > r.finalCount
                         ? Decision.responsible
                         : Decision.notResponsible,
                   ),
@@ -296,8 +285,9 @@ class DemoRepository implements JuryRepository {
   Future<void> sendMessage(
     String roomId,
     String body,
-    String? exhibitId,
-  ) async {
+    String? exhibitId, {
+    String? replyTo,
+  }) async {
     final r = _room(roomId);
     if (r.stage != RoundStage.deliberation) {
       throw const JuryException('Discussion is closed for this round.');
@@ -319,26 +309,64 @@ class DemoRepository implements JuryRepository {
         name: _player!.name,
         body: body.trim(),
         exhibitId: exhibitId,
+        replyTo: r.messages.any((m) => m.id == replyTo) ? replyTo : null,
       ),
     );
     await _save();
   }
 
-  Future<void> addReply(String roomId) async {
+  /// Posts what a simulated juror says, with the reaction they leave on the
+  /// message they answer.
+  Future<void> postSimMessage(String roomId, Beat beat) async {
     final r = _room(roomId);
-    if (r.stage != RoundStage.deliberation) return;
+    if (r.stage != RoundStage.deliberation ||
+        r.messages.any((m) => m.id == beat.id)) {
+      return;
+    }
+    final juror = r.jurors.where((j) => j.id == beat.jurorId).firstOrNull;
+    if (juror == null) return;
     r.messages.add(
       RoomMessage(
-        id: 'reply-${DateTime.now().microsecondsSinceEpoch}',
-        senderId: 'sim-3',
-        name: 'Sam Rivera',
-        body:
-            'That is a useful distinction. Does your explanation also account for the limitation noted in the witness statement?',
-        exhibitId: 'E2',
+        id: beat.id,
+        senderId: juror.id,
+        name: juror.name,
+        body: beat.text,
+        exhibitId: beat.cites,
+        replyTo: beat.replyTo,
+        note: beat.note,
       ),
     );
+    final target = r.messages.where((m) => m.id == beat.replyTo).firstOrNull;
+    if (beat.reaction != null && target != null) {
+      target.reactions[beat.reaction!] =
+          (target.reactions[beat.reaction!] ?? 0) + 1;
+    }
     await _save();
   }
+
+  @override
+  Future<void> react(
+    String roomId,
+    String messageId,
+    Reaction? reaction,
+  ) async {
+    final r = _room(roomId);
+    final m = r.messages.where((m) => m.id == messageId).firstOrNull;
+    if (m == null || m.system) return;
+    final old = m.mine;
+    if (old != null) {
+      final left = (m.reactions[old] ?? 1) - 1;
+      left > 0 ? m.reactions[old] = left : m.reactions.remove(old);
+    }
+    m.mine = reaction == old ? null : reaction;
+    if (m.mine != null) m.reactions[m.mine!] = (m.reactions[m.mine!] ?? 0) + 1;
+    await _save();
+  }
+
+  @override
+  Stream<String> typingIn(String roomId) => const Stream<String>.empty();
+  @override
+  Future<void> announceTyping(String roomId) async {}
 
   @override
   Future<void> reportMessage(String roomId, String messageId) async {
@@ -373,6 +401,8 @@ class DemoRepository implements JuryRepository {
     Decision decision, {
     String reason = '',
     int reviewed = 0,
+    int? guess,
+    Map<String, dynamic>? game,
   }) async {
     await _pause();
     final p = _player!;
@@ -410,7 +440,12 @@ class DemoRepository implements JuryRepository {
               .inDays;
     final daily = age != null && age >= 0 && age < 7;
     final mode = mini ? 'mini' : (daily ? 'daily' : 'solo');
-    final points = mini ? 15 : 20 + reviewed.clamp(0, 4) * 5 + (daily ? 15 : 0);
+    final reading = guess == null
+        ? null
+        : GuessResult.score(guess, split, decision);
+    final points =
+        (mini ? 15 : 20 + reviewed.clamp(0, 4) * 5 + (daily ? 15 : 0)) +
+        (reading?.bonus ?? 0);
     p.history.insert(
       0,
       CaseRecord(
@@ -425,14 +460,24 @@ class DemoRepository implements JuryRepository {
         reviewed: mini ? 0 : reviewed.clamp(0, 4),
         citations: 0,
         date: DateTime.now(),
-        changedMind: false,
+        // A Holdout records the call the player defended; ending on the other
+        // verdict counts as a change of mind.
+        changedMind:
+            game?['first'] is String && game!['first'] != decision.name,
         vote: decision,
         minority: split.isMinority(decision),
         mode: mode,
+        guess: reading,
+        game: game,
       ),
     );
     await savePlayer(p);
-    return SoloResult(split: split, points: points, vote: decision);
+    return SoloResult(
+      split: split,
+      points: points,
+      vote: decision,
+      guess: reading,
+    );
   }
 
   @override

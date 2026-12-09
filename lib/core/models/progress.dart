@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'models.dart';
+import 'play.dart';
 
 /// Experience tiers. Points are earned by playing carefully, never by agreeing,
 /// so a tier reflects time spent thinking at the table.
@@ -122,6 +123,13 @@ List<JuryBadge> badgesFor(PlayerData p, [DateTime? now]) {
       1,
     ),
     JuryBadge(
+      'Persuader',
+      Icons.record_voice_over_outlined,
+      'Win over all five jurors in a Holdout.',
+      h.any((r) => (HoldoutScore.fromJson(r.game)?.stars ?? 0) == 3),
+      1,
+    ),
+    JuryBadge(
       'Regular at the table',
       Icons.chair_alt_outlined,
       'Complete five cases with a jury.',
@@ -147,6 +155,13 @@ List<JuryBadge> badgesFor(PlayerData p, [DateTime? now]) {
       Icons.bolt_rounded,
       'Answer five daily mini cases.',
       count((r) => r.mode == 'mini') >= 5,
+      3,
+    ),
+    JuryBadge(
+      'Mind reader',
+      Icons.insights_outlined,
+      'Guess how a case split to within five points.',
+      h.any((r) => r.guess != null && r.guess!.scored && r.guess!.off <= 5),
       3,
     ),
     JuryBadge(

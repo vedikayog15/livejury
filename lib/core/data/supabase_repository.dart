@@ -190,11 +190,79 @@ class SupabaseRepository implements JuryRepository {
   Future<void> sendMessage(
     String roomId,
     String body,
-    String? exhibitId,
-  ) async => await client.rpc(
-    'jury_send_message',
-    params: {'p_room': roomId, 'p_body': body, 'p_exhibit': exhibitId},
-  );
+    String? exhibitId, {
+    String? replyTo,
+  }) async {
+    final params = {'p_room': roomId, 'p_body': body, 'p_exhibit': exhibitId};
+    await _withFallback(
+      () => client.rpc(
+        'jury_send_message',
+        params: {...params, 'p_reply': ?replyTo},
+      ),
+      () => client.rpc('jury_send_message', params: params),
+    );
+  }
+
+  @override
+  Future<void> react(String roomId, String messageId, Reaction? reaction) =>
+      _withFallback(
+        () => client.rpc(
+          'jury_react',
+          params: {
+            'p_room': roomId,
+            'p_message': messageId,
+            'p_kind': reaction?.name,
+          },
+        ),
+        () async => throw const JuryException(
+          'Reactions arrive with the next server update.',
+        ),
+      );
+
+  /// Typing is a broadcast between the jurors' devices: nothing is stored,
+  /// and only the sender's id travels.
+  final Map<String, RealtimeChannel> _typing = {};
+  final Map<String, StreamController<String>> _typers = {};
+  RealtimeChannel _typingChannel(String roomId) => _typing[roomId] ??= () {
+    final channel = client.channel('jury-typing-$roomId');
+    channel
+        .onBroadcast(
+          event: 'typing',
+          callback: (payload) {
+            final id = payload['id'];
+            final out = _typers[roomId];
+            if (id is String && out != null && !out.isClosed) out.add(id);
+          },
+        )
+        .subscribe();
+    _channels.add(channel);
+    return channel;
+  }();
+  @override
+  Stream<String> typingIn(String roomId) {
+    final out = _typers[roomId] ??= StreamController<String>.broadcast(
+      onCancel: () async {
+        _typers.remove(roomId)?.close();
+        final channel = _typing.remove(roomId);
+        if (channel != null) {
+          _channels.remove(channel);
+          await client.removeChannel(channel);
+        }
+      },
+    );
+    _typingChannel(roomId);
+    return out.stream;
+  }
+
+  @override
+  Future<void> announceTyping(String roomId) async {
+    final id = currentUserId;
+    if (id == null) return;
+    await _typingChannel(
+      roomId,
+    ).sendBroadcastMessage(event: 'typing', payload: {'id': id});
+  }
+
   @override
   Future<void> reportMessage(String roomId, String messageId) async =>
       await client.rpc(
@@ -251,16 +319,23 @@ class SupabaseRepository implements JuryRepository {
     Decision decision, {
     String reason = '',
     int reviewed = 0,
+    int? guess,
+    Map<String, dynamic>? game,
   }) async {
+    final params = {
+      'p_case': caseKey,
+      'p_choice': decision.name,
+      'p_reason': reason,
+      'p_reviewed': reviewed,
+    };
     final r = Map<String, dynamic>.from(
-      await client.rpc(
-        'jury_solo_verdict',
-        params: {
-          'p_case': caseKey,
-          'p_choice': decision.name,
-          'p_reason': reason,
-          'p_reviewed': reviewed,
-        },
+      await _withFallback(
+        () => client.rpc(
+          'jury_solo_verdict',
+          params: {...params, 'p_guess': ?guess, 'p_game': ?game},
+        ),
+        // A server without the guess update still takes the verdict.
+        () => client.rpc('jury_solo_verdict', params: params),
       ),
     );
     return SoloResult(
@@ -268,7 +343,24 @@ class SupabaseRepository implements JuryRepository {
       points: (r['points'] as num).toInt(),
       vote: Decision.values.byName(r['vote']),
       alreadyGiven: r['already'] == true,
+      guess: r['guess'] is Map
+          ? GuessResult.fromJson(Map<String, dynamic>.from(r['guess']))
+          : null,
     );
+  }
+
+  /// Runs [call], and [legacy] instead when the server does not have the
+  /// newer signature yet (PostgREST reports an unknown function as PGRST202).
+  Future<dynamic> _withFallback(
+    Future<dynamic> Function() call,
+    Future<dynamic> Function() legacy,
+  ) async {
+    try {
+      return await call();
+    } on PostgrestException catch (e) {
+      if (e.code == 'PGRST202') return legacy();
+      rethrow;
+    }
   }
 
   @override
