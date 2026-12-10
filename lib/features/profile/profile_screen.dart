@@ -365,7 +365,7 @@ class ProfileScreen extends StatelessWidget {
           title: Text('The Jury Room', style: JType.display(28)),
           content: const SingleChildScrollView(
             child: Text(
-              'Version 1.1.0\n\nA social deliberation game for curious minds. Every case, character, document, and statement is fictional.\n\nYour score reflects participation and evidence review, not legal expertise.\n\nDemo data is stored on this device. Connected accounts store profile and game records in the configured Supabase project. Ballots are account-linked and visible only to their owner; other jurors see only the final aggregate.\n\nRespect other jurors. Challenge ideas, avoid personal data, and use mute or report when needed.',
+              'Version 1.0.1\n\nA social deliberation game for curious minds. Every case, character, document, and statement is fictional.\n\nYour score reflects participation and evidence review, not legal expertise.\n\nDemo data is stored on this device. Connected accounts store profile and game records in the configured Supabase project. Ballots are account-linked and visible only to their owner; other jurors see only the final aggregate.\n\nRespect other jurors. Challenge ideas, avoid personal data, and use mute or report when needed.',
             ),
           ),
           actions: [
@@ -430,7 +430,7 @@ class ProfileScreen extends StatelessWidget {
     const SizedBox(height: 20),
     const Center(
       child: Text(
-        'LIVE JURY · 1.1.0',
+        'LIVE JURY · 1.0.1',
         style: TextStyle(
           fontSize: 10,
           color: JColors.muted,

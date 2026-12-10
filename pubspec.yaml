@@ -1,7 +1,7 @@
 name: live_jury_room
 description: Every perspective. One room. An original social deliberation experience.
 publish_to: none
-version: 1.0.0+1
+version: 1.2.1+5
 environment:
   sdk: ^3.12.2
 dependencies:

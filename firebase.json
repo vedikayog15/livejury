@@ -14,7 +14,11 @@
         ]
       },
       {
-        "source": "/@(index.html|flutter_bootstrap.js|flutter_service_worker.js|version.json|manifest.json|site-config.js)",
+        "source": "/@(index.html|flutter_bootstrap.js|flutter_service_worker.js|main.dart.js|version.json|manifest.json|site-config.js)",
+        "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+      },
+      {
+        "source": "/assets/@(AssetManifest.bin|AssetManifest.bin.json|AssetManifest.json|FontManifest.json|NOTICES)",
         "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
       }
     ]
