@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import '../../core/models/models.dart';
+import '../../core/models/progress.dart';
 import '../../core/state/jury_controller.dart';
 import '../../design/tokens.dart';
 import '../../design/widgets/jury_widgets.dart';
+import '../../design/widgets/verdict_card.dart';
 import '../../design/widgets/verdict_reveal.dart';
 
 class ResultScreen extends StatelessWidget {
@@ -221,11 +223,17 @@ class ResultScreen extends StatelessWidget {
         ],
       ),
     ),
+    if (record != null && (record.swayed > 0 || record.nods > 0)) ...[
+      const SizedBox(height: 14),
+      _Persuasion(swayed: record.swayed, nods: record.nods),
+    ],
     const SizedBox(height: 14),
     Wrap(
       spacing: 8,
       runSpacing: 8,
       children: [
+        if ((record?.swayed ?? 0) > 0)
+          const StatusTag('SWAYED THE ROOM', icon: Icons.forum_outlined),
         if (r.reviewed.length == c.evidence.length)
           const StatusTag('CLOSE READER', icon: Icons.auto_stories_outlined),
         if ((record?.citations ?? 0) > 0)
@@ -236,7 +244,10 @@ class ResultScreen extends StatelessWidget {
     ),
     const SizedBox(height: 14),
     const Text(
-      '60 participation points + 10 per reviewed exhibit + 20 for citing evidence. Agreement with the majority earns no extra points.',
+      '60 participation points + 10 per reviewed exhibit + 20 for citing '
+      'evidence + 15 for each juror you bring round (up to 3) + 2 for each '
+      'agree or good point on your messages (up to 5). Agreement with the '
+      'majority earns no extra points.',
       style: TextStyle(color: JColors.muted, fontSize: 12, height: 1.7),
     ),
   ];
@@ -265,6 +276,15 @@ class ResultScreen extends StatelessWidget {
   );
 
   List<Widget> _journal(BuildContext context, JuryController s) => [
+    if (s.room?.finalDecision != null && s.room?.responsibleCount != null) ...[
+      OutlinedButton.icon(
+        key: const Key('share-room-verdict'),
+        onPressed: () => _share(context, s),
+        icon: const Icon(Icons.ios_share_rounded, size: 18),
+        label: const Text('Share your verdict'),
+      ),
+      const SizedBox(height: 10),
+    ],
     OutlinedButton(
       onPressed: () => go(context, '/history'),
       child: const Row(
@@ -284,6 +304,89 @@ class ResultScreen extends StatelessWidget {
       ),
     ],
   ];
+}
+
+void _share(BuildContext context, JuryController s) {
+  final r = s.room!, c = s.currentCase;
+  final yes = r.responsibleCount!;
+  final split = CaseSplit(
+    responsible: yes,
+    notResponsible: r.jurors.length - yes,
+  );
+  final record = s.player!.history.where((h) => h.roomId == r.id).firstOrNull;
+  shareVerdict(
+    context,
+    data: VerdictCardData(
+      title: c.title,
+      category: c.category,
+      vote: r.finalDecision!,
+      split: split,
+      kind: 'Live jury',
+      streak: s.streak.current,
+      swayed: record?.swayed ?? 0,
+    ),
+    text: shareText(
+      title: c.title,
+      vote: r.finalDecision!,
+      split: split,
+      category: c.category,
+      streak: s.streak.current,
+    ),
+  );
+}
+
+/// Who this juror moved: counts only, never names, so ballots stay private.
+class _Persuasion extends StatelessWidget {
+  const _Persuasion({required this.swayed, required this.nods});
+  final int swayed, nods;
+  @override
+  Widget build(BuildContext context) => Panel(
+    key: const Key('persuasion'),
+    color: JColors.ink,
+    child: Row(
+      children: [
+        const DepthIcon(
+          Icons.record_voice_over_outlined,
+          tone: DepthTone.apricot,
+          size: 48,
+        ),
+        const SizedBox(width: 16),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                swayed == 0
+                    ? 'Your points landed.'
+                    : swayed == 1
+                    ? 'You brought a juror round.'
+                    : 'You brought $swayed jurors round.',
+                style: JType.display(21, JColors.surface),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                [
+                  if (swayed > 0)
+                    'They started on the other side, engaged with your '
+                        'arguments, and ended on yours.',
+                  if (nods == 1)
+                    'A juror marked one of your messages agree or good point.',
+                  if (nods > 1)
+                    'Jurors marked your messages agree or good point $nods '
+                        'times.',
+                ].join(' '),
+                style: const TextStyle(
+                  color: JColors.onDarkMuted,
+                  fontSize: 12,
+                  height: 1.6,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    ),
+  );
 }
 
 /// Beyond this room: how every juror who has decided this case voted.

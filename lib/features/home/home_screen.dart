@@ -8,6 +8,7 @@ import '../../design/tokens.dart';
 import '../../design/widgets/chamber_art.dart';
 import '../../design/widgets/ambient_backdrop.dart';
 import '../../design/widgets/jury_widgets.dart';
+import '../solo/solo_screens.dart' show arrivalDay;
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -22,7 +23,13 @@ class _HomeScreenState extends State<HomeScreen> {
   void initState() {
     super.initState();
     _lifecycle = AppLifecycleListener(onResume: _refreshCases);
-    WidgetsBinding.instance.addPostFrameCallback((_) => _refreshCases());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _refreshCases();
+      // Opened from a friend's challenge link: answer it first.
+      if (mounted && JuryScope.of(context).pendingChallenge != null) {
+        go(context, '/challenge');
+      }
+    });
   }
 
   void _refreshCases() {
@@ -236,11 +243,44 @@ class _HomeScreenState extends State<HomeScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          streak.current == 0
-                              ? 'Start a streak today'
-                              : '${streak.current}-day streak',
-                          style: JType.display(20),
+                        Row(
+                          children: [
+                            Flexible(
+                              child: Text(
+                                streak.current == 0
+                                    ? 'Start a streak today'
+                                    : '${streak.current}-day streak',
+                                style: JType.display(20),
+                              ),
+                            ),
+                            if (streak.freezes > 0) ...[
+                              const SizedBox(width: 10),
+                              Tooltip(
+                                message:
+                                    '${streak.freezes} streak '
+                                    '${streak.freezes == 1 ? 'freeze' : 'freezes'} ready',
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    const Icon(
+                                      Icons.ac_unit_rounded,
+                                      size: 15,
+                                      color: JColors.brand,
+                                    ),
+                                    const SizedBox(width: 2),
+                                    Text(
+                                      '${streak.freezes}',
+                                      style: const TextStyle(
+                                        fontWeight: FontWeight.w800,
+                                        fontSize: 13,
+                                        color: JColors.brand,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ],
                         ),
                         const SizedBox(height: 10),
                         // Seven days need ~200px; shrink rather than
@@ -254,6 +294,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                 _DayDot(
                                   day: today.subtract(Duration(days: i)),
                                   done: days.contains(
+                                    today.subtract(Duration(days: i)),
+                                  ),
+                                  frozen: streak.frozen.contains(
                                     today.subtract(Duration(days: i)),
                                   ),
                                   isToday: i == 0,
@@ -472,6 +515,16 @@ class _HomeScreenState extends State<HomeScreen> {
                     _Meta(Icons.balance_outlined, featured.category),
                     const _Meta(Icons.group_outlined, 'Group play'),
                     _Meta(Icons.schedule_rounded, '${featured.minutes} min'),
+                    if (!featured.isComplete(indiaToday()))
+                      _Meta(
+                        Icons.lock_clock_outlined,
+                        'New exhibit ${arrivalDay(featured.completeOn!)}',
+                      )
+                    else if (canRevisit(s.soloRecordFor(featured.id), featured))
+                      const _Meta(
+                        Icons.find_in_page_outlined,
+                        'New evidence is in',
+                      ),
                   ],
                 ),
                 const SizedBox(height: 20),
@@ -848,9 +901,17 @@ class CaseRow extends StatelessWidget {
 }
 
 class _DayDot extends StatelessWidget {
-  const _DayDot({required this.day, required this.done, required this.isToday});
+  const _DayDot({
+    required this.day,
+    required this.done,
+    required this.isToday,
+    this.frozen = false,
+  });
   final DateTime day;
   final bool done, isToday;
+
+  /// A missed day that a streak freeze covered.
+  final bool frozen;
   @override
   Widget build(BuildContext context) => Column(
     children: [
@@ -859,11 +920,17 @@ class _DayDot extends StatelessWidget {
         height: 22,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: done ? JColors.brand : JColors.secondary,
+          color: done
+              ? JColors.brand
+              : frozen
+              ? JColors.blue
+              : JColors.secondary,
           border: isToday ? Border.all(color: JColors.accent, width: 2) : null,
         ),
         child: done
             ? const Icon(Icons.check_rounded, size: 13, color: JColors.surface)
+            : frozen
+            ? const Icon(Icons.ac_unit_rounded, size: 12, color: JColors.ink)
             : null,
       ),
       const SizedBox(height: 3),

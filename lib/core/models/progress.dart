@@ -45,38 +45,81 @@ DateTime indiaDay(DateTime instant) {
 
 DateTime indiaToday([DateTime? now]) => indiaDay(now ?? DateTime.now());
 
-/// Days on which the juror gave at least one verdict.
+/// Days on which the juror gave a verdict, or took a second look at one.
 Set<DateTime> playedDays(List<CaseRecord> history) => {
-  for (final r in history) indiaDay(r.date),
+  for (final r in history) ...[
+    indiaDay(r.date),
+    if (r.revisit != null) indiaDay(r.revisit!.date),
+  ],
 };
 
+/// Every [freezeEvery] days in a row earns a freeze, up to [maxFreezes] held.
+/// A freeze covers one missed day on its own, so a streak survives it.
+const freezeEvery = 7, maxFreezes = 2;
+
 class Streak {
-  const Streak(this.current, this.longest, this.playedToday);
+  const Streak(
+    this.current,
+    this.longest,
+    this.playedToday, {
+    this.freezes = 0,
+    this.frozen = const {},
+  });
   final int current, longest;
   final bool playedToday;
+
+  /// Freezes held now, ready for the next missed day.
+  final int freezes;
+
+  /// Missed days a freeze covered.
+  final Set<DateTime> frozen;
+
+  /// Played days in a row still needed for the next freeze, or null when
+  /// already holding the most.
+  int? get toNextFreeze =>
+      freezes >= maxFreezes ? null : freezeEvery - current % freezeEvery;
 }
 
-/// The current streak counts back from today, or from yesterday when today
-/// is not played yet, so a streak survives until the day is actually over.
+/// Walks every day from the first verdict. A played day extends the run and
+/// may earn a freeze; a missed day spends one if any is held, or ends the
+/// run. Today only counts once played, so a streak survives until the day is
+/// actually over. Freezes are worked out from history alone, so every device
+/// agrees and nothing needs storing.
 Streak streakFor(List<CaseRecord> history, [DateTime? now]) {
   final days = playedDays(history);
   final today = indiaToday(now);
   final playedToday = days.contains(today);
-  var cursor = playedToday ? today : today.subtract(const Duration(days: 1));
-  var current = 0;
-  while (days.contains(cursor)) {
-    current++;
-    cursor = cursor.subtract(const Duration(days: 1));
+  if (days.isEmpty) return const Streak(0, 0, false);
+  final end = playedToday ? today : today.subtract(const Duration(days: 1));
+  var cursor = days.reduce((a, b) => a.isBefore(b) ? a : b);
+  var run = 0, longest = 0, freezes = 0;
+  final frozen = <DateTime>{};
+  while (!cursor.isAfter(end)) {
+    if (days.contains(cursor)) {
+      run++;
+      if (run % freezeEvery == 0 && freezes < maxFreezes) freezes++;
+      if (run > longest) longest = run;
+    } else if (run > 0 && freezes > 0) {
+      freezes--;
+      frozen.add(cursor);
+    } else {
+      run = 0;
+    }
+    cursor = cursor.add(const Duration(days: 1));
   }
-  final sorted = days.toList()..sort();
-  var longest = 0, run = 0;
-  DateTime? previous;
-  for (final d in sorted) {
-    run = previous != null && d.difference(previous).inDays == 1 ? run + 1 : 1;
-    if (run > longest) longest = run;
-    previous = d;
-  }
-  return Streak(current, longest, playedToday);
+  return Streak(run, longest, playedToday, freezes: freezes, frozen: frozen);
+}
+
+/// Whether a solo verdict can be revisited now: a weekly case whose late
+/// evidence arrived after the verdict, within the case's week, once.
+bool canRevisit(CaseRecord? r, CaseFile? c, [DateTime? now]) {
+  if (r == null || c == null || r.isRoom || r.revisit != null) return false;
+  final complete = c.completeOn, release = c.releaseDay;
+  if (complete == null || release == null) return false;
+  final today = indiaToday(now);
+  return !today.isBefore(complete) &&
+      !today.isAfter(release.add(const Duration(days: 6))) &&
+      indiaDay(r.date).isBefore(complete);
 }
 
 class JuryBadge {
@@ -128,6 +171,20 @@ List<JuryBadge> badgesFor(PlayerData p, [DateTime? now]) {
       'Win over all five jurors in a Holdout.',
       h.any((r) => (HoldoutScore.fromJson(r.game)?.stars ?? 0) == 3),
       1,
+    ),
+    JuryBadge(
+      'Swayed the room',
+      Icons.forum_outlined,
+      'Bring a juror round to your view in a live room.',
+      h.any((r) => r.swayed > 0),
+      1,
+    ),
+    JuryBadge(
+      'Second look',
+      Icons.find_in_page_outlined,
+      'Revisit a weekly verdict when late evidence arrives.',
+      h.any((r) => r.revisit != null),
+      2,
     ),
     JuryBadge(
       'Regular at the table',
@@ -216,6 +273,14 @@ Personality? personalityFor(List<CaseRecord> history) {
   final n = voted.length;
   double share(bool Function(CaseRecord) test) => voted.where(test).length / n;
   final rooms = history.where((r) => r.isRoom).toList();
+  if (rooms.length >= 2 &&
+      rooms.where((r) => r.swayed > 0).length * 2 >= rooms.length) {
+    return const Personality(
+      'The Persuader',
+      Icons.record_voice_over_outlined,
+      'Rooms move when you speak. You bring jurors round with the record.',
+    );
+  }
   final citeShare = rooms.isEmpty
       ? 0.0
       : rooms.where((r) => r.citations > 0).length / rooms.length;

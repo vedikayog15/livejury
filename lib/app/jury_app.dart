@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../core/data/case_plays.dart';
 import '../core/models/models.dart';
+import '../core/models/progress.dart';
 import '../core/state/jury_controller.dart';
 import '../design/theme/jury_theme.dart';
 import '../design/widgets/jury_widgets.dart';
@@ -23,6 +24,7 @@ import '../features/leaderboard/leaderboard_screen.dart';
 import '../features/admin/admin_screen.dart';
 import '../features/cases/cases_screen.dart';
 import '../features/progress/streak_screen.dart';
+import '../features/solo/challenge_screen.dart';
 import '../features/solo/holdout_screen.dart';
 import '../features/solo/solo_screens.dart';
 
@@ -91,14 +93,23 @@ class JuryApp extends StatelessWidget {
             '/leaderboard' => const LeaderboardScreen(),
             '/admin' => const AdminScreen(),
             // A case with a Holdout is played as the game; older cases keep
-            // the classic read-and-decide form.
-            '/solo' => switch (settings.arguments) {
-              final CaseFile file => switch (holdoutFor(file)) {
-                final holdout? => HoldoutScreen(file: file, holdout: holdout),
-                null => SoloCaseScreen(file: file),
+            // the classic read-and-decide form. While a weekly case's late
+            // evidence is on its way, it is the classic form with what has
+            // arrived; the Holdout opens with the full file.
+            '/solo' || '/revisit' => switch (settings.arguments) {
+              final CaseFile file => switch (file.isComplete(indiaToday())
+                  ? holdoutFor(file)
+                  : null) {
+                final holdout? => HoldoutScreen(
+                  file: file,
+                  holdout: holdout,
+                  revisit: name == '/revisit',
+                ),
+                null => SoloCaseScreen(file: file, revisit: name == '/revisit'),
               },
               _ => const HomeScreen(),
             },
+            '/challenge' => const ChallengeScreen(),
             '/mini' => const MiniCaseScreen(),
             '/solo-result' =>
               settings.arguments is SoloResultArgs

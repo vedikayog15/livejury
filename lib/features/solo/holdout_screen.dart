@@ -15,9 +15,17 @@ import 'solo_screens.dart';
 /// who see it the other way. Each raises one objection. The player answers it
 /// with the line of evidence that settles it, or concedes it when it is fair.
 class HoldoutScreen extends StatefulWidget {
-  const HoldoutScreen({super.key, required this.file, required this.holdout});
+  const HoldoutScreen({
+    super.key,
+    required this.file,
+    required this.holdout,
+    this.revisit = false,
+  });
   final CaseFile file;
   final Holdout holdout;
+
+  /// A second look at an earlier verdict, once late evidence has arrived.
+  final bool revisit;
   @override
   State<HoldoutScreen> createState() => _HoldoutScreenState();
 }
@@ -180,7 +188,7 @@ class _HoldoutScreenState extends State<HoldoutScreen> {
   @override
   Widget build(BuildContext context) {
     final s = JuryScope.of(context);
-    if (s.soloRecordFor(widget.file.id) != null) {
+    if (!widget.revisit && s.soloRecordFor(widget.file.id) != null) {
       return SoloResultScreen(args: _args);
     }
     return switch (_stage) {
@@ -194,10 +202,15 @@ class _HoldoutScreenState extends State<HoldoutScreen> {
     final c = widget.file;
     final daily = c.dailyReleaseDate != null;
     final against = _call == null ? null : other(_call!);
+    final earlier = widget.revisit ? s.soloRecordFor(c.id)?.vote : null;
     return JuryPage(
       key: const ValueKey('brief'),
-      title: daily ? 'This week’s case' : 'The Holdout',
-      eyebrow: daily ? 'Weekly case' : 'Solo game',
+      title: widget.revisit
+          ? 'Second look'
+          : (daily ? 'This week’s case' : 'The Holdout'),
+      eyebrow: widget.revisit
+          ? 'New evidence'
+          : (daily ? 'Weekly case' : 'Solo game'),
       bottom: PrimaryButton(
         'Face the room',
         key: const Key('holdout-start'),
@@ -248,6 +261,19 @@ class _HoldoutScreenState extends State<HoldoutScreen> {
               ],
             ),
           ),
+          if (earlier != null) ...[
+            const SizedBox(height: 18),
+            Panel(
+              color: JColors.secondary,
+              padding: 16,
+              child: Text(
+                'You said ${c.label(earlier)} before the last exhibit arrived. '
+                'Read it, face the room again, then keep your verdict or '
+                'change it. Either way earns +10.',
+                style: const TextStyle(fontSize: 13, height: 1.6),
+              ),
+            ),
+          ],
           const SizedBox(height: 18),
           const _HowItWorks(),
           const SizedBox(height: 30),
@@ -264,6 +290,7 @@ class _HoldoutScreenState extends State<HoldoutScreen> {
               padding: const EdgeInsets.only(bottom: 12),
               child: ExhibitTile(
                 exhibit: e,
+                fresh: widget.revisit && c.arrivesOn(e) != null,
                 opened: _opened.contains(e.id),
                 onOpen: () => setState(() => _opened.add(e.id)),
               ),
@@ -486,20 +513,28 @@ class _HoldoutScreenState extends State<HoldoutScreen> {
       title: 'Your verdict',
       eyebrow: 'The Holdout',
       bottom: PrimaryButton(
-        'Seal my verdict',
+        widget.revisit ? 'Seal my second look' : 'Seal my verdict',
         icon: Icons.lock_outline,
         loading: s.busy,
         onPressed: !ready
             ? null
             : () async {
-                final result = await s.giveSoloVerdict(
-                  c.id,
-                  _final!,
-                  reason: _reason.text.trim(),
-                  reviewed: _opened.length,
-                  guess: _guess,
-                  game: score,
-                );
+                final result = widget.revisit
+                    ? await s.revisitVerdict(
+                        c.id,
+                        _final!,
+                        reason: _reason.text.trim(),
+                        reviewed: _opened.length,
+                        game: score,
+                      )
+                    : await s.giveSoloVerdict(
+                        c.id,
+                        _final!,
+                        reason: _reason.text.trim(),
+                        reviewed: _opened.length,
+                        guess: _guess,
+                        game: score,
+                      );
                 if (result != null && mounted) {
                   Navigator.of(
                     context,
@@ -548,12 +583,14 @@ class _HoldoutScreenState extends State<HoldoutScreen> {
               alignLabelWithHint: true,
             ),
           ),
-          const SizedBox(height: 18),
-          RoomGuess(
-            value: _guess,
-            verdict: _final == null ? null : c.label(_final!),
-            onChanged: (v) => setState(() => _guess = v),
-          ),
+          if (!widget.revisit) ...[
+            const SizedBox(height: 18),
+            RoomGuess(
+              value: _guess,
+              verdict: _final == null ? null : c.label(_final!),
+              onChanged: (v) => setState(() => _guess = v),
+            ),
+          ],
           const SizedBox(height: 24),
         ],
       ),

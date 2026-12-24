@@ -15,8 +15,13 @@ class DemoRepository implements JuryRepository {
     this.preferences,
     this.latency = const Duration(milliseconds: 350),
     Random? random,
-  }) : _random = random ?? Random.secure();
+    List<CaseFile>? cases,
+  }) : _random = random ?? Random.secure(),
+       cases = cases ?? demoCases;
   final SharedPreferences? preferences;
+
+  /// The case library. The three original cases unless a test supplies more.
+  final List<CaseFile> cases;
   final Duration latency;
 
   /// Draws room codes. Tests pass a seeded one so screens repeat exactly.
@@ -84,7 +89,7 @@ class DemoRepository implements JuryRepository {
   }
 
   @override
-  Future<List<CaseFile>> loadCases() async => demoCases;
+  Future<List<CaseFile>> loadCases() async => cases;
   @override
   Future<JuryRound> openRoom(
     String caseId, {
@@ -106,7 +111,7 @@ class DemoRepository implements JuryRepository {
     final r = JuryRound(
       id: 'demo-${DateTime.now().microsecondsSinceEpoch}',
       code: code ?? _code(),
-      caseId: code == null ? caseId : demoCases.first.id,
+      caseId: code == null ? caseId : cases.first.id,
       hostId: _player!.id,
       isPrivate: private || code != null,
       jurors: [Juror(_player!.id, _player!.name)],
@@ -165,7 +170,7 @@ class DemoRepository implements JuryRepository {
   @override
   Future<void> review(String roomId, String exhibitId) async {
     final r = _room(roomId);
-    final c = demoCases.firstWhere((c) => c.id == r.caseId);
+    final c = cases.firstWhere((c) => c.id == r.caseId);
     if (r.stage == RoundStage.waiting ||
         r.stage == RoundStage.complete ||
         r.stage == RoundStage.cancelled) {
@@ -187,7 +192,7 @@ class DemoRepository implements JuryRepository {
   }) async {
     await _pause();
     final r = _room(roomId);
-    final c = demoCases.firstWhere((c) => c.id == r.caseId);
+    final c = cases.firstWhere((c) => c.id == r.caseId);
     if (r.reviewed.length < c.evidence.length) {
       throw const JuryException(
         'Review every exhibit before casting your vote.',
@@ -223,7 +228,8 @@ class DemoRepository implements JuryRepository {
       r.finalDecision = decision;
       r.reason = reason.trim();
       // The simulated jurors vote where the discussion left them.
-      final sims = RoomTalk(c, r).votes().values;
+      final talk = RoomTalk(c, r);
+      final sims = talk.votes().values;
       r.finalCount = sims.length + 1;
       r.responsibleCount =
           sims.where((d) => d == Decision.responsible).length +
@@ -233,7 +239,26 @@ class DemoRepository implements JuryRepository {
         final citations = r.messages
             .where((m) => m.senderId == _player!.id && m.exhibitId != null)
             .length;
-        final points = 60 + r.reviewed.length * 10 + (citations > 0 ? 20 : 0);
+        // The same rule as the server: jurors who came round to this
+        // verdict after the player's arguments moved them, and the agree or
+        // good-point reactions on the player's messages.
+        final votes = talk.votes();
+        final swayed = talk.won.where((id) => votes[id] == decision).length;
+        final nods = r.messages
+            .where((m) => m.senderId == _player!.id)
+            .fold<int>(
+              0,
+              (n, m) =>
+                  n +
+                  (m.reactions[Reaction.agree] ?? 0) +
+                  (m.reactions[Reaction.point] ?? 0),
+            );
+        final points =
+            60 +
+            r.reviewed.length * 10 +
+            (citations > 0 ? 20 : 0) +
+            swayed.clamp(0, 3) * 15 +
+            nods.clamp(0, 5) * 2;
         _player!.history.insert(
           0,
           CaseRecord(
@@ -253,6 +278,10 @@ class DemoRepository implements JuryRepository {
             citations: citations,
             date: DateTime.now(),
             changedMind: r.initial != r.finalDecision,
+            vote: decision,
+            mode: 'room',
+            swayed: swayed,
+            nods: nods,
           ),
         );
         if (_player!.notifications) {
@@ -262,7 +291,11 @@ class DemoRepository implements JuryRepository {
               id: r.id,
               title: 'Case closed · ${c.title}',
               body:
-                  'Your analysis is ready. You earned $points points for participating thoughtfully.',
+                  '${swayed == 1
+                      ? 'You brought a juror round to your view. '
+                      : swayed > 1
+                      ? 'You brought $swayed jurors round to your view. '
+                      : ''}Your analysis is ready. You earned $points points for participating thoughtfully.',
             ),
           );
         }
@@ -296,7 +329,7 @@ class DemoRepository implements JuryRepository {
       throw const JuryException('Write a message of up to 2,000 characters.');
     }
     if (exhibitId != null &&
-        !demoCases
+        !cases
             .firstWhere((c) => c.id == r.caseId)
             .evidence
             .any((e) => e.id == exhibitId)) {
@@ -426,9 +459,7 @@ class DemoRepository implements JuryRepository {
     if (!mini && reason.trim().length < 20) {
       throw const JuryException('Explain your verdict in 20–2,000 characters.');
     }
-    final file = mini
-        ? null
-        : demoCases.where((c) => c.id == caseKey).firstOrNull;
+    final file = mini ? null : cases.where((c) => c.id == caseKey).firstOrNull;
     // The weekly case earns its bonus for seven days after release.
     final release = DateTime.tryParse(file?.dailyReleaseDate ?? '');
     final age = release == null
@@ -479,6 +510,74 @@ class DemoRepository implements JuryRepository {
       guess: reading,
     );
   }
+
+  @override
+  Future<SoloResult> revisitSolo(
+    String caseKey,
+    Decision decision, {
+    required String reason,
+    int reviewed = 0,
+    Map<String, dynamic>? game,
+  }) async {
+    await _pause();
+    final p = _player!;
+    final i = p.history.indexWhere((r) => r.caseId == caseKey && !r.isRoom);
+    if (i < 0) throw const JuryException('Give your verdict first.');
+    final old = p.history[i];
+    final file = cases.where((c) => c.id == caseKey).firstOrNull;
+    if (old.revisit != null) {
+      throw const JuryException('You have already revisited this verdict.');
+    }
+    if (!canRevisit(old, file)) {
+      throw const JuryException('There is no new evidence to revisit yet.');
+    }
+    if (reason.trim().length < 20) {
+      throw const JuryException('Explain your verdict in 20–2,000 characters.');
+    }
+    final crowd = _crowd(caseKey);
+    final split = CaseSplit(
+      responsible:
+          crowd.responsible + (decision == Decision.responsible ? 1 : 0),
+      notResponsible:
+          crowd.notResponsible + (decision == Decision.notResponsible ? 1 : 0),
+    );
+    p.history[i] = CaseRecord(
+      roomId: old.roomId,
+      caseId: old.caseId,
+      title: old.title,
+      outcome: old.outcome,
+      reason: reason.trim(),
+      points: old.points + 10,
+      reviewed: reviewed.clamp(old.reviewed, file!.evidence.length),
+      citations: 0,
+      date: old.date,
+      changedMind: old.changedMind || old.vote != decision,
+      vote: decision,
+      minority: split.isMinority(decision),
+      mode: old.mode,
+      guess: old.guess,
+      game: game ?? old.game,
+      revisit: Revisit(first: old.vote ?? decision, date: DateTime.now()),
+    );
+    await savePlayer(p);
+    return SoloResult(
+      split: split,
+      points: 10,
+      vote: decision,
+      revisited: true,
+    );
+  }
+
+  static const _accountOnly = JuryException(
+    'Challenges go to friends with accounts. Create a free account to send one.',
+  );
+  @override
+  Future<String> createChallenge(String caseKey) async => throw _accountOnly;
+  @override
+  Future<FriendChallenge?> challenge(String code) async => null;
+  @override
+  Future<FriendChallenge> answerChallenge(String code) async =>
+      throw _accountOnly;
 
   @override
   Future<CaseSplit> caseSplit(String caseKey) async => _crowd(caseKey);

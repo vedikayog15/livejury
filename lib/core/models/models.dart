@@ -67,6 +67,7 @@ class CaseFile {
     this.photo,
     this.script,
     this.holdout,
+    this.drops = const {},
   });
   final String id,
       number,
@@ -93,6 +94,52 @@ class CaseFile {
   /// exhibits and solo play keeps the classic form.
   final RoomScript? script;
   final Holdout? holdout;
+
+  /// Late evidence: days after release when a held-back exhibit arrives, by
+  /// exhibit id. Only weekly cases have any; live rooms always see every
+  /// exhibit, and only solo play waits for them.
+  final Map<String, int> drops;
+
+  /// The day the case was released, in India, for a weekly case.
+  DateTime? get releaseDay {
+    final d = DateTime.tryParse(dailyReleaseDate ?? '');
+    return d == null ? null : DateTime.utc(d.year, d.month, d.day);
+  }
+
+  /// When [e] arrives in the solo case file, or null when it was there from
+  /// the start.
+  DateTime? arrivesOn(Exhibit e) {
+    final release = releaseDay, day = drops[e.id];
+    return release == null || day == null
+        ? null
+        : release.add(Duration(days: day));
+  }
+
+  /// Whether [e] is in the solo case file on [today] (an India day).
+  bool isOpen(Exhibit e, DateTime today) {
+    final at = arrivesOn(e);
+    return at == null || !today.isBefore(at);
+  }
+
+  /// The exhibits a solo player can read on [today].
+  List<Exhibit> openEvidence(DateTime today) => [
+    for (final e in evidence)
+      if (isOpen(e, today)) e,
+  ];
+
+  /// The day the last held-back exhibit arrives, or null if none is held.
+  DateTime? get completeOn {
+    DateTime? last;
+    for (final e in evidence) {
+      final at = arrivesOn(e);
+      if (at != null && (last == null || at.isAfter(last))) last = at;
+    }
+    return last;
+  }
+
+  /// Whether every exhibit is in the solo case file on [today].
+  bool isComplete(DateTime today) =>
+      completeOn == null || !today.isBefore(completeOn!);
   final List<Map<String, String>> timeline;
   final List<Exhibit> evidence;
   bool get isCivil => category == 'Civil';
@@ -122,6 +169,7 @@ class CaseFile {
     if (photo != null) 'photo': photo,
     if (script != null) 'script': script!.toJson(),
     if (holdout != null) 'holdout': holdout!.toJson(),
+    if (drops.isNotEmpty) 'drops': drops,
   };
   factory CaseFile.fromJson(Map<String, dynamic> j) => CaseFile(
     id: j['id'],
@@ -156,6 +204,11 @@ class CaseFile {
     holdout: j['holdout'] is Map
         ? Holdout.fromJson(Map<String, dynamic>.from(j['holdout']))
         : null,
+    drops: {
+      if (j['drops'] is Map)
+        for (final e in (j['drops'] as Map).entries)
+          if (e.value is num) '${e.key}': (e.value as num).toInt(),
+    },
   );
 }
 
@@ -355,6 +408,9 @@ class CaseRecord {
     this.mode = 'room',
     this.guess,
     this.game,
+    this.swayed = 0,
+    this.nods = 0,
+    this.revisit,
   });
   final String roomId, caseId, title, outcome, reason;
   final int points, reviewed, citations;
@@ -375,6 +431,14 @@ class CaseRecord {
 
   /// How a solo Holdout went (see HoldoutScore), when the case had one.
   final Map<String, dynamic>? game;
+
+  /// In a live room: jurors who came round to this juror's verdict after
+  /// engaging with their arguments, and the agree or good-point reactions
+  /// their messages received. Counts only, never names.
+  final int swayed, nods;
+
+  /// A second look at a weekly verdict once its late evidence arrived.
+  final Revisit? revisit;
   bool get isRoom => mode == 'room';
   Map<String, dynamic> toJson() => {
     'room_id': roomId,
@@ -392,6 +456,9 @@ class CaseRecord {
     'mode': mode,
     if (guess != null) 'guess': guess!.toJson(),
     if (game != null) 'game': game,
+    if (swayed > 0) 'swayed': swayed,
+    if (nods > 0) 'nods': nods,
+    if (revisit != null) 'revisit': revisit!.toJson(),
   };
   factory CaseRecord.fromJson(Map<String, dynamic> j) => CaseRecord(
     roomId: j['room_id'],
@@ -415,8 +482,84 @@ class CaseRecord {
         ? GuessResult.fromJson(Map<String, dynamic>.from(j['guess']))
         : null,
     game: j['game'] is Map ? Map<String, dynamic>.from(j['game']) : null,
+    swayed: (j['swayed'] as num?)?.toInt() ?? 0,
+    nods: (j['nods'] as num?)?.toInt() ?? 0,
+    revisit: j['revisit'] is Map
+        ? Revisit.fromJson(Map<String, dynamic>.from(j['revisit']))
+        : null,
   );
 }
+
+/// A weekly verdict looked at again after the late evidence arrived.
+class Revisit {
+  const Revisit({required this.first, required this.date});
+
+  /// The verdict before the second look.
+  final Decision first;
+  final DateTime date;
+  Map<String, dynamic> toJson() => {
+    'first': first.name,
+    'date': date.toIso8601String(),
+  };
+  factory Revisit.fromJson(Map<String, dynamic> j) => Revisit(
+    first: j['first'] == Decision.responsible.name
+        ? Decision.responsible
+        : Decision.notResponsible,
+    date: DateTime.tryParse('${j['date']}') ?? DateTime.now(),
+  );
+}
+
+/// A friend's challenge: their verdict on a case, sealed until you give yours.
+class FriendChallenge {
+  const FriendChallenge({
+    required this.code,
+    required this.caseId,
+    required this.title,
+    required this.category,
+    required this.from,
+    this.isMine = false,
+    this.open = true,
+    this.theirVote,
+    this.myVote,
+    this.answers,
+  });
+  final String code, caseId, title, category, from;
+
+  /// The player opened their own link.
+  final bool isMine;
+
+  /// A mini can only be answered on its own day.
+  final bool open;
+
+  /// The sender's verdict, shown only once the player has given theirs.
+  final Decision? theirVote;
+  final Decision? myVote;
+
+  /// How many friends answered; only the sender sees it.
+  final int? answers;
+  bool get isMini => caseId.startsWith('mini:');
+  static Decision? _vote(Object? v) => switch (v) {
+    'responsible' => Decision.responsible,
+    'notResponsible' => Decision.notResponsible,
+    _ => null,
+  };
+  factory FriendChallenge.fromJson(Map<String, dynamic> j) => FriendChallenge(
+    code: j['code'],
+    caseId: j['case_id'],
+    title: j['title'] ?? 'A case',
+    category: j['category'] ?? 'Criminal',
+    from: j['from'] ?? 'A friend',
+    isMine: j['is_mine'] == true,
+    open: j['open'] != false,
+    theirVote: _vote(j['their_vote']),
+    myVote: _vote(j['my_vote']),
+    answers: (j['answers'] as num?)?.toInt(),
+  );
+}
+
+/// The link that opens a challenge in the web app.
+String challengeLink(String code) =>
+    'https://live-jury.web.app/?challenge=$code';
 
 /// A guess at what share of all jurors reached the same verdict as you,
 /// scored once the split is known. Too few votes and it does not count yet.
@@ -526,12 +669,16 @@ class SoloResult {
     required this.vote,
     this.alreadyGiven = false,
     this.guess,
+    this.revisited = false,
   });
   final CaseSplit split;
   final int points;
   final Decision vote;
   final bool alreadyGiven;
   final GuessResult? guess;
+
+  /// A second look after late evidence, rather than a first verdict.
+  final bool revisited;
   bool get minority => split.isMinority(vote);
 }
 

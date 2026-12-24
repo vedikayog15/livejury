@@ -67,6 +67,27 @@ abstract class JuryRepository {
     int? guess,
     Map<String, dynamic>? game,
   });
+
+  /// A second look at a weekly verdict once its late evidence has arrived:
+  /// the verdict may change, and the reading earns a small bonus once.
+  Future<SoloResult> revisitSolo(
+    String caseKey,
+    Decision decision, {
+    required String reason,
+    int reviewed = 0,
+    Map<String, dynamic>? game,
+  });
+
+  /// The code of this juror's challenge on a case they have decided.
+  Future<String> createChallenge(String caseKey);
+
+  /// What a challenge link shows, or null for an unknown code. Works before
+  /// signing in, without either verdict.
+  Future<FriendChallenge?> challenge(String code);
+
+  /// Records an answer to a challenge once this juror has decided the case,
+  /// and returns it with both verdicts.
+  Future<FriendChallenge> answerChallenge(String code);
   Future<CaseSplit> caseSplit(String caseKey);
   Future<MiniCase> todayMini();
   Future<List<League>> leagues();

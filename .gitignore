@@ -60,3 +60,6 @@ supabase/.temp/
 # Intermediate logo renders (regenerate with branding/build_assets.py)
 branding/out/
 branding/__pycache__/
+
+# Demo videos are too large for GitHub
+branding/demo-video/

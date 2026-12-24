@@ -292,6 +292,99 @@ class JuryController extends ChangeNotifier {
     return ok ? result : null;
   }
 
+  /// A second look at a weekly verdict once its late evidence is in.
+  Future<SoloResult?> revisitVerdict(
+    String caseKey,
+    Decision decision, {
+    required String reason,
+    int reviewed = 0,
+    HoldoutScore? game,
+  }) async {
+    SoloResult? result;
+    final ok = await perform(() async {
+      final r = await _repository!.revisitSolo(
+        caseKey,
+        decision,
+        reason: reason,
+        reviewed: reviewed,
+        game: game?.toJson(),
+      );
+      soloResults[caseKey] = r;
+      if (game != null) holdoutScores[caseKey] = game;
+      result = r;
+      if (!_repository!.isDemo) player = await _repository!.loadPlayer();
+      if (player?.haptics ?? false) HapticFeedback.mediumImpact();
+    });
+    return ok ? result : null;
+  }
+
+  // ---------------------------------------------------------------------
+  // Friend challenges
+
+  /// A challenge code from the link that opened the app, until it is shown.
+  String? pendingChallenge;
+
+  /// The challenge being answered, with both verdicts once given.
+  FriendChallenge? challenge;
+
+  /// Notes a challenge code from a link, if it looks like one.
+  void openChallengeLink(String? code) {
+    final c = code?.trim().toUpperCase();
+    if (c == null || !RegExp(r'^[A-Z0-9]{8}$').hasMatch(c)) return;
+    pendingChallenge = c;
+    _emit();
+  }
+
+  /// Loads the pending challenge, signed in or not. Quietly null when the
+  /// code is unknown or the connection fails.
+  Future<FriendChallenge?> loadChallenge() async {
+    final code = pendingChallenge ?? challenge?.code;
+    final repo = _repository ?? cloudRepository;
+    if (code == null || repo == null) return null;
+    try {
+      challenge = await repo.challenge(code);
+    } catch (_) {
+      challenge = null;
+    }
+    _emit();
+    return challenge;
+  }
+
+  /// The link to send a friend for this juror's verdict on [caseKey].
+  Future<String?> createChallenge(String caseKey) async {
+    String? link;
+    final ok = await perform(() async {
+      link = challengeLink(await _repository!.createChallenge(caseKey));
+    });
+    return ok ? link : null;
+  }
+
+  /// Answers the open challenge once the player has decided its case, so the
+  /// sender's verdict can be shown beside theirs.
+  Future<void> answerChallengeFor(String caseKey) async {
+    final c = challenge;
+    final repo = _repository;
+    if (c == null || repo == null || c.caseId != caseKey || c.isMine) return;
+    // Once per challenge, however many screens show the result.
+    if (!_answeredChallenges.add(c.code)) return;
+    try {
+      challenge = await repo.answerChallenge(c.code);
+      pendingChallenge = null;
+      _emit();
+    } catch (_) {
+      // The verdict stands either way; the comparison appears next time.
+      _answeredChallenges.remove(c.code);
+    }
+  }
+
+  final _answeredChallenges = <String>{};
+
+  void dismissChallenge() {
+    pendingChallenge = null;
+    challenge = null;
+    _emit();
+  }
+
   /// How everyone voted on a case. Quietly null when offline.
   Future<CaseSplit?> loadSplit(String caseKey) async {
     try {

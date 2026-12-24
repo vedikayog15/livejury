@@ -23,8 +23,10 @@ psql -X -h "$task_pgdir" -d postgres -v ON_ERROR_STOP=1 \
   -f supabase/migrations/202611280001_weekly_cases.sql \
   -f supabase/migrations/202612090001_case_stock.sql \
   -f supabase/migrations/202612090002_case_stock_seed.sql \
+  -f supabase/migrations/202612160001_persuasion_late_evidence_challenges.sql \
   -f supabase/tests/security_and_flow.sql \
   -f supabase/tests/daily_cases.sql \
   -f supabase/tests/engagement.sql \
   -f supabase/tests/weekly_cases.sql \
-  -f supabase/tests/case_stock.sql
+  -f supabase/tests/case_stock.sql \
+  -f supabase/tests/persuasion_challenges.sql

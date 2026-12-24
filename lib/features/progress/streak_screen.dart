@@ -40,6 +40,8 @@ class _StreakScreenState extends State<StreakScreen> {
       s.player!,
     ).where((b) => b.tone == 4).toList();
     final canGoForward = _month.isBefore(DateTime.utc(today.year, today.month));
+    final yesterday = today.subtract(const Duration(days: 1));
+    final savedYesterday = streak.frozen.contains(yesterday);
     return JuryPage(
       title: 'Your streak',
       child: Column(
@@ -77,6 +79,8 @@ class _StreakScreenState extends State<StreakScreen> {
                       Text(
                         streak.playedToday
                             ? 'Today is in. Come back tomorrow to keep it going.'
+                            : savedYesterday && streak.current > 0
+                            ? 'A freeze covered yesterday. One verdict today keeps it going.'
                             : streak.current > 0
                             ? 'One verdict today keeps it alive. The mini takes a minute.'
                             : 'Give one verdict today to start a streak.',
@@ -114,6 +118,8 @@ class _StreakScreenState extends State<StreakScreen> {
               ),
             ],
           ),
+          const SizedBox(height: 12),
+          _Freezes(streak: streak),
           const SizedBox(height: 28),
           SectionHeading('Calendar'),
           const SizedBox(height: 12),
@@ -155,15 +161,22 @@ class _StreakScreenState extends State<StreakScreen> {
                   ],
                 ),
                 const SizedBox(height: 12),
-                _MonthGrid(month: _month, played: days, today: today),
+                _MonthGrid(
+                  month: _month,
+                  played: days,
+                  frozen: streak.frozen,
+                  today: today,
+                ),
                 const SizedBox(height: 14),
                 const Divider(),
                 const SizedBox(height: 12),
-                const Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
+                const Wrap(
+                  alignment: WrapAlignment.center,
+                  spacing: 20,
+                  runSpacing: 8,
                   children: [
                     _Legend(filled: true, label: 'Verdict given'),
-                    SizedBox(width: 20),
+                    _Legend(filled: true, frozen: true, label: 'Freeze used'),
                     _Legend(filled: false, label: 'Today'),
                   ],
                 ),
@@ -266,9 +279,68 @@ class _Figure extends StatelessWidget {
   );
 }
 
+/// How many freezes are held, and how the next is earned.
+class _Freezes extends StatelessWidget {
+  const _Freezes({required this.streak});
+  final Streak streak;
+  @override
+  Widget build(BuildContext context) {
+    final next = streak.toNextFreeze;
+    return Panel(
+      key: const Key('streak-freezes'),
+      padding: 16,
+      child: Row(
+        children: [
+          const DepthIcon(
+            Icons.ac_unit_rounded,
+            tone: DepthTone.glow,
+            size: 40,
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  streak.freezes == 0
+                      ? 'No streak freezes ready'
+                      : '${streak.freezes} of $maxFreezes streak freezes ready',
+                  style: const TextStyle(fontWeight: FontWeight.w700),
+                ),
+                const SizedBox(height: 3),
+                Text(
+                  next == null
+                      ? 'You hold the most. A freeze covers a missed day on its own.'
+                      : 'Every $freezeEvery days in a row earns one; $next more '
+                            'to go. A freeze covers a missed day on its own.',
+                  style: const TextStyle(color: JColors.muted, fontSize: 12),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
+          for (var i = 0; i < maxFreezes; i++)
+            Padding(
+              padding: const EdgeInsets.only(left: 4),
+              child: Icon(
+                Icons.ac_unit_rounded,
+                size: 18,
+                color: i < streak.freezes ? JColors.brand : JColors.border,
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
 class _Legend extends StatelessWidget {
-  const _Legend({required this.filled, required this.label});
-  final bool filled;
+  const _Legend({
+    required this.filled,
+    required this.label,
+    this.frozen = false,
+  });
+  final bool filled, frozen;
   final String label;
   @override
   Widget build(BuildContext context) => Row(
@@ -279,7 +351,11 @@ class _Legend extends StatelessWidget {
         height: 14,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: filled ? JColors.brand : null,
+          color: frozen
+              ? JColors.blue
+              : filled
+              ? JColors.brand
+              : null,
           border: filled ? null : Border.all(color: JColors.accent, width: 2),
         ),
       ),
@@ -293,10 +369,11 @@ class _MonthGrid extends StatelessWidget {
   const _MonthGrid({
     required this.month,
     required this.played,
+    required this.frozen,
     required this.today,
   });
   final DateTime month, today;
-  final Set<DateTime> played;
+  final Set<DateTime> played, frozen;
   @override
   Widget build(BuildContext context) {
     final first = DateTime.utc(month.year, month.month);
@@ -339,6 +416,7 @@ class _MonthGrid extends StatelessWidget {
     }
     final date = DateTime.utc(month.year, month.month, day);
     final done = played.contains(date);
+    final iced = !done && frozen.contains(date);
     final isToday = date == today;
     return AspectRatio(
       aspectRatio: 1,
@@ -346,7 +424,11 @@ class _MonthGrid extends StatelessWidget {
         padding: const EdgeInsets.all(3),
         child: Semantics(
           label:
-              '$day ${_months[month.month - 1]}${done ? ', verdict given' : ''}',
+              '$day ${_months[month.month - 1]}${done
+                  ? ', verdict given'
+                  : iced
+                  ? ', covered by a streak freeze'
+                  : ''}',
           child: Container(
             alignment: Alignment.center,
             decoration: BoxDecoration(
@@ -358,7 +440,11 @@ class _MonthGrid extends StatelessWidget {
                       colors: [Color(0xFF8A78E6), JColors.brand],
                     )
                   : null,
-              color: done || date.isAfter(today) ? null : JColors.secondary,
+              color: iced
+                  ? JColors.blue
+                  : done || date.isAfter(today)
+                  ? null
+                  : JColors.secondary,
               border: isToday
                   ? Border.all(color: JColors.accent, width: 2.5)
                   : null,

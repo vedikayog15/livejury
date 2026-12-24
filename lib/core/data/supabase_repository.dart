@@ -364,6 +364,55 @@ class SupabaseRepository implements JuryRepository {
   }
 
   @override
+  Future<SoloResult> revisitSolo(
+    String caseKey,
+    Decision decision, {
+    required String reason,
+    int reviewed = 0,
+    Map<String, dynamic>? game,
+  }) async {
+    final r = Map<String, dynamic>.from(
+      await client.rpc(
+        'jury_revisit_verdict',
+        params: {
+          'p_case': caseKey,
+          'p_choice': decision.name,
+          'p_reason': reason,
+          'p_reviewed': reviewed,
+          'p_game': ?game,
+        },
+      ),
+    );
+    return SoloResult(
+      split: CaseSplit.fromJson(r),
+      points: (r['points'] as num).toInt(),
+      vote: Decision.values.byName(r['vote']),
+      revisited: true,
+    );
+  }
+
+  @override
+  Future<String> createChallenge(String caseKey) async =>
+      await client.rpc('jury_create_challenge', params: {'p_case': caseKey})
+          as String;
+
+  @override
+  Future<FriendChallenge?> challenge(String code) async {
+    final r = await client.rpc('jury_challenge', params: {'p_code': code});
+    return r is Map
+        ? FriendChallenge.fromJson(Map<String, dynamic>.from(r))
+        : null;
+  }
+
+  @override
+  Future<FriendChallenge> answerChallenge(String code) async =>
+      FriendChallenge.fromJson(
+        Map<String, dynamic>.from(
+          await client.rpc('jury_answer_challenge', params: {'p_code': code}),
+        ),
+      );
+
+  @override
   Future<CaseSplit> caseSplit(String caseKey) async => CaseSplit.fromJson(
     Map<String, dynamic>.from(
       await client.rpc('jury_case_split', params: {'p_case': caseKey}),

@@ -176,6 +176,32 @@ apply the regenerated seed (it only adds or updates unreleased stock).
 3. The Gemini Edge Functions (`generate-daily-case`, `generate-case-art`) stay
    deployed and their secrets stay set, for other uses. Nothing calls them.
 
+## Persuasion, late evidence and challenges
+
+`202612160001_persuasion_late_evidence_challenges.sql` was applied to the live
+project on 2026-12-16. Live migrations are applied file by file (the SQL editor, or
+`supabase db query --linked --project-ref <ref> -f <file>`), so
+`supabase_migrations.schema_migrations` does not list them. Do not run `supabase db push`.
+
+- **Persuasion.** When a live room closes, `jury_vote` credits each juror with
+  the jurors who started on the other side, ended on theirs, and reacted
+  *agree* or *good point* to (or replied to) one of their messages: +15 each,
+  up to 3. Each *agree* or *good point* on their messages adds 2, up to 5.
+  History records `swayed` and `nods` as counts only, so ballots stay private.
+- **Late evidence.** The trigger `cases_stage_weekly` adds `"drops": {"<last
+  exhibit id>": 3}` to every weekly case as it is published, unless the
+  payload already has `drops` (`"drops": {}` turns it off). Solo play shows the
+  last exhibit from day three; live rooms always see the full file. A player
+  who gave a verdict earlier can call `jury_revisit_verdict` once, from day three
+  until the end of the case's week, for +10. Supabase Cron runs
+  `jury_announce_late_evidence()` each morning (`livejury-late-evidence`,
+  08:05 India time, retried), which notifies early voters once per case.
+- **Challenges.** `jury_create_challenge(case)` gives a player who decided a
+  case an eight-character code, used as `https://live-jury.web.app/?challenge=CODE`.
+  `jury_challenge(code)` is readable signed out (sender's name and the case);
+  verdicts appear only once the reader has given their own. `jury_answer_challenge`
+  records the answer once and notifies the sender with both verdicts.
+
 ### Case photographs
 
 Each hand-written case has a real photograph of objects or places, bundled with

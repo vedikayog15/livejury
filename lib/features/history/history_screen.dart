@@ -196,6 +196,21 @@ class HistoryDetailScreen extends StatelessWidget {
         title: 'A mind open to change',
         subtitle: 'Your final call differed from your first impression.',
       ),
+    if (record.swayed > 0)
+      InfoRow(
+        icon: Icons.record_voice_over_outlined,
+        title: record.swayed == 1
+            ? 'You brought a juror round'
+            : 'You brought ${record.swayed} jurors round',
+        subtitle:
+            'They began on the other side, engaged with your arguments, and ended on yours.',
+      ),
+    if (record.revisit != null)
+      const InfoRow(
+        icon: Icons.find_in_page_outlined,
+        title: 'A second look',
+        subtitle: 'You revisited this verdict when the late evidence arrived.',
+      ),
   ];
 
   List<Widget> _perspective(CaseFile c) => [

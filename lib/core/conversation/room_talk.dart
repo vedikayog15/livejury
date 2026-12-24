@@ -89,6 +89,11 @@ class RoomTalk {
   /// How the simulated jurors would vote if voting opened now.
   Map<String, Decision> votes() => {for (final j in _sims) j.id: leanOf(j.id)};
 
+  /// Simulated jurors the player's own messages turned, in order.
+  Set<String> get won => {
+    for (final id in _s['won'] as List? ?? const []) '$id',
+  };
+
   String _id() {
     _s['n'] = (_s['n'] as int? ?? 0) + 1;
     return 'sim-msg-${_s['n']}';
@@ -269,6 +274,8 @@ class RoomTalk {
       if (sway >= (_firmness[personaForJuror(target)?.id] ?? 2.0)) {
         _leans[target] = stance.name;
         turned = target;
+        // Remembered so the result can credit the player who moved them.
+        _s['won'] = [...won, target];
       }
     }
 

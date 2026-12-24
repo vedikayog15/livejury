@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -45,7 +46,11 @@ Future<void> bootstrap() async {
     adminRepository: adminRepository,
     configurationError: configurationError,
   );
+  // A friend's challenge link: shown on the welcome screen, then answered
+  // once signed in.
+  controller.openChallengeLink(Uri.base.queryParameters['challenge']);
   await controller.restoreCloud();
+  unawaited(controller.loadChallenge());
   if (cloud?.currentUserId != null &&
       (Uri.base.queryParameters['recovery'] == '1' ||
           Uri.base.fragment.contains('type=recovery'))) {

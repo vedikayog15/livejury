@@ -26,6 +26,28 @@ class OnboardingScreen extends StatelessWidget {
     mainAxisSize: MainAxisSize.min,
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
+      // Arrived from a friend's challenge link: say who is waiting.
+      if (s.challenge case final c? when !c.isMine) ...[
+        Panel(
+          key: const Key('challenge-invite'),
+          color: JColors.secondary,
+          padding: 14,
+          child: Row(
+            children: [
+              const Icon(Icons.balance_rounded, color: JColors.brand),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  '${c.from} challenged you on “${c.title}”. Sign in or '
+                  'create a free account to answer.',
+                  style: const TextStyle(fontSize: 13, height: 1.5),
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
+      ],
       PrimaryButton(
         'Take your seat',
         citron: true,
